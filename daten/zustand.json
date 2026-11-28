@@ -50,7 +50,7 @@
       "info": "Trend ja Ruecklauf ja RSI nein Ausloeser nein",
       "kerze_t": "2026-11-28T04:00:00+00:00",
       "mfe_r": 0.09,
-      "mae_r": -0.4
+      "mae_r": -0.56
     },
     "BTC/USD": {
       "symbol": "BTC/USD",
@@ -60,7 +60,7 @@
       "einstieg": 59320.748,
       "stop": 58080.66739458635,
       "ziel": 61743.405210827295,
-      "menge": 0.002014517,
+      "menge": 0.00200948,
       "zeit": "2026-11-28T19:54:18.482332+00:00",
       "zeit_kerzen": 12,
       "stop_order_id": "aa79a73e-7fef-4f1c-aa94-fd52e5f8e77a",
@@ -73,7 +73,9 @@
       "news": "",
       "punkte": 0.1909,
       "info": "Trend nein Ruecklauf ja RSI ja Ausloeser nein",
-      "kerze_t": "2026-11-28T12:00:00+00:00"
+      "kerze_t": "2026-11-28T12:00:00+00:00",
+      "mfe_r": 0.59,
+      "mae_r": -0.12
     }
   },
   "gesehen": {
@@ -714,11 +716,11 @@
     }
   },
   "letzte_preise": {
-    "btc": 59301.58,
+    "btc": 59238.101,
     "spy": 728.35
   },
   "start_trade": "fertig",
-  "abend": "2026-11-27",
+  "abend": "2026-11-28",
   "sperre_wert": {
     "LINK/USD": "2026-11-27T01:56:52.149440+00:00",
     "SOL/USD": "2026-11-28T21:54:18.482332+00:00"
