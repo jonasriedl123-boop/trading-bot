@@ -106,11 +106,10 @@
     "GLD|umkehr_tag|2026112705": "2026-11-28T05:58:53.046816+00:00"
   },
   "tag": {
-    "datum": "2026-11-28",
-    "einstiege": 2,
-    "lern": true,
-    "start_equity": 495.99,
-    "lern_n": 2
+    "datum": "2026-11-29",
+    "einstiege": 0,
+    "lern": false,
+    "start_equity": 491.45
   },
   "woche": {
     "kw": "2026-W48",
@@ -716,7 +715,7 @@
     }
   },
   "letzte_preise": {
-    "btc": 59395.52,
+    "btc": 59320.6,
     "spy": 728.35
   },
   "start_trade": "fertig",
