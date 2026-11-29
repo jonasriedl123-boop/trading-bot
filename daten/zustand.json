@@ -50,7 +50,7 @@
       "info": "Trend ja Ruecklauf ja RSI nein Ausloeser nein",
       "kerze_t": "2026-11-28T04:00:00+00:00",
       "mfe_r": 0.09,
-      "mae_r": -0.61
+      "mae_r": -0.63
     },
     "BTC/USD": {
       "symbol": "BTC/USD",
@@ -75,7 +75,7 @@
       "info": "Trend nein Ruecklauf ja RSI ja Ausloeser nein",
       "kerze_t": "2026-11-28T12:00:00+00:00",
       "mfe_r": 0.59,
-      "mae_r": -0.16
+      "mae_r": -0.2
     }
   },
   "gesehen": {
@@ -715,7 +715,7 @@
     }
   },
   "letzte_preise": {
-    "btc": 59297.3,
+    "btc": 59236.0,
     "spy": 728.35
   },
   "start_trade": "fertig",
