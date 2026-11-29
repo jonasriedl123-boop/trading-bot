@@ -26,3 +26,4 @@ id,schluessel,symbol,strategie,zeit,kerze_t,einstieg,stop,ziel,zeit_kerzen,warum
 25,GLD|umkehr_tag|2026112705,GLD,umkehr_tag,2026-11-28T05:58:53.046816+00:00,2026-11-27T05:00:00+00:00,333.85,325.491054,346.388418,5,Strategie hat den Backtest nicht bestanden,offen,,,
 26,SOL/USD|ruecksetzer_4h|2026112904,SOL/USD,ruecksetzer_4h,2026-11-29T08:29:17.003464+00:00,2026-11-29T04:00:00+00:00,69.922,68.059802,73.646396,12,Markt-Filter,offen,,,
 27,SOL/USD|breakout_1h|2026112913,SOL/USD,breakout_1h,2026-11-29T14:50:50.059182+00:00,2026-11-29T13:00:00+00:00,71.855,70.840001,73.884998,6,Markt-Filter,offen,,,
+28,XRP/USD|ruecksetzer_4h|2026112912,XRP/USD,ruecksetzer_4h,2026-11-29T16:49:15.894984+00:00,2026-11-29T12:00:00+00:00,0.947121,0.924516,0.992331,12,Markt-Filter,offen,,,
