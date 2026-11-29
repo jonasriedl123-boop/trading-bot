@@ -1,12 +1,12 @@
 # Bericht – Trading-Bot v3
 
-Stand: **29.11.2026 20:55** Wien · Paper-Konto · automatisch geschrieben
+Stand: **29.11.2026 21:51** Wien · Paper-Konto · automatisch geschrieben
 
 | | Wert |
 |---|---|
-| Konto | **495,75 $** (-0.8% seit Start 26.11.2026) |
+| Konto | **495,02 $** (-1.0% seit Start 26.11.2026) |
 | Ziel (+50 % in 1 Monat, sehr hoch) | 749,85 $ |
-| Bitcoin halten | -0.7% |
+| Bitcoin halten | -1.1% |
 | S&P 500 (SPY) halten | +1.6% |
 | Markt-Filter | Bitcoin über 200-Tage-Schnitt: False · SPY: False |
 | KI-Ampel | keine gültige |
@@ -28,7 +28,7 @@ GESAMT: 4 Trades · Treffer 25% · Schnitt -0.61R · Summe -2.5R · PF 0.32 · -
   breakout_1h: 1 Trades · Treffer 0% · Schnitt -1.23R · Summe -1.2R · PF 0.00 · -1.64 $
   ruecksetzer_4h: 2 Trades · Treffer 0% · Schnitt -1.19R · Summe -2.4R · PF 0.00 · -6.54 $
   umkehr_4h: 1 Trades · Treffer 100% · Schnitt +1.16R · Summe +1.2R · PF inf · +1.44 $
-Schatten-Trades (nicht genommen): 13 fertig, Summe -8.5R
+Schatten-Trades (nicht genommen): 14 fertig, Summe -8.5R
 ```
 
 ## Beste Kandidaten gerade (Rangliste)
@@ -36,7 +36,6 @@ Schatten-Trades (nicht genommen): 13 fertig, Summe -8.5R
 | Wert | Strategie | Signal | Punkte | Info |
 |---|---|---|---|---|
 | AAPL | breakout_tag | JA | 0.82 | Schluss 358.54 vs 55-Tage-Hoch 356.27, SMA200 304.82 |
-| XRP/USD | ruecksetzer_4h | JA | 0.80 | Trend ja Ruecklauf ja RSI ja Ausloeser ja |
 | WMT | breakout_tag | JA | 0.76 | Schluss 133.13 vs 55-Tage-Hoch 132.31, SMA200 119.05 |
 | PG | breakout_tag | nein | 0.76 | Schluss 172.86 vs 55-Tage-Hoch 173.23, SMA200 150.52 |
 | HD | breakout_tag | JA | 0.75 | Schluss 362.15 vs 55-Tage-Hoch 361.26, SMA200 331.06 |
@@ -45,5 +44,6 @@ Schatten-Trades (nicht genommen): 13 fertig, Summe -8.5R
 | V | ruecksetzer_tag | nein | 0.70 | Trend ja Ruecklauf ja RSI nein Ausloeser ja |
 | AMZN | ruecksetzer_tag | JA | 0.68 | Trend ja Ruecklauf ja RSI ja Ausloeser ja |
 | XOM | ruecksetzer_tag | JA | 0.68 | Trend ja Ruecklauf ja RSI ja Ausloeser ja |
+| AAPL | ruecksetzer_tag | nein | 0.67 | Trend ja Ruecklauf ja RSI nein Ausloeser ja |
 
 _Ehrlich: Ein Urteil gibt es erst nach ca. 30 Trades. +50 % im Monat schaffen auch gute Bots praktisch nie – das Risiko wird dafür nicht erhöht._

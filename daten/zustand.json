@@ -74,7 +74,7 @@
       "punkte": 0.1909,
       "info": "Trend nein Ruecklauf ja RSI ja Ausloeser nein",
       "kerze_t": "2026-11-28T12:00:00+00:00",
-      "mfe_r": 1.03,
+      "mfe_r": 1.29,
       "mae_r": -0.9
     }
   },
@@ -721,11 +721,11 @@
     }
   },
   "letzte_preise": {
-    "btc": 60384.38,
+    "btc": 60171.2,
     "spy": 728.35
   },
   "start_trade": "fertig",
-  "abend": "2026-11-28",
+  "abend": "2026-11-29",
   "sperre_wert": {
     "LINK/USD": "2026-11-27T01:56:52.149440+00:00",
     "SOL/USD": "2026-11-28T21:54:18.482332+00:00"
