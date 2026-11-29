@@ -75,7 +75,7 @@
       "info": "Trend nein Ruecklauf ja RSI ja Ausloeser nein",
       "kerze_t": "2026-11-28T12:00:00+00:00",
       "mfe_r": 0.59,
-      "mae_r": -0.77
+      "mae_r": -0.9
     }
   },
   "gesehen": {
@@ -716,7 +716,7 @@
     }
   },
   "letzte_preise": {
-    "btc": 58707.25,
+    "btc": 58769.26,
     "spy": 728.35
   },
   "start_trade": "fertig",
