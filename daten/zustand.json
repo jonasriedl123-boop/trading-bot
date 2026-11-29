@@ -74,7 +74,7 @@
       "punkte": 0.1909,
       "info": "Trend nein Ruecklauf ja RSI ja Ausloeser nein",
       "kerze_t": "2026-11-28T12:00:00+00:00",
-      "mfe_r": 0.65,
+      "mfe_r": 1.03,
       "mae_r": -0.9
     }
   },
@@ -718,7 +718,7 @@
     }
   },
   "letzte_preise": {
-    "btc": 59872.1,
+    "btc": 60597.916,
     "spy": 728.35
   },
   "start_trade": "fertig",
