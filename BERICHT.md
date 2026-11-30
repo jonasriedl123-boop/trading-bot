@@ -1,13 +1,13 @@
 # Bericht – Trading-Bot v3
 
-Stand: **30.11.2026 19:30** Wien · Paper-Konto · automatisch geschrieben
+Stand: **30.11.2026 20:40** Wien · Paper-Konto · automatisch geschrieben
 
 | | Wert |
 |---|---|
-| Konto | **489,39 $** (-2.1% seit Start 26.11.2026) |
+| Konto | **488,45 $** (-2.3% seit Start 26.11.2026) |
 | Ziel (+50 % in 1 Monat, sehr hoch) | 749,85 $ |
-| Bitcoin halten | -4.0% |
-| S&P 500 (SPY) halten | +2.4% |
+| Bitcoin halten | -4.7% |
+| S&P 500 (SPY) halten | +2.3% |
 | Markt-Filter | Bitcoin über 200-Tage-Schnitt: False · SPY: False |
 | KI-Ampel | keine gültige |
 | Bot | an |
@@ -17,15 +17,14 @@ Stand: **30.11.2026 19:30** Wien · Paper-Konto · automatisch geschrieben
 | Wert | Strategie | Einstieg | Stop | Ziel | seit |
 |---|---|---|---|---|---|
 | PG | breakout_tag (Lern) | 172,63 | 167,82 | 182,07 | 27.11. 15:55 |
-| BTC/USD | ruecksetzer_4h (Lern) | 59.321 | 58.081 | 61.743 | 28.11. 20:54 |
 
 ## Trades
 ```
-GESAMT: 5 Trades · Treffer 20% · Schnitt -0.62R · Summe -3.1R · PF 0.27 · -8.42 $
+GESAMT: 6 Trades · Treffer 17% · Schnitt -0.73R · Summe -4.4R · PF 0.21 · -11.53 $
   normal: 0 Trades
-  Lern-Trades: 5 Trades · Treffer 20% · Schnitt -0.62R · Summe -3.1R · PF 0.27 · -8.42 $
+  Lern-Trades: 6 Trades · Treffer 17% · Schnitt -0.73R · Summe -4.4R · PF 0.21 · -11.53 $
   breakout_1h: 1 Trades · Treffer 0% · Schnitt -1.23R · Summe -1.2R · PF 0.00 · -1.64 $
-  ruecksetzer_4h: 3 Trades · Treffer 0% · Schnitt -1.01R · Summe -3.0R · PF 0.00 · -8.22 $
+  ruecksetzer_4h: 4 Trades · Treffer 0% · Schnitt -1.07R · Summe -4.3R · PF 0.00 · -11.33 $
   umkehr_4h: 1 Trades · Treffer 100% · Schnitt +1.16R · Summe +1.2R · PF inf · +1.44 $
 Schatten-Trades (nicht genommen): 18 fertig, Summe -13.9R
 ```

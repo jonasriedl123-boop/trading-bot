@@ -3,6 +3,11 @@
 Der Bot schreibt hier jeden Einstieg und jeden fertigen Trade rein. Claude ergaenzt am Sonntag die Analyse.
 
 <!-- NEU -->
+## #7 BTC ruecksetzer_4h (Lern-Trade) | 30.11.2026 20:40 | -1.25R (-3.11 $)
+Einstieg 59.321 · Stop 58.081 · Ziel 61.743 · Ausstieg 58.064 (Stop) · MFE 1.29R · MAE -0.9R · KI keine
+Warum rein: Trend nein Ruecklauf ja RSI ja Ausloeser nein
+
+
 ## #6 LINK ruecksetzer_4h (Lern-Trade) | 30.11.2026 13:02 | -0.66R (-1.68 $)
 Einstieg 9,17 · Stop 8,88 · Ziel 9,72 · Ausstieg 9,03 (Zeit) · MFE 0.66R · MAE -0.75R · KI keine
 Warum rein: Trend ja Ruecklauf ja RSI nein Ausloeser nein
