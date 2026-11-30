@@ -13,7 +13,7 @@
       "menge": 0.522,
       "zeit": "2026-11-27T14:55:54.168032+00:00",
       "zeit_kerzen": 5,
-      "stop_order_id": "165ec3fd-aed3-4b47-9f64-f49d8fd0ebcf",
+      "stop_order_id": "526222ba-8cc4-4edc-9215-3017cf8af44f",
       "bracket": false,
       "bruchteil": true,
       "trend": "AB",
@@ -696,8 +696,8 @@
     }
   },
   "letzte_preise": {
-    "btc": 59571.74,
-    "spy": 731.36
+    "btc": 59358.533,
+    "spy": 732.92
   },
   "start_trade": "fertig",
   "abend": "2026-11-29",
