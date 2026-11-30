@@ -696,8 +696,8 @@
     }
   },
   "letzte_preise": {
-    "btc": 58904.04,
-    "spy": 732.56
+    "btc": 58400.0,
+    "spy": 733.885
   },
   "start_trade": "fertig",
   "abend": "2026-11-29",
