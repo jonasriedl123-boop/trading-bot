@@ -60,3 +60,8 @@ zeit_wien,aktion,text
 2026-11-30 20:40,LERN,"Lern-Trade gerade nicht moeglich: Pause bis 01.12. 08:40 (Verlustserie)"
 2026-12-01 00:12,NICHT,"Pause bis 01.12. 08:40 (Verlustserie): 2 Signale -> Schatten (DOGE breakout_1h, AVAX breakout_1h)"
 2026-12-01 01:28,NICHT,"Pause bis 01.12. 08:40 (Verlustserie): 5 Signale -> Schatten (LINK ruecksetzer_4h, AVAX breakout_1h, DOGE breakout_1h, SOL ruecksetzer_4h, SOL breakout_1h)"
+2026-12-01 06:05,NICHT,"Pause bis 01.12. 08:40 (Verlustserie): 8 Signale -> Schatten (TSLA breakout_tag, BITI breakout_tag, SOL breakout_4h, SOL ruecksetzer_4h, AMZN ruecksetzer_tag, LINK ruecksetzer_4h ...)"
+2026-12-01 06:05,SCHATTEN,"#20 WMT breakout_tag (Markt-Filter): Stop -1.03R"
+2026-12-01 06:05,SCHATTEN,"#26 SOL/USD ruecksetzer_4h (Markt-Filter): Ziel +1.81R"
+2026-12-01 06:05,SCHATTEN,"#32 DOGE/USD breakout_1h (Pause bis 01.12. 08:40 (Verlustserie)): Ziel +1.71R"
+2026-12-01 06:05,SCHATTEN,"#33 AVAX/USD breakout_1h (Pause bis 01.12. 08:40 (Verlustserie)): Zeit +0.74R"
