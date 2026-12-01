@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Jonas' Trading-Bot v3. Laeuft auf GitHub alle 30 Minuten. NUR Alpaca PAPER (Spielgeld).
+Jonas' Trading-Bot v3.2. Laeuft auf GitHub alle 30 Minuten. NUR Alpaca PAPER (Spielgeld).
 
 Handelt Krypto (24/7) und US-Aktien/ETFs (Mo-Fr Boersenzeit). Fallende Kurse nur ueber inverse ETFs ohne Hebel.
 Jeder Lauf: Daten holen, alle Werte bewerten, offene Positionen + Stops pruefen, beste Signale kaufen,
@@ -23,6 +23,7 @@ from datetime import datetime, timedelta, timezone
 from decimal import Decimal, ROUND_DOWN
 from pathlib import Path
 
+import noten as nt
 import strategien as st
 
 try:
@@ -57,9 +58,10 @@ TRADING = "https://paper-api.alpaca.markets"  # fest eingebaut: nur Paper, nie E
 DATA = "https://data.alpaca.markets"
 TRADE_SPALTEN = ["id", "symbol", "strategie", "lern", "einstieg_zeit", "einstieg", "stop", "ziel", "menge",
                  "ausstieg_zeit", "ausstieg", "grund", "gewinn_usd", "gebuehr_usd", "r", "mfe_r", "mae_r",
-                 "trend", "rsi", "atr_pct", "uhrzeit_wien", "wochentag", "ki", "news", "punkte", "info"]
+                 "trend", "rsi", "atr_pct", "uhrzeit_wien", "wochentag", "ki", "news", "punkte", "info",
+                 "signal", "filter", "stop_ende"]
 SCH_SPALTEN = ["id", "schluessel", "symbol", "strategie", "zeit", "kerze_t", "einstieg", "stop", "ziel",
-               "zeit_kerzen", "warum_nicht", "status", "ausstieg", "ausstieg_zeit", "r"]
+               "zeit_kerzen", "warum_nicht", "status", "ausstieg", "ausstieg_zeit", "r", "filter"]
 TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
 WARNWOERTER = ["hack", "hacked", "exploit", "stolen", "drained", "banned", "halts withdrawals", "suspends withdrawals",
                "insolven", "bankrupt", "sec sues", "delist", "fraud", "halted"]
@@ -80,6 +82,12 @@ def zahl(x):
     if abs(x) >= 1:
         return f"{x:.2f}".replace(".", ",")
     return f"{x:.4f}".replace(".", ",")
+
+
+def ziel_txt(x):
+    """Ziel als Text. Kein festes Ziel (Nachzieh-Stop) -> 'zieht nach'."""
+    x = float(x)
+    return zahl(x) if math.isfinite(x) else "zieht nach"
 
 
 def dez(x, n=2):
@@ -374,7 +382,10 @@ def ampel_gruppe(sym, cfg):
 # ---------------- Trades abschliessen ----------------
 def trade_abschliessen(z, sym, ausstieg, grund, now, cfg):
     t = z["positionen"].pop(sym)
-    e, s, m = float(t["einstieg"]), float(t["stop"]), float(t["menge"])
+    e, m = float(t["einstieg"]), float(t["menge"])
+    s = float(t.get("stop_start") or t["stop"])  # 1R = Abstand zum ersten Stop (Nachzieh-Stop aendert das nicht)
+    if grund == "Stop" and float(t["stop"]) > s:
+        grund = "Nachzieh-Stop"
     gebuehr = cfg["gebuehr_krypto"] * (e + ausstieg) * m if ist_krypto(sym) else 0.0
     usd = (ausstieg - e) * m - gebuehr
     r = usd / ((e - s) * m) if e > s and m > 0 else 0.0
@@ -388,11 +399,12 @@ def trade_abschliessen(z, sym, ausstieg, grund, now, cfg):
              "mfe_r": t.get("mfe_r", ""), "mae_r": t.get("mae_r", ""), "trend": t.get("trend", ""),
              "rsi": t.get("rsi", ""), "atr_pct": t.get("atr_pct", ""), "uhrzeit_wien": f"{ein:%H:%M}",
              "wochentag": TAGE[ein.weekday()], "ki": t.get("ki", ""), "news": t.get("news", ""),
-             "punkte": t.get("punkte", ""), "info": t.get("info", "")}
+             "punkte": t.get("punkte", ""), "info": t.get("info", ""),
+             "signal": t.get("signal", ""), "filter": t.get("filter", ""), "stop_ende": t.get("stop", "")}
     schreib_csv(TRADES, TRADE_SPALTEN, alle + [zeile])
     journal(f"## #{nr} {kurz(sym)} {t['strategie']}{' (Lern-Trade)' if t.get('lern') else ''} | "
             f"{now.astimezone(WIEN):%d.%m.%Y %H:%M} | {r:+.2f}R ({usd:+.2f} $)\n"
-            f"Einstieg {zahl(e)} · Stop {zahl(s)} · Ziel {zahl(t['ziel'])} · Ausstieg {zahl(ausstieg)} ({grund}) · "
+            f"Einstieg {zahl(e)} · Stop {zahl(s)} · Ziel {ziel_txt(t['ziel'])} · Ausstieg {zahl(ausstieg)} ({grund}) · "
             f"MFE {t.get('mfe_r', '?')}R · MAE {t.get('mae_r', '?')}R · KI {t.get('ki', '?')}\n"
             f"Warum rein: {t.get('info', '')}\n")
     protokoll(now, "VERKAUF", f"{sym} {grund} {zahl(ausstieg)} -> {usd:+.2f} $ ({r:+.2f}R)")
@@ -463,7 +475,8 @@ def positionen_verwalten(z, cfg, now, alp_pos, offene, preise, inds, uhr, assets
             continue
         preis = preise.get(sym, (float(ap.get("current_price") or t["einstieg"]), now))[0]
         e, s, ziel = float(t["einstieg"]), float(t["stop"]), float(t["ziel"])
-        risiko = e - s
+        s_start = float(t.get("stop_start") or s)
+        risiko = e - s_start  # 1R = Abstand zum ersten Stop
         k = inds.get((sym, t["art"]))
         seit = [i for i, tt in enumerate(k["t"]) if tt >= zeit(t["zeit"]) - timedelta(hours=st.STUNDEN[t["art"]])] if k else []
         hoch = max([k["h"][i] for i in seit] + [preis]) if k else preis
@@ -479,6 +492,11 @@ def positionen_verwalten(z, cfg, now, alp_pos, offene, preise, inds, uhr, assets
             kerzen_seit = sum(1 for tt in (k["t"] if k else []) if tt.astimezone(NY).date() > ein.astimezone(NY).date())
         else:  # fertige Kerzen, die nach dem Kauf begonnen haben
             kerzen_seit = sum(1 for tt in (k["t"] if k else []) if tt >= ein)
+        # Nachzieh-Stop (v3.2): Stop folgt dem Kurs nach oben, faellt nie. Gleiche Rechnung wie im Backtest.
+        s_alt = s
+        if t.get("ausstieg") == "nachziehen" and k:
+            s = max(s, st.nachzieh_stop(k, ein, st.STUNDEN[t["art"]], e, s_start,
+                                        {"nachzieh_atr": t.get("nachzieh_atr", 3.0)}))
         grund = None
         if t["strategie"] == "START":
             if now - zeit(t["zeit"]) >= timedelta(hours=1):
@@ -488,21 +506,48 @@ def positionen_verwalten(z, cfg, now, alp_pos, offene, preise, inds, uhr, assets
         elif kerzen_seit >= int(t["zeit_kerzen"]) and not gleicher_tag:
             grund = "Zeit"
         elif preis <= s:
-            grund = "Stop (Markt)"
+            grund = "Nachzieh-Stop (Markt)" if s > s_start else "Stop (Markt)"
         if grund and kann:
+            t["stop"] = s
             aus = verkaufen(sym, offene)
             trade_abschliessen(z, sym, aus if aus else preis, grund, now, cfg)
             continue
         # Stop pruefen: bei Krypto offene Orders mit "BTC/USD" suchen, nicht "BTCUSD"
         stops = [o for o in offene if o["side"] == "sell" and o["symbol"] in (sym, pos_sym(sym))]
-        if not stops and kann:
+        if s > s_alt * 1.002:  # Nachzieh-Stop ist gestiegen -> alten Stop bei Alpaca ersetzen
+            for o in stops:
+                api("DELETE", f"{TRADING}/v2/orders/{o['id']}", ok404=True)
+            if stops:
+                time.sleep(2)
+            stops = []
             try:
                 o = stop_setzen(sym, menge, s, assets, now, bruchteil=t.get("bruchteil", False))
-                t["stop_order_id"] = o["id"]
-                if not t.get("bruchteil"):
-                    protokoll(now, "STOP", f"{sym}: Stop fehlte -> neu gesetzt bei {zahl(s)}")
-            except Exception as ex:
-                warnung(z, f"stop-{sym}", f"❌ Stop für {kurz(sym)} geht nicht: {str(ex)[:120]}", now)
+                stops = [o]
+                t["stop"], t["stop_order_id"] = s, o["id"]
+                protokoll(now, "STOP", f"{sym}: Nachzieh-Stop {zahl(s_alt)} -> {zahl(s)}")
+                if s > e >= s_alt:
+                    melden(f"🔒 {kurz(sym)}: Stop jetzt über dem Einstieg ({zahl(s)} $) → Gewinn gesichert")
+            except Exception as ex:  # unten wird der alte Stop wieder gesetzt
+                s = s_alt
+                warnung(z, f"nachzieh-{sym}", f"⚠️ Nachzieh-Stop {kurz(sym)} ging nicht: {str(ex)[:100]}", now)
+        if not stops:
+            # Aktien ausserhalb der Boersenzeit: Stop fuer den naechsten Handelstag vormerken (Alpaca gibt ihn zur
+            # Eroeffnung frei) -> keine Luecke mehr zwischen 15:30 und dem ersten Bot-Lauf.
+            vormerken = aktie and not boerse
+            heute_ny = now.astimezone(NY).date().isoformat()
+            if not (vormerken and t.get("vormerken_fehler") == heute_ny):
+                try:
+                    o = stop_setzen(sym, menge, s, assets, now, bruchteil=t.get("bruchteil", False))
+                    t["stop_order_id"] = o["id"]
+                    if vormerken:
+                        protokoll(now, "STOP", f"{sym}: Stop fuer den naechsten Handelstag vorgemerkt ({zahl(s)})")
+                    elif not t.get("bruchteil"):
+                        protokoll(now, "STOP", f"{sym}: Stop fehlte -> neu gesetzt bei {zahl(s)}")
+                except Exception as ex:
+                    if vormerken:  # Alpaca nimmt ihn gerade nicht -> zur Eroeffnung nochmal (wie bisher)
+                        t["vormerken_fehler"] = heute_ny
+                    else:
+                        warnung(z, f"stop-{sym}", f"❌ Stop für {kurz(sym)} geht nicht: {str(ex)[:120]}", now)
 
 
 def unbekannte_positionen(z, cfg, now, alp_pos, offene, assets):
@@ -548,12 +593,16 @@ def kaufen(z, cfg, now, k, risiko, lern, konto, assets, offene_anz):
                        "client_order_id": cid + "-m"})
     else:
         ganz = math.floor(menge)
-        if ganz >= 1:  # ganze Stueck -> Bracket-Order (Stop + Ziel gleich bei Alpaca)
+        fest = math.isfinite(ziel)  # False = Nachzieh-Stop ohne festes Ziel -> keine Bracket-Order
+        if ganz >= 1 and fest:  # ganze Stueck -> Bracket-Order (Stop + Ziel gleich bei Alpaca)
             bracket = True
             o = order({"symbol": sym, "qty": str(ganz), "side": "buy", "type": "limit", "time_in_force": "gtc",
                        "limit_price": preis_txt(preis * 1.002), "order_class": "bracket",
                        "take_profit": {"limit_price": preis_txt(ziel)}, "stop_loss": {"stop_price": preis_txt(stop)},
                        "client_order_id": cid})
+        elif ganz >= 1 and not assets.get(sym, {}).get("bruchteil"):  # Nachzieh-Stop, ganze Stueck, Stop danach (gtc)
+            o = order({"symbol": sym, "qty": str(ganz), "side": "buy", "type": "limit", "time_in_force": "day",
+                       "limit_price": preis_txt(preis * 1.002), "client_order_id": cid})
         else:  # Bruchteil -> Kauf, dann Stop (Bruchteile koennen keine Bracket-Order)
             if not assets.get(sym, {}).get("bruchteil"):
                 return False, "keine Bruchteile moeglich"
@@ -583,7 +632,9 @@ def kaufen(z, cfg, now, k, risiko, lern, konto, assets, offene_anz):
         "stop": stop, "ziel": ziel, "menge": gekauft, "zeit": now.isoformat(), "zeit_kerzen": k["zeit_kerzen"],
         "stop_order_id": stop_id, "bracket": bracket, "bruchteil": bruchteil, "trend": k.get("trend"),
         "rsi": k.get("rsi"), "atr_pct": k.get("atr_pct"), "ki": k.get("ki"), "news": k.get("news", ""),
-        "punkte": k.get("punkte"), "info": k.get("info"), "kerze_t": k.get("kerze_t")}
+        "punkte": k.get("punkte"), "info": k.get("info"), "kerze_t": k.get("kerze_t"),
+        "stop_start": stop, "signal": "ja" if k.get("signal") else "nein", "filter": "ja" if k.get("filter") else "nein",
+        "ausstieg": "fest" if math.isfinite(ziel) else "nachziehen", "nachzieh_atr": k.get("nachzieh_atr", 3.0)}
     tag = z["tag"]
     if k["strategie"] != "START":
         tag["einstiege"] += 1
@@ -595,11 +646,11 @@ def kaufen(z, cfg, now, k, risiko, lern, konto, assets, offene_anz):
         melden(f"🧪 Start-Trade: Kauf {kurz(sym)} {zahl(einstieg)} $ ({gekauft * einstieg:.0f} $) · {ok}. "
                f"Verkauf in 1 Std.")
     else:
-        melden(f"🟢 Kauf {kurz(sym)} {zahl(einstieg)} $ · Stop {zahl(stop)} · Ziel {zahl(ziel)}{extra}")
+        melden(f"🟢 Kauf {kurz(sym)} {zahl(einstieg)} $ · Stop {zahl(stop)} · Ziel {ziel_txt(ziel)}{extra}")
     protokoll(now, "KAUF", f"{sym} {k['strategie']}{extra}: {gekauft:g} zu {zahl(einstieg)}, Stop {zahl(stop)}, "
-                           f"Ziel {zahl(ziel)}, Punkte {k.get('punkte')}, KI {k.get('ki')}")
+                           f"Ziel {ziel_txt(ziel)}, Punkte {k.get('punkte')}, KI {k.get('ki')}")
     journal(f"## Einstieg {kurz(sym)} {k['strategie']}{extra} | {now.astimezone(WIEN):%d.%m.%Y %H:%M}\n"
-            f"{gekauft:g} zu {zahl(einstieg)} · Stop {zahl(stop)} · Ziel {zahl(ziel)} · {k.get('info', '')} · "
+            f"{gekauft:g} zu {zahl(einstieg)} · Stop {zahl(stop)} · Ziel {ziel_txt(ziel)} · {k.get('info', '')} · "
             f"Markt-Filter {k.get('trend')} · RSI {k.get('rsi')} · ATR {k.get('atr_pct')} % · KI {k.get('ki')}\n")
     return True, ""
 
@@ -611,7 +662,8 @@ def schatten_neu(z, k, now, warum):
                    "strategie": k["strategie"], "zeit": now.isoformat(), "kerze_t": k["kerze_t"],
                    "einstieg": k["preis"], "stop": round(k["stop"], 6), "ziel": round(k["ziel"], 6),
                    "zeit_kerzen": k["zeit_kerzen"], "warum_nicht": warum[:120], "status": "offen",
-                   "ausstieg": "", "ausstieg_zeit": "", "r": ""})
+                   "ausstieg": "", "ausstieg_zeit": "", "r": "",
+                   "filter": "" if k.get("filter") is None else ("ja" if k.get("filter") else "nein")})
     schreib_csv(SCHATTEN, SCH_SPALTEN, zeilen)
 
 
@@ -625,24 +677,18 @@ def schatten_update(inds, cfg):
         if not k:
             continue
         e, stop, ziel = float(s["einstieg"]), float(s["stop"]), float(s["ziel"])
-        n = 0
-        for i, t in enumerate(k["t"]):
-            if t <= zeit(s["kerze_t"]):
-                continue
-            n += 1
-            aus = None
-            if k["l"][i] <= stop:
-                aus, g = min(stop, k["o"][i]), "Stop"
-            elif k["h"][i] >= ziel:
-                aus, g = ziel, "Ziel"
-            elif n >= int(s["zeit_kerzen"]):
-                aus, g = k["c"][i], "Zeit"
-            if aus is not None:
-                fee = cfg["gebuehr_krypto"] if ist_krypto(s["symbol"]) else cfg["slippage_aktie"]
-                s.update(status=g, ausstieg=round(aus, 6), ausstieg_zeit=t.isoformat(),
-                         r=round(((aus - e) - fee * (e + aus)) / (e - stop), 2))
-                fertig.append(s)
-                break
+        ab = zeit(s["kerze_t"])
+        j0 = next((i for i, t in enumerate(k["t"]) if t > ab), None)
+        if j0 is None or e <= stop:
+            continue
+        einst = cfg["strategien"].get(s["strategie"], {})
+        v = st.ausstieg_verlauf(k, j0, e, stop, ziel, int(s["zeit_kerzen"]), einst)
+        if v:
+            aus, g, j, _ = v
+            fee = cfg["gebuehr_krypto"] if ist_krypto(s["symbol"]) else cfg["slippage_aktie"]
+            s.update(status=g, ausstieg=round(aus, 6), ausstieg_zeit=k["t"][j].isoformat(),
+                     r=round(((aus - e) - fee * (e + aus)) / (e - stop), 2))
+            fertig.append(s)
     if fertig:
         schreib_csv(SCHATTEN, SCH_SPALTEN, zeilen)
     return fertig
@@ -678,7 +724,7 @@ def bericht(z, cfg, now, konto, filt, kandidaten, amp):
     eq = float(konto["equity"])
     start = z.get("start", {})
     s_eq = start.get("equity", 500.0)
-    zeilen = [f"# Bericht – Trading-Bot v3\n",
+    zeilen = [f"# Bericht – Trading-Bot {cfg.get('version', 'v3')}\n",
               f"Stand: **{now.astimezone(WIEN):%d.%m.%Y %H:%M}** Wien · Paper-Konto · automatisch geschrieben\n",
               "| | Wert |", "|---|---|",
               f"| Konto | **{zahl(eq)} $** ({eq / s_eq - 1:+.1%} seit Start {start.get('datum', '?')}) |",
@@ -694,11 +740,32 @@ def bericht(z, cfg, now, konto, filt, kandidaten, amp):
         zeilen += ["| Wert | Strategie | Einstieg | Stop | Ziel | seit |", "|---|---|---|---|---|---|"]
         for s, t in z["positionen"].items():
             zeilen.append(f"| {s} | {t['strategie']}{' (Lern)' if t.get('lern') else ''} | {zahl(t['einstieg'])} | "
-                          f"{zahl(t['stop'])} | {zahl(t['ziel'])} | {zeit(t['zeit']).astimezone(WIEN):%d.%m. %H:%M} |")
+                          f"{zahl(t['stop'])} | {ziel_txt(t['ziel'])} | {zeit(t['zeit']).astimezone(WIEN):%d.%m. %H:%M} |")
     else:
         zeilen.append("keine")
-    zeilen += ["", "## Trades", "```", *stats_text(), "```", "",
-               "## Beste Kandidaten gerade (Rangliste)", "",
+    zeilen += ["", "## Trades", "```", *stats_text(), "```", ""]
+    letzte = lies_csv(TRADES)[-8:]
+    if letzte:
+        zeilen += ["## Letzte Trades – Urteil", "", "| # | Wert | Strategie | R | Ausstieg | Urteil |", "|---|---|---|---|---|---|"]
+        for x in reversed(letzte):
+            zeilen.append(f"| {x['id']} | {kurz(x['symbol'])} | {x['strategie']}{' (Lern)' if x.get('lern') == 'ja' else ''} | "
+                          f"{float(x['r']):+.2f} | {x['grund']} | {nt.urteil(x)} |")
+        zeilen.append("")
+    noten = z.get("noten") or {}
+    if noten.get("strategien"):
+        zeilen += ["## Strategie-Noten (wer hat Vorrang?)", "",
+                   "Erwartung = Backtest (zählt wie 30 Trades) + echte Signale live. Gewicht = Faktor in der Rangliste. "
+                   "Unter −0,10R → pausiert (nur Schatten).", "",
+                   "| Strategie | Backtest R | Live-Trades | Live Summe R | Erwartung R | Gewicht | Status |",
+                   "|---|---|---|---|---|---|---|"]
+        for name, n in sorted(noten["strategien"].items(), key=lambda x: -x[1]["erwartung_r"]):
+            status = ("nur Schatten" if name in cfg.get("nur_schatten", []) else "⏸️ pausiert" if not n["ok"] else
+                      "✅ normal + Lern" if (noten.get("bestanden") or {}).get(name) or name in cfg.get("freigegeben", [])
+                      else "🧪 nur Lern-Trades")
+            zeilen.append(f"| {name} | {n['backtest_r']:+.2f} ({n['backtest_n']}) | {n['live_n']} | "
+                          f"{n['live_summe_r']:+.1f} | {n['erwartung_r']:+.3f} | {n['gewicht']:.2f} | {status} |")
+        zeilen.append("")
+    zeilen += ["## Beste Kandidaten gerade (Rangliste)", "",
                "| Wert | Strategie | Signal | Punkte | Info |", "|---|---|---|---|---|"]
     for k in sorted(kandidaten, key=lambda x: -x["punkte_lern"])[:10]:
         zeilen.append(f"| {k['symbol']} | {k['strategie']} | {'JA' if k['signal'] else 'nein'} | "
@@ -774,7 +841,10 @@ def _lauf(z, cfg, now, nur_pruefen):
             for s, k in daten.items():
                 k = fertige(k, stunden, now)
                 if len(k) >= 30:
-                    inds[(s, "tag" if art == "kt" else art)] = st.vorberechnen(k)
+                    ind = st.vorberechnen(k)
+                    inds[(s, "tag" if art == "kt" else art)] = ind
+                    if art == "kt":
+                        inds[(s, "ktag")] = ind  # gleiche Kerzen, eigene Strategien (breakout_ktag, trend_ktag)
         preise = letzte_preise(krypto, aktien)
     except Exception as e:
         daten_ok = False
@@ -791,14 +861,21 @@ def _lauf(z, cfg, now, nur_pruefen):
           f"{list(z['positionen'])} | Boerse {'offen' if boerse else 'zu'} | Filter {filt} | Daten {len(inds)}")
 
     # ---- alle Werte bewerten ----
-    passt = {}
+    passt, bt = {}, {}
     if BT_ERGEBNIS.exists():
         try:
-            passt = {k: v.get("bestanden") for k, v in json.loads(BT_ERGEBNIS.read_text())["strategien"].items()}
+            bt = json.loads(BT_ERGEBNIS.read_text())["strategien"]
+            passt = {k: v.get("bestanden") for k, v in bt.items()}
         except Exception:
-            passt = {}
+            passt, bt = {}, {}
+    noten = nt.berechnen(lies_csv(TRADES), lies_csv(SCHATTEN), bt, list(cfg["strategien"]))
+    noten["bestanden"] = {k: bool(v) for k, v in passt.items()}
+    z["noten"] = noten
     kandidaten = []
     for name, s in cfg["strategien"].items():
+        if name not in st.ART:  # unbekannte Strategie (z. B. strategien.py nicht hochgeladen) -> ueberspringen
+            protokoll(now, "WARNUNG", f"Strategie {name} unbekannt -> uebersprungen")
+            continue
         art = st.ART[name]
         werte = krypto if st.GRUPPE[art] == "krypto" else [x for x in aktien if x in aktien_alle]
         for sym in werte:
@@ -821,10 +898,12 @@ def _lauf(z, cfg, now, nur_pruefen):
                 "rsi": sg["rsi"], "atr_pct": round(sg["atr"] / preis * 100, 2), "frisch": alt_min <= HART["daten_max_alter_min"],
                 "filter": filter_ok(sym, cfg, filt),
                 "strategie_ok": bool(s.get("aktiv")) and name not in cfg.get("nur_schatten", [])
-                and (bool(passt.get(name)) or name in cfg.get("freigegeben", [])),
-                "trend": "AUF" if filter_ok(sym, cfg, filt) else "AB",
-                "punkte": st.punkte(sg, ind, i, tag_ind, float(s.get("gewicht", 1))),
-                "punkte_lern": st.punkte(sg, ind, i, tag_ind, 1.0, lern=True), "staerke": sg["staerke"]})
+                and (bool(passt.get(name)) or name in cfg.get("freigegeben", [])) and nt.strategie_ok(noten, name),
+                "note_ok": bool(s.get("aktiv")) and nt.strategie_ok(noten, name),
+                "trend": "AUF" if filter_ok(sym, cfg, filt) else "AB", "nachzieh_atr": s.get("nachzieh_atr", 3.0),
+                "punkte": st.punkte(sg, ind, i, tag_ind, float(s.get("gewicht", 1)) * nt.gewicht(noten, name, sym)),
+                "punkte_lern": st.punkte(sg, ind, i, tag_ind, float(s.get("gewicht", 1)) * nt.gewicht(noten, name, sym),
+                                         lern=True), "staerke": sg["staerke"]})
     # KI-Tipps ("beobachten" in der KI-Ampel): kleiner Bonus in der Rangliste
     tipps = {}
     for t in (amp or {}).get("beobachten") or []:
@@ -887,6 +966,8 @@ def _lauf(z, cfg, now, nur_pruefen):
             return "schon drin"
         if len(z["positionen"]) >= HART["max_positionen"]:
             return "max. 3 Positionen"
+        if ist_krypto(sym) and sum(1 for p in z["positionen"] if ist_krypto(p)) >= int(cfg.get("max_krypto_positionen", 2)):
+            return "max. Krypto-Positionen (Krypto faellt meist gemeinsam)"
         if sym in cfg.get("gesperrte_werte", []) or sym in ((amp or {}).get("gesperrt") or []):
             return "Wert gesperrt"
         sw = z.get("sperre_wert", {}).get(sym)
@@ -914,6 +995,8 @@ def _lauf(z, cfg, now, nur_pruefen):
         if k["schluessel"] in gesehen:
             continue
         warum = sperre or (None if k["filter"] else "Markt-Filter") or (
+            "nur Schatten (Einstellung)" if k["strategie"] in cfg.get("nur_schatten", []) else None) or (
+            None if k["note_ok"] else "Strategie pausiert (Note zu schlecht)") or (
             None if k["strategie_ok"] else "Strategie hat den Backtest nicht bestanden") or blockiert(k)
         if warum and warum.startswith(("US-Boerse", "Kurs aelter", "KI-Termin", "Daten")):
             continue  # nur kurz gesperrt -> naechster Lauf probiert es wieder
@@ -949,7 +1032,16 @@ def _lauf(z, cfg, now, nur_pruefen):
         if sperre:
             protokoll(now, "LERN", f"Lern-Trade gerade nicht moeglich: {sperre}")
         else:
-            moegliche = [k for k in kandidaten if not blockiert(k) and k["strategie"] not in cfg.get("nur_schatten", [])]
+            frei = [k for k in kandidaten if not blockiert(k) and k["strategie"] not in cfg.get("nur_schatten", [])]
+            moegliche = frei
+            if cfg.get("lern_nur_echte_signale"):
+                # Auswertung 01.12.: Lern-Trades mit "fast"-Signalen gegen den Markt-Filter = 6 Trades, -4,4R.
+                # Darum nur noch echte Signale, die zum Markt-Filter passen (inverse ETFs zaehlen, wenn der Markt faellt).
+                moegliche = [k for k in moegliche if k["signal"] and k["filter"]]
+            moegliche = [k for k in moegliche if k.get("note_ok", True)]  # pausierte Strategien (schlechte Note) nie
+            lern_offen = sum(1 for t in z["positionen"].values() if t.get("lern"))
+            if lern_offen >= int(cfg.get("max_lern_positionen", 2)):
+                moegliche = []  # mind. 1 Platz bleibt frei fuer normale (geprueft gute) Trades
             if moegliche:
                 k = max(moegliche, key=lambda x: x["punkte_lern"])
                 news, k["news"] = warn_news(k["symbol"], now)
@@ -965,8 +1057,12 @@ def _lauf(z, cfg, now, nur_pruefen):
                         z["tag"]["lern"] = True
                     else:
                         protokoll(now, "LERN", f"{k['symbol']}: {warum}")
+            elif lern_offen >= int(cfg.get("max_lern_positionen", 2)):
+                protokoll(now, "LERN", f"schon {lern_offen} Lern-Trades offen -> Platz bleibt fuer normale Trades")
+            elif not frei:
+                protokoll(now, "LERN", "alle Kandidaten blockiert (Plaetze voll, Boerse zu oder Sperre)")
             else:
-                protokoll(now, "LERN", "gerade kein moeglicher Kandidat")
+                protokoll(now, "LERN", "kein echtes Signal mit passendem Markt-Filter -> heute lieber kein Lern-Trade")
 
     # ---- KI-Tipps als eigene Schatten-Trades (1x pro Tag und Wert): waren die News-Tipps gut? ----
     for sym, grund in tipps.items():

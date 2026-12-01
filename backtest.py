@@ -35,6 +35,10 @@ NACHBARN = {  # je 2 Einstellungen nach oben/unten verschieben
     "ruecksetzer_4h": [("rsi_max", -5), ("rsi_max", 5), ("stop_atr", -0.2), ("stop_atr", 0.2)],
     "umkehr_tag": [("rsi_max", -5), ("rsi_max", 5), ("stop_atr", -0.2), ("stop_atr", 0.2)],
     "umkehr_4h": [("rsi_max", -5), ("rsi_max", 5), ("stop_atr", -0.2), ("stop_atr", 0.2)],
+    "breakout_tag_lauf": [("lookback", -15), ("lookback", 15), ("nachzieh_atr", -1), ("nachzieh_atr", 1)],
+    "trend_tag": [("tage", -30), ("tage", 30), ("nachzieh_atr", -1), ("nachzieh_atr", 1)],
+    "breakout_ktag": [("min_stimmen", -0.25), ("min_stimmen", 0.25), ("nachzieh_atr", -1), ("nachzieh_atr", 1)],
+    "trend_ktag": [("tage", -20), ("tage", 30), ("nachzieh_atr", -1), ("nachzieh_atr", 1)],
 }
 
 
@@ -50,6 +54,7 @@ def lade_daten(cfg):
     for art, tf in (("tag", "1Day"), ("4h", "4Hour"), ("1h", "1Hour")):
         d["krypto"][art] = bot.krypto_kerzen(krypto, tf, k_start, ende)
         print(f"Krypto {art}: " + ", ".join(f"{s} {len(v)}" for s, v in d["krypto"][art].items()), flush=True)
+    d["krypto"]["ktag"] = d["krypto"]["tag"]  # Krypto-Tages-Strategien (v3.2) nutzen die gleichen Tageskerzen
     d["aktien"]["tag"] = bot.aktien_kerzen(aktien, a_start, ende)
     print("Aktien: " + ", ".join(f"{s} {len(v)}" for s, v in d["aktien"]["tag"].items()), flush=True)
     return d
@@ -231,7 +236,7 @@ def auswerten(daten, cfg):
             "zwillinge": {"echt_prozent": round(echt, 3), "zufall_prozent": [round(x, 3) for x in zw],
                           "geschlagen": geschlagen},
             "nachbarn": nachbarn, "jahre": {str(j): kennzahlen(v) for j, v in sorted(jahre.items())},
-            "ausstiege": {g: sum(1 for t in alle if t["grund"] == g) for g in ("Ziel", "Stop", "Zeit")},
+            "ausstiege": {g: sum(1 for t in alle if t["grund"] == g) for g in ("Ziel", "Stop", "Nachzieh-Stop", "Zeit")},
         }
         print(f"{name}: bestanden={ergebnis[name]['bestanden']} | versteckt {kt} | Zwillinge {geschlagen}/10 | "
               f"Nachbarn {nb_ok}/4", flush=True)
@@ -240,7 +245,7 @@ def auswerten(daten, cfg):
 
 def bericht(ergebnis, cfg):
     now = datetime.now(timezone.utc)
-    zeilen = ["# Backtest v3 (Methode aus Video 1)", "",
+    zeilen = [f"# Backtest {cfg.get('version', 'v3')} (Methode aus Video 1)", "",
               f"Erstellt: {now:%d.%m.%Y %H:%M} UTC · Regeln aus `config.json` (vorher festgeschrieben) · "
               f"1 % Risiko pro Trade · Gebühren eingerechnet", "",
               "| Strategie | Bestanden | Versteckt: Trades · Schnitt · PF · Ertrag · Absturz | Üben: Schnitt | "

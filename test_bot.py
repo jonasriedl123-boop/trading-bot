@@ -34,6 +34,7 @@ class FakeAlpaca:
         self.pos, self.orders, self.n = {}, {}, 0
         self.trend = trend
         self.kurse = {}
+        self.boerse_offen = True
 
     def kerzen(self, sym, stunden, start, ende):
         rnd = random.Random(zlib.crc32(f"{sym}{stunden}".encode()))
@@ -97,7 +98,7 @@ class FakeAlpaca:
             return {"account_number": self.konto, "equity": str(eq), "cash": str(self.cash),
                     "last_equity": str(self.start_eq), "daytrade_count": 0}
         if p == "/v2/clock":
-            return {"is_open": True, "next_close": (JETZT[0] + timedelta(hours=2)).isoformat()}
+            return {"is_open": self.boerse_offen, "next_close": (JETZT[0] + timedelta(hours=2)).isoformat()}
         if p == "/v2/assets":
             return [{"symbol": s, "tradable": True, "min_order_size": "0.0001", "min_trade_increment": "0.000001",
                      "price_increment": "0.01"} for s in ["BTC/USD", "ETH/USD", "SOL/USD", "XRP/USD", "DOGE/USD",
@@ -225,6 +226,7 @@ def test_lern_trade():
     assert len(lern) == 1 and z["tag"]["lern"], (z["positionen"], bot.LOG)
     assert any("Lern-Trade" in x for x in bot.LOG), bot.LOG
     assert not [t for t in z["positionen"].values() if not t.get("lern")], "normaler Trade ohne Backtest!"
+    assert all(t["signal"] == "ja" and t["filter"] == "ja" for t in lern), lern  # v3.2: kein "fast"-Signal mehr
     assert (tmp / "schatten.csv").exists() or True
 
 
@@ -245,6 +247,115 @@ def test_notbremse_und_paper():
     except SystemExit:
         pass
     assert not fake2.orders and any("kein Paper-Konto" in x for x in bot.LOG)
+
+
+def _position(sym, art, strategie, einstieg, stop, tage, **extra):
+    return dict({"symbol": sym, "strategie": strategie, "lern": True, "art": art, "einstieg": einstieg, "stop": stop,
+                 "stop_start": stop, "ziel": float("inf"), "menge": 0.5, "zeit_kerzen": 60, "ausstieg": "nachziehen",
+                 "nachzieh_atr": 3.0, "signal": "ja", "filter": "ja", "bruchteil": False, "bracket": False,
+                 "zeit": (JETZT[0] - timedelta(days=tage)).isoformat()}, **extra)
+
+
+def test_nachzieh_stop_live():
+    """Steigender Kurs: Bot zieht den Stop nach, ersetzt die Stop-Order bei Alpaca, R bleibt am ersten Stop."""
+    fake = FakeAlpaca(trend=0.004)
+    neu_aufsetzen(fake)
+    JETZT[0] = datetime(2026, 12, 1, 19, 10, tzinfo=timezone.utc)
+    fake.kerzen("ETH/USD", 24, "", "z")  # Tageskurse -> aktueller Preis
+    preis = fake.kurse["ETH/USD"]
+    stop0 = preis * 0.6
+    fake.pos["ETHUSD"] = {"qty": 0.5, "avg": preis * 0.7, "sym": "ETH/USD"}
+    alt = fake.neue_order({"symbol": "ETH/USD", "qty": "0.498", "side": "sell", "type": "stop_limit",
+                           "time_in_force": "gtc", "stop_price": str(stop0), "limit_price": str(stop0 * 0.995)})
+    z = {"version": 3, "gesehen": {}, "start_trade": "fertig",
+         "positionen": {"ETH/USD": _position("ETH/USD", "ktag", "trend_ktag", preis * 0.7, stop0, 20)}}
+    bot.ZUSTAND.write_text(json.dumps(z))
+    bot.lauf()
+    z = json.loads(bot.ZUSTAND.read_text())
+    t = z["positionen"]["ETH/USD"]
+    assert stop0 < t["stop"] < preis, (stop0, t["stop"], preis)
+    assert t["stop_start"] == stop0
+    assert fake.orders[alt["id"]]["status"] == "canceled"
+    offen = [o for o in fake.orders.values() if o["status"] == "new" and o["symbol"] == "ETH/USD"]
+    assert len(offen) == 1 and abs(float(offen[0]["stop_price"]) - t["stop"]) / t["stop"] < 0.001, offen
+    assert "Nachzieh-Stop" in bot.PROTOKOLL.read_text()
+    assert any(x.startswith("🔒 ETH") for x in bot.LOG), bot.LOG  # Stop jetzt ueber dem Einstieg
+    # Stop wird ausgeloest -> Gewinn, R vom ERSTEN Stop gerechnet, Grund "Nachzieh-Stop"
+    v = fake.pos.pop("ETHUSD")
+    offen[0].update(status="filled", filled_avg_price=str(t["stop"]))
+    fake.cash += v["qty"] * t["stop"]
+    JETZT[0] += timedelta(minutes=30)
+    bot.LOG.clear()
+    bot.lauf()
+    tr = [x for x in bot.lies_csv(bot.TRADES) if x["symbol"] == "ETH/USD"][-1]
+    assert tr["grund"] == "Nachzieh-Stop" and float(tr["r"]) > 0.5, tr
+    assert float(tr["stop"]) == stop0 and float(tr["stop_ende"]) > stop0
+    assert bot.nt.urteil(tr).startswith("Können"), bot.nt.urteil(tr)
+
+
+def test_aktien_stop_wird_vorgemerkt():
+    """Boerse zu: Tages-Stop fuer Bruchteil-Aktien wird fuer den naechsten Handelstag vorgemerkt (keine Luecke)."""
+    fake = FakeAlpaca()
+    fake.boerse_offen = False
+    neu_aufsetzen(fake)
+    JETZT[0] = datetime(2026, 12, 1, 22, 30, tzinfo=timezone.utc)  # 23:30 Wien, Boerse zu
+    preis = fake.preis("PG")
+    fake.pos["PG"] = {"qty": 0.522, "avg": preis, "sym": "PG"}
+    pos = _position("PG", "tag", "breakout_tag", preis, preis * 0.97, 1, bruchteil=True, ziel=preis * 1.06,
+                    ausstieg="fest", zeit_kerzen=5)
+    pos["menge"] = 0.522
+    bot.ZUSTAND.write_text(json.dumps({"version": 3, "gesehen": {}, "start_trade": "fertig", "positionen": {"PG": pos}}))
+    bot.lauf()
+    stops = [o for o in fake.orders.values() if o["symbol"] == "PG" and o["side"] == "sell" and o["status"] == "new"]
+    assert len(stops) == 1 and stops[0]["time_in_force"] == "day" and stops[0]["type"] == "stop", stops
+    assert "vorgemerkt" in bot.PROTOKOLL.read_text()
+    bot.lauf()  # zweiter Lauf: kein doppelter Stop
+    stops = [o for o in fake.orders.values() if o["symbol"] == "PG" and o["side"] == "sell" and o["status"] == "new"]
+    assert len(stops) == 1, stops
+
+
+def test_max_lern_positionen():
+    """Schon 2 Lern-Trades offen -> kein dritter (1 Platz bleibt fuer gepruefte, normale Trades)."""
+    fake = FakeAlpaca(trend=-0.002)
+    neu_aufsetzen(fake)
+    JETZT[0] = datetime(2026, 12, 1, 19, 10, tzinfo=timezone.utc)
+    pos = {}
+    for sym in ("GLD", "TLT"):
+        p = fake.preis(sym)
+        fake.pos[sym] = {"qty": 0.2, "avg": p, "sym": sym}
+        fake.neue_order({"symbol": sym, "qty": "0.2", "side": "sell", "type": "stop", "time_in_force": "day",
+                         "stop_price": str(p * 0.9)})
+        pos[sym] = _position(sym, "tag", "breakout_tag", p, p * 0.9, 1, bruchteil=True, ziel=p * 1.2,
+                             ausstieg="fest", zeit_kerzen=5, menge=0.2)
+    bot.ZUSTAND.write_text(json.dumps({"version": 3, "gesehen": {}, "start_trade": "fertig", "positionen": pos}))
+    bot.lauf()
+    z = json.loads(bot.ZUSTAND.read_text())
+    assert set(z["positionen"]) == {"GLD", "TLT"}, list(z["positionen"])
+    assert "schon 2 Lern-Trades offen" in bot.PROTOKOLL.read_text()
+
+
+def test_max_krypto_positionen():
+    """2 Krypto-Positionen offen -> keine dritte Krypto (faellt meist gemeinsam). Boerse zu -> keine Aktie dazwischen."""
+    fake = FakeAlpaca(trend=0.003)
+    fake.boerse_offen = False
+    neu_aufsetzen(fake)
+    JETZT[0] = datetime(2026, 12, 1, 15, 10, tzinfo=timezone.utc)
+    (bot.BT_ERGEBNIS).write_text(json.dumps({"strategien": {
+        n: {"bestanden": True} for n in json.loads(bot.CONFIG.read_text())["strategien"]}}))
+    pos = {}
+    for sym in ("ETH/USD", "SOL/USD"):
+        fake.kerzen(sym, 24, "", "z")
+        p = fake.kurse[sym]
+        fake.pos[sym.replace("/", "")] = {"qty": 0.2, "avg": p, "sym": sym}
+        fake.neue_order({"symbol": sym, "qty": "0.199", "side": "sell", "type": "stop_limit", "time_in_force": "gtc",
+                         "stop_price": str(p * 0.8), "limit_price": str(p * 0.79)})
+        pos[sym] = _position(sym, "ktag", "trend_ktag", p, p * 0.8, 1, menge=0.2, lern=False)
+    bot.ZUSTAND.write_text(json.dumps({"version": 3, "gesehen": {}, "start_trade": "fertig", "positionen": pos}))
+    bot.lauf()
+    z = json.loads(bot.ZUSTAND.read_text())
+    krypto = [s for s in z["positionen"] if "/" in s]
+    assert sorted(krypto) == ["ETH/USD", "SOL/USD"], list(z["positionen"])
+    assert "max. Krypto-Positionen" in bot.SCHATTEN.read_text()
 
 
 if __name__ == "__main__":

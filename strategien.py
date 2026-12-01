@@ -9,9 +9,12 @@ from collections import deque
 
 # Welche Strategie auf welchen Kerzen und fuer welche Werte laeuft
 ART = {"breakout_tag": "tag", "ruecksetzer_tag": "tag", "umkehr_tag": "tag",
-       "breakout_4h": "4h", "ruecksetzer_4h": "4h", "umkehr_4h": "4h", "breakout_1h": "1h"}
-GRUPPE = {"tag": "aktien", "4h": "krypto", "1h": "krypto"}  # Tages-Strategien = Aktien/ETFs, 4h/1h = Krypto
-STUNDEN = {"tag": 24, "4h": 4, "1h": 1}
+       "breakout_4h": "4h", "ruecksetzer_4h": "4h", "umkehr_4h": "4h", "breakout_1h": "1h",
+       # v3.2: Gewinne laufen lassen (Nachzieh-Stop) + "Kurs steigt konstant" (Trend)
+       "breakout_tag_lauf": "tag", "trend_tag": "tag", "breakout_ktag": "ktag", "trend_ktag": "ktag"}
+# tag = Aktien/ETFs (Tageskerzen), ktag = Krypto-Tageskerzen, 4h/1h = Krypto
+GRUPPE = {"tag": "aktien", "ktag": "krypto", "4h": "krypto", "1h": "krypto"}
+STUNDEN = {"tag": 24, "ktag": 24, "4h": 4, "1h": 1}
 
 
 # ---------------- Indikatoren ----------------
@@ -110,12 +113,41 @@ def _vor(reihe, i):
     return reihe[i - 1] if i >= 1 else None
 
 
+def trend_reihe(ind, n, jahr_kerzen=252):
+    """
+    'Konstanter Trend' (Momentum nach Clenow): lineare Regression von log(Schluss) ueber die letzten n Kerzen.
+    Rueckgabe je Kerze: (Jahres-Steigung, R2) oder None. R2 nahe 1 = Kurs laeuft sehr gleichmaessig.
+    Nur Kerzen 0..i -> keine Zukunfts-Daten. Wird pro ind und n einmal gerechnet (Cache).
+    """
+    cache = ind.setdefault("_trend", {})
+    if (n, jahr_kerzen) in cache:
+        return cache[(n, jahr_kerzen)]
+    import math
+    y = [math.log(x) if x and x > 0 else None for x in ind["c"]]
+    xm = (n - 1) / 2
+    sxx = sum((x - xm) ** 2 for x in range(n))
+    out = [None] * len(y)
+    for i in range(n - 1, len(y)):
+        w = y[i - n + 1:i + 1]
+        if None in w:
+            continue
+        ym = sum(w) / n
+        sxy = sum((x - xm) * (v - ym) for x, v in enumerate(w))
+        syy = sum((v - ym) ** 2 for v in w)
+        b = sxy / sxx
+        r2 = (sxy * sxy) / (sxx * syy) if syy > 0 else 0.0
+        out[i] = (math.exp(b * jahr_kerzen) - 1, r2)
+    cache[(n, jahr_kerzen)] = out
+    return out
+
+
 # ---------------- Signale ----------------
 def signal(name, ind, i, s):
     """
     Rueckgabe dict: signal (bool), staerke (0..1), nah (0..1, wie knapp dran - fuer Lern-Trades),
     atr, rsi, info (Text). None, wenn zu wenig Daten.
     """
+    name = s.get("wie", name)  # z. B. breakout_tag_lauf: Einstieg wie breakout_tag, nur anderer Ausstieg
     c, o, h, l = ind["c"], ind["o"], ind["h"], ind["l"]
     a, r = ind["atr"][i], ind["rsi"][i]
     if a is None or r is None or a <= 0 or i < 3:
@@ -179,6 +211,23 @@ def signal(name, ind, i, s):
         sig = all(teile)
         return {**basis, "signal": sig, "staerke": 0.6 if sig else 0.0, "nah": sum(teile) / 3,
                 "info": "ueberverkauft {} unter Tief {} zurueck {}".format(*["ja" if x else "nein" for x in teile])}
+
+    if typ == "trend":  # Kurs steigt KONSTANT (gleichmaessig) -> mitlaufen. Inverse ETFs = Markt faellt konstant.
+        n = int(s.get("tage", 60))
+        tr = trend_reihe(ind, n, int(s.get("jahr_kerzen", 252)))[i]
+        s50, s200, e20 = ind["sma50"][i], ind["sma200"][i], ind["ema20"][i]
+        if tr is None or s50 is None or s200 is None or e20 is None:
+            return None
+        jahr, r2 = tr
+        teile = [jahr >= float(s.get("min_jahr", 0.3)),          # mind. +30 %/Jahr Tempo
+                 r2 >= float(s.get("min_r2", 0.6)),              # gleichmaessig, nicht zackig
+                 c[i] > s50 > s200,                               # Trend auf allen Ebenen
+                 c[i] - e20 <= float(s.get("max_abstand_atr", 2.0)) * a]  # nicht hinterherrennen
+        sig = all(teile)
+        wert = jahr * r2
+        return {**basis, "signal": sig, "staerke": _clip(0.5 + wert) if sig else 0.0, "nah": sum(teile) / 4,
+                "info": f"Trend {jahr:+.0%}/Jahr, Gleichmaessig R2 {r2:.2f}, "
+                        "Tempo {} Gleichm. {} Ebenen {} Abstand {}".format(*["ja" if x else "nein" for x in teile])}
     raise ValueError(f"unbekannte Strategie {name}")
 
 
@@ -194,10 +243,62 @@ def punkte(sig, ind, i, tag_ind=None, gewicht=1.0, lern=False):
     return round((0.6 * st + 0.2 * trend + 0.2 * vol) * gewicht, 4)
 
 
+def nachziehen(s):
+    return s.get("ausstieg") == "nachziehen"
+
+
 def ausstieg_preise(einstieg, a, s):
-    """Stop = stop_atr x ATR unter dem Einstieg, Ziel = ziel_r x Stop-Abstand darueber."""
+    """Stop = stop_atr x ATR unter dem Einstieg, Ziel = ziel_r x Stop-Abstand darueber.
+    Bei ausstieg = nachziehen gibt es kein festes Ziel (unendlich): der Stop zieht dem Kurs hinterher."""
     dist = float(s.get("stop_atr", 1.5)) * a
+    if nachziehen(s):
+        return einstieg - dist, float("inf")
     return einstieg - dist, einstieg + float(s.get("ziel_r", 2.0)) * dist
+
+
+def ausstieg_verlauf(ind, j0, einstieg, stop, ziel, zeit_k, s):
+    """
+    Gleiche Ausstiegs-Regeln fuer Backtest UND Schatten-Trades. Start bei Kerze j0 (= erste Kerze nach dem Signal,
+    Einstieg zu ihrer Eroeffnung). Pro Kerze: 1) Stop (zuerst, vorsichtig) 2) Ziel 3) Zeitstop (Schlusskurs).
+    Bei nachziehen steigt der Stop NACH jeder fertigen Kerze auf (hoechstes Hoch seit Einstieg - nachzieh_atr x ATR).
+    Rueckgabe (ausstieg, grund, j, stop_am_ende) oder None, wenn der Trade am Ende der Daten noch offen ist.
+    """
+    nach = nachziehen(s)
+    k_atr = float(s.get("nachzieh_atr", 3.0))
+    stop_start, hoch = stop, einstieg
+    for j in range(j0, len(ind["c"])):
+        o, h, l, c = ind["o"][j], ind["h"][j], ind["l"][j], ind["c"][j]
+        if l <= stop:
+            return min(stop, o), ("Nachzieh-Stop" if stop > stop_start else "Stop"), j, stop
+        if h >= ziel:
+            return max(ziel, o), "Ziel", j, stop
+        if j - j0 + 1 >= zeit_k:
+            return c, "Zeit", j, stop
+        if nach:
+            hoch = max(hoch, h)
+            a = ind["atr"][j]
+            if a:
+                stop = max(stop, hoch - k_atr * a)
+    return None
+
+
+def nachzieh_stop(ind, ein_t, stunden, einstieg, stop_start, s):
+    """
+    Fuer den LIVE-Bot: wo steht der Nachzieh-Stop jetzt? Nur fertige Kerzen (ind), Stop faellt nie.
+    Kauf-Kerze (hat VOR dem Kauf begonnen): nur ihr Schluss zaehlt, denn ihr Hoch kann vor dem Kauf gewesen sein.
+    Kerzen, die beim Kauf oder danach beginnen: ihr Hoch zaehlt (wie im Backtest).
+    """
+    from datetime import timedelta
+    k_atr = float(s.get("nachzieh_atr", 3.0))
+    stop, hoch = float(stop_start), float(einstieg)
+    for i, t in enumerate(ind["t"]):
+        if t + timedelta(hours=stunden) <= ein_t:
+            continue  # ganz vor dem Kauf
+        hoch = max(hoch, ind["c"][i] if t < ein_t else ind["h"][i])
+        a = ind["atr"][i]
+        if a:
+            stop = max(stop, hoch - k_atr * a)
+    return stop
 
 
 def ueber_200(ind):
@@ -226,21 +327,11 @@ def simuliere(kerzen, ind, name, s, erlaubt=None, gebuehr=0.0, ab=None, bis=None
             continue
         e = ind["o"][i + 1]
         stop, ziel = ausstieg_preise(e, sg["atr"], s)
-        risiko = e - stop
-        aus, grund, j = None, None, i + 1
-        while j < n:
-            k = kerzen[j]
-            if k["l"] <= stop:
-                aus, grund = min(stop, k["o"]), "Stop"
-            elif k["h"] >= ziel:
-                aus, grund = max(ziel, k["o"]) if k["o"] > ziel else ziel, "Ziel"
-            elif j - i >= zeit_k:
-                aus, grund = k["c"], "Zeit"
-            if aus is not None:
-                break
-            j += 1
-        if aus is None:
+        risiko = e - stop  # 1R = Abstand zum ERSTEN Stop (auch wenn der Stop spaeter nachzieht)
+        v = ausstieg_verlauf(ind, i + 1, e, stop, ziel, zeit_k, s)
+        if v is None:
             break  # Trade am Ende der Daten noch offen -> nicht zaehlen
+        aus, grund, j, _ = v
         r = ((aus - e) - gebuehr * (e + aus)) / risiko
         trades.append({"ein_t": ind["t"][i + 1], "aus_t": ind["t"][j], "ein": e, "aus": aus, "stop": stop,
                        "r": round(r, 4), "kerzen": j - i, "grund": grund})

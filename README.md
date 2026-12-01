@@ -1,12 +1,14 @@
-# Trading-Bot v3 (Alpaca Paper)
+# Trading-Bot v3.2 (Alpaca Paper)
 
 Bot von Jonas. Handelt **nur Spielgeld** (Alpaca Paper, 500 $). Läuft auf GitHub alle 30 Min., Laptop kann aus sein.
 Plan: **[BOT-PLAN.md](BOT-PLAN.md)** · Stand: **[BERICHT.md](BERICHT.md)** · Backtest: **[BACKTEST.md](BACKTEST.md)**
 
 ## Was er macht
 - Bewertet jeden Lauf **~45 Werte**: 7 Kryptos (24/7) + 33 US-Aktien/ETFs + GLD/TLT + inverse ETFs (SH, PSQ, BITI) für fallende Kurse.
-- Strategien: **Breakout** (Haupt-Strategie), **Rücksetzer im Aufwärtstrend**, **Überverkauft-Umkehr** + Markt-Filter (BTC/SPY über 200-Tage-Schnitt).
-- Kauft die **besten** Signale (Rangliste), immer mit Stop. Bis 20:00 kein Trade → **Lern-Trade** mit halbem Risiko.
+- Strategien: **Breakout**, **Rücksetzer im Aufwärtstrend**, **Überverkauft-Umkehr**, seit v3.2 **Trend** (Kurs steigt konstant) und
+  Varianten mit **Nachzieh-Stop** (Gewinne laufen lassen) + Markt-Filter (BTC/SPY über 200-Tage-Schnitt).
+- Kauft die **besten** Signale (Rangliste × **Noten**: was bisher gut lief, bekommt Vorrang; schlechte Strategien pausieren), immer mit Stop.
+- **Lern-Trades** (10/15/20 Uhr, halbes Risiko) nur mit vollem Signal + passendem Markt-Filter, max. 2 gleichzeitig.
 - Schreibt jedes nicht genommene Signal als **Schatten-Trade** mit und lernt jeden Sonntag daraus.
 - Meldet jeden Kauf/Verkauf, Fehler und abends eine Zeile aufs Handy (**ntfy**).
 
@@ -22,6 +24,7 @@ Plan: **[BOT-PLAN.md](BOT-PLAN.md)** · Stand: **[BERICHT.md](BERICHT.md)** · B
 | Datei | Was |
 |---|---|
 | `bot.py` / `strategien.py` | Bot / Strategien + Indikatoren (gleicher Code wie im Backtest) |
+| `noten.py` | Noten für Strategien und Werte (Backtest + echte Signale) und Kurz-Urteil pro Trade |
 | `config.json` | Einstellungen, die das Lernen langsam verbessert |
 | `goal.yaml` | Ziel-Datei (Messlatte) |
 | `BERICHT.md` / `JOURNAL.md` / `ANALYSEN.md` | Stand / jeder Trade / Claudes Erklärung |

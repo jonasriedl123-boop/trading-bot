@@ -16,9 +16,16 @@
 | 26.11.2026 | Backtest v3: **keine** Strategie besteht | – | Bot macht nur Lern-Trades. |
 | 26.11.2026 | Lern-Trades 1 → bis zu 3 pro Tag (10/15/20 Uhr), neue Option `freigegeben` | – | Wunsch Jonas: am Wochenende mit wenig Einsatz lernen, ab Montag 30.11. die besten 1–2 Strategien (aus Lern- + Schatten-Trades + Backtest) mit 0,5 % Risiko handeln. Nach 20 Trades prüfen. |
 | 26.11.2026 | `breakout_1h` → `nur_schatten` | echt → nur Schatten | Backtest −0,36R/Trade, 0,5 % Krypto-Gebühr frisst kleine 1h-Bewegungen. Wunsch Jonas: im Schatten weiter testen und am Sonntag anschauen. |
-| 26.11.2026 | KI-Ampel `beobachten` (News-Chancen) | neu | Wunsch Jonas: morgens auch Chancen suchen. Bonus +0,1 in der Rangliste + Schatten-Trade `news_tipp`. Sonntag prüfen, ob die Tipps etwas bringen. |
+| 26.11.2026 | KI-Ampel `beobachten` (News-Chancen) | neu | Wunsch Jonas: morgens auch Chancen suchen. Bonus +0,1 in der Rangliste + Schatten-Trade `news_tipp`. Sonntag prüfen, ob die Tipps etwas bringen. || 01.12.2026 | **v3.2 (Umbau nach Analyse, Wunsch Jonas)** – mehrere Änderungen auf einmal wie bei v3, darum wird ab hier neu gemessen | siehe unten | Analyse aller Trades in `ANALYSEN.md` |
+| 01.12.2026 | v3.2: Lern-Trades nur mit **vollem Signal + passendem Markt-Filter**, max. 2 gleichzeitig | jedes „fast“-Signal → nur echte | 6 Lern-Trades, keiner mit vollem Signal, alle gegen den Filter → 1 Treffer, −4,4R. Gefilterte Schatten-Signale: 20 Trades −13,1R → der Filter hatte recht. |
+| 01.12.2026 | v3.2: **Nachzieh-Stop** + neue Strategien `breakout_tag_lauf`, `trend_tag`, `breakout_ktag`, `trend_ktag` | neu | Backtest `breakout_tag`: 63 % der Trades endeten am 5-Tage-Zeitstop → Gewinner zu früh abgeschnitten. Trade #7 war +1,29R im Plus und endete −1,25R. Trend = Wunsch Jonas („Kurse, die konstant steigen/fallen“). Handeln normal erst nach bestandenem Backtest. |
+| 01.12.2026 | v3.2: **Noten** (`noten.py`) – Backtest + echte Signale bestimmen Vorrang, Erwartung < −0,10R → pausiert | `gewicht` fest → automatisch | Wunsch Jonas: bessere Strategien bevorzugen. Pausiert ab Start: `breakout_4h`, `breakout_1h`, `ruecksetzer_4h`, `umkehr_tag` (Backtest negativ). |
+| 01.12.2026 | v3.2: Aktien-Stops (Bruchteile) werden **nach Börsenschluss für den nächsten Tag vorgemerkt** | Lücke ab 15:30 → keine | PG war am 01.12. 43 Min. ohne Stop (Stop erst 16:13 Wien gesetzt). |
 
 ## Lektionen
+- 01.12.: Lern-Trades auf „fast“-Signale gegen den Trend = Rauschen handeln. Markt-Filter hat 20 schlechte Signale (−13,1R) richtig gesperrt.
+- 01.12.: Krypto-Gebühren (0,5 % hin+zurück) kosten pro Trade ca. 0,25R – bei engen Stops frisst das den Vorteil. Krypto darum nur noch mit Tageskerzen (weite Stops → ca. 0,05R).
+- 01.12.: Feste 5-Tage-Zeitstops schneiden Gewinner ab. Trend-Strategien brauchen einen Nachzieh-Stop.
 _(Claude trägt jeden Sonntag ein, was die Trades gezeigt haben)_
 
 ## Wochen-Rückblicke

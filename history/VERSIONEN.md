@@ -7,3 +7,4 @@ Wird es schlechter → `python3 lernen.py zurueck history/<datei>`.
 |---|---|---|
 | 2026-11-25 | v2-btc/ | Alter Bot: nur BTC/BITI, Setups L1/L2/S1, KI-Experiment (Backtest 2023–2026: −18 %) |
 | 2026-11-26 | (config.json v3) | Umbau nach BOT-PLAN.md Teil B: viele Werte, Breakout + Rücksetzer + Umkehr, Lern-Trades |
+| 2026-12-01 | config-2026-12-01-1724.json | vor v3.2 (Stand v3 ohne Änderungen): Nachzieh-Stop, Trend-Strategien, Noten, Lern-Trades nur echte Signale (Analyse 01.12.) |

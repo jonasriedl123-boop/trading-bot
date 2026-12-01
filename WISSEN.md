@@ -17,11 +17,25 @@
 | `breakout_4h`, `breakout_1h` | Krypto | Mehrere Rückblicke stimmen ab (Schluss über Hoch der letzten X Kerzen). Mehr Stimmen = mehr Risiko (0,5–1,5 %) | 1,5 ATR / 2R / 2 Tage bzw. 6 Std. |
 | `ruecksetzer_tag/_4h` | Aktien / Krypto | Aufwärtstrend, Rücklauf an EMA20, RSI < 45, grüne Kerze über Vorhoch | 1,2 ATR / 2R |
 | `umkehr_tag/_4h` | Aktien / Krypto | Überverkauft (RSI < 30 oder weit unter SMA20), Fall unter altes Tief, Schluss wieder drüber | 1 ATR / 1,5R |
+| `breakout_tag_lauf` (v3.2) | Aktien/ETFs | wie `breakout_tag` (55-Tage-Hoch + über SMA200) | 2 ATR / **Nachzieh-Stop** 3 ATR unter dem Hoch seit Kauf / 60 Tage |
+| `trend_tag` (v3.2) | Aktien/ETFs | Kurs steigt **konstant**: Regression 90 Tage ≥ +30 %/Jahr, R² ≥ 0,6, Kurs > SMA50 > SMA200, max. 2 ATR über EMA20 | 2 ATR / Nachzieh-Stop 3 ATR / 60 Tage |
+| `breakout_ktag` (v3.2) | Krypto (Tageskerzen) | Rückblicke 20/30/40/55 Tage stimmen ab (min. 50 %) | 2 ATR / Nachzieh-Stop 3 ATR / 60 Tage |
+| `trend_ktag` (v3.2) | Krypto (Tageskerzen) | wie `trend_tag`, 60 Tage, ≥ +50 %/Jahr | 2 ATR / Nachzieh-Stop 3 ATR / 60 Tage |
 
+- **Nachzieh-Stop (v3.2):** kein festes Ziel. Nach jeder fertigen Kerze steigt der Stop auf „höchster Kurs seit Kauf − 3 ATR“,
+  er fällt nie. 1R bleibt der Abstand zum **ersten** Stop (`stop_start`). Gleiche Rechnung im Backtest (`ausstieg_verlauf`) und
+  live (`nachzieh_stop`). Warum: Im Backtest endeten 63 % der `breakout_tag`-Trades am 5-Tage-Zeitstop → Gewinner wurden zu früh abgeschnitten.
+- **Noten (v3.2, `noten.py`):** Erwartung = (30 × Backtest-Schnitt + Summe der echten Signale live) / (30 + Anzahl live).
+  Zählt nur Trades mit vollem Signal und Schatten-Trades mit passendem Markt-Filter. Gewicht in der Rangliste = 1 + 4 × Erwartung
+  (0,25–2). Erwartung < −0,10R → Strategie **pausiert** (nur Schatten), bis neue Daten sie wieder heben. Werte-Note max. ±15 %.
+  Steht im `BERICHT.md` unter „Strategie-Noten“.
 - **Markt-Filter:** BTC über SMA200 (Tag) → Krypto-Käufe erlaubt, sonst nur BITI. SPY über SMA200 → Aktien, sonst nur SH/PSQ. GLD/TLT immer.
 - **Rangliste:** Signal-Stärke 60 % + Trend 20 % + Volumen 20 % (× `gewicht` der Strategie). Beste zuerst.
 - **Normal handeln** nur Strategien, die den Backtest bestanden haben (`daten/backtest_ergebnis.json`) oder in `freigegeben` stehen.
-- **Lern-Trades:** Zusätzlich zu normalen Trades (Wunsch Jonas 26.11.): um 10, 15 und 20 Uhr Wien (`lern_zeiten_wien`) je 1 Lern-Trade mit dem besten Kandidaten, 0,5 % Risiko (darf alles testen, markiert `lern=ja`).
+- **Lern-Trades:** Zusätzlich zu normalen Trades (Wunsch Jonas 26.11.): um 10, 15 und 20 Uhr Wien (`lern_zeiten_wien`) je 1 Lern-Trade mit dem besten Kandidaten, 0,5 % Risiko (markiert `lern=ja`).
+  **Seit v3.2 (01.12.):** nur noch **volles Signal + passender Markt-Filter** (`lern_nur_echte_signale`), nie mit pausierter Strategie,
+  max. **2 Lern-Trades gleichzeitig** (`max_lern_positionen`) → 1 Platz bleibt für geprüfte, normale Trades.
+  Grund: Die ersten 6 Lern-Trades waren alle „fast“-Signale gegen den Markt-Filter → 1 Treffer, −4,4R.
 - **`nur_schatten`** in `config.json`: nie echt handeln, nur als Schatten-Trade mitrechnen (seit 26.11.: `breakout_1h`, Gebühren zu hoch). Am Sonntag prüfen, ob es live doch Sinn macht.
 - **`freigegeben`** in `config.json`: Strategien, die Claude am Sonntag trotz Backtest freischaltet (Jonas hat am 26.11. zugestimmt). Dann zuerst `risiko_normal` 0.005, nach 20 Trades prüfen → 0.01 oder wieder raus.
 - **Start-Trade:** einmalig ~15 $ BTC mit Stop, nach 1 Std. verkauft → Handy „✅ Start-Trade hat funktioniert“.
@@ -37,7 +51,10 @@
   Aktien/ETFs: keine Provision.
 - Krypto: `market`, `limit`, `stop_limit`, Gültigkeit `gtc`/`ioc`. Kein Short. Orders/offene Orders mit `BTC/USD` suchen, Position heißt `BTCUSD`.
 - Aktien ganze Stück → **Bracket-Order** (Stop + Ziel bei Alpaca, `gtc`). Bruchteile können keine Bracket-Order und nur
-  `day` → der Bot setzt den Stop jeden Handelstag beim ersten Lauf nach Börsenstart neu (Lücke ~15–30 Min. nach 15:30).
+  `day`. **Seit v3.2:** Der Bot merkt den Tages-Stop schon nach Börsenschluss für den nächsten Tag vor (Alpaca: Orders nach
+  16:00 New York werden für den nächsten Handelstag eingereiht) → keine Lücke mehr nach 15:30. Lehnt Alpaca ab, setzt er ihn
+  wie früher beim ersten Lauf nach Börsenstart. Nachzieh-Strategien kaufen ohne Bracket (kein festes Ziel), Stop danach.
+- **Shorten** geht bei Alpaca erst ab **2.000 $** Konto (Margin). Darum fallende Kurse nur über inverse ETFs.
 - **PDT-Regel** (< 25.000 $): max. 3 Daytrades in 5 Tagen → Aktien mind. über Nacht halten. Bot kauft keine Aktien mehr ab 3 Daytrades.
 - Kursdaten: Krypto gratis; Aktien-Tageskerzen SIP (15 Min. verzögert gratis), Live-Kurse IEX.
 - US-Börse Mo–Fr 15:30–22:00 Wien (Sommerzeit-Wechsel: USA 08.03.2027, EU 28.03.2027 → 3 Wochen 14:30–21:00).

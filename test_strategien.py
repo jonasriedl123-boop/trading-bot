@@ -101,6 +101,99 @@ def test_zufall_hat_keinen_vorteil():
         assert summe / n < 0.35, (name, summe / n, n)
 
 
+def test_trend_erkennt_konstanten_anstieg():
+    """Gleichmaessig steigender Kurs -> Signal. Fallend oder wild hin und her -> kein Signal."""
+    import math as m
+    t0 = datetime(2020, 1, 1, tzinfo=timezone.utc)
+    def reihe(f):
+        out = []
+        for i in range(300):
+            c = f(i)
+            out.append({"t": t0 + timedelta(days=i), "o": c * 0.998, "h": c * 1.01, "l": c * 0.99, "c": c, "v": 1})
+        return out
+    s = CFG["strategien"]["trend_tag"]
+    for name, f, soll in (("steigt", lambda i: 100 * m.exp(0.002 * i) * (1 + 0.003 * m.sin(i)), True),
+                          ("faellt", lambda i: 100 * m.exp(-0.002 * i), False),
+                          ("zackig", lambda i: 100 + 25 * m.sin(i / 6), False)):
+        k = reihe(f)
+        sg = st.signal("trend_tag", st.vorberechnen(k), len(k) - 1, s)
+        assert sg["signal"] == soll, (name, sg)
+
+
+def test_nachzieh_stop_laesst_gewinne_laufen():
+    """Kurs steigt stark und faellt dann: fester Ausstieg nimmt +2R, Nachzieh-Stop reitet den Trend weiter."""
+    t0 = datetime(2020, 1, 1, tzinfo=timezone.utc)
+    k = [{"t": t0 + timedelta(days=i), "o": 100, "h": 101, "l": 99, "c": 100, "v": 1} for i in range(260)]
+    k.append({"t": t0 + timedelta(days=260), "o": 100, "h": 106, "l": 99.5, "c": 105, "v": 1})  # Ausbruch
+    c = 105.0
+    for d in range(30):  # 30 Tage gleichmaessig rauf (+1,5 %/Tag), kleine Kerzen
+        o, c = c, c * 1.015
+        k.append({"t": t0 + timedelta(days=261 + d), "o": o, "h": c * 1.003, "l": o * 0.997, "c": c, "v": 1})
+    for d in range(10):  # dann Absturz
+        o, c = c, c * 0.95
+        k.append({"t": t0 + timedelta(days=291 + d), "o": o, "h": o, "l": c, "c": c, "v": 1})
+    ind = st.vorberechnen(k)
+    fest = st.simuliere(k, ind, "breakout_tag", CFG["strategien"]["breakout_tag"])
+    lauf = st.simuliere(k, ind, "breakout_tag_lauf", CFG["strategien"]["breakout_tag_lauf"])
+    assert fest and lauf, (fest, lauf)
+    assert lauf[0]["grund"] == "Nachzieh-Stop" and lauf[0]["r"] > 3, lauf[0]
+    assert lauf[0]["r"] > fest[0]["r"], (fest[0], lauf[0])
+    assert lauf[0]["stop"] < lauf[0]["ein"]  # 1R bleibt der ERSTE Stop
+
+
+def test_live_nachzieh_stop_wie_backtest():
+    """Der Live-Bot (nachzieh_stop) muss den Stop genau gleich rechnen wie der Backtest (ausstieg_verlauf)."""
+    k = fake_kerzen(400, seed=3, drift=0.004, vola=0.01)
+    s = {"ausstieg": "nachziehen", "nachzieh_atr": 2.5}
+    ind = st.vorberechnen(k)
+    j0, e = 300, k[300]["o"]
+    stop0 = e - 3 * ind["atr"][299]
+    natuerlich = st.ausstieg_verlauf(ind, j0, e, stop0, float("inf"), 999, s)
+    ende = natuerlich[2] if natuerlich else len(k) - 2
+    ms = sorted({j0, j0 + 3, (j0 + ende) // 2, ende - 2})
+    assert ende - j0 >= 8, ende  # Testdaten muessen eine Weile im Trade bleiben
+    for m in [x for x in ms if j0 <= x < ende - 1]:
+        k2 = [dict(x) for x in k[:m + 2]]
+        k2[m + 1] = dict(k2[m + 1], l=0.01, o=k2[m + 1]["o"])  # Kerze m+1 crasht -> Ausstieg am aktuellen Stop
+        ind2 = st.vorberechnen(k2)
+        v = st.ausstieg_verlauf(ind2, j0, e, stop0, float("inf"), 999, s)
+        assert v and v[2] == m + 1, (m, v)
+        live = st.nachzieh_stop(st.vorberechnen(k[:m + 1]), k[j0]["t"], 4, e, stop0, s)
+        assert abs(live - v[3]) < 1e-9, (m, live, v[3])
+    # Kauf MITTEN in einer Kerze: deren Hoch zaehlt nicht (kann vor dem Kauf gewesen sein), nur ihr Schluss
+    mitte = k[j0]["t"] + timedelta(hours=2)
+    a = st.nachzieh_stop(st.vorberechnen(k[:j0 + 1]), mitte, 4, e, stop0, s)
+    b = st.nachzieh_stop(st.vorberechnen(k[:j0 + 1]), k[j0]["t"], 4, e, stop0, s)
+    assert a <= b
+
+
+def test_noten_bevorzugen_gute_strategien():
+    import noten as nt
+    bt = {"gut": {"versteckt": {"n": 300, "schnitt_r": 0.10}}, "schlecht": {"versteckt": {"n": 300, "schnitt_r": -0.2}},
+          "wenig": {"versteckt": {"n": 5, "schnitt_r": 0.9}}}
+    # alte Lern-Trades ohne volles Signal + Schatten gegen den Filter zaehlen NICHT
+    trades = [{"strategie": "gut", "symbol": "A", "r": "-1.2", "info": "Trend ja Ruecklauf ja RSI nein"},
+              {"strategie": "START", "symbol": "BTC/USD", "r": "-0.4", "info": "Test"},
+              {"strategie": "gut", "symbol": "A", "r": "2.0", "signal": "ja", "filter": "ja"},
+              {"strategie": "gut", "symbol": "A", "r": "-1.0", "info": "Schluss 10 vs 55-Tage-Hoch 9", "trend": "AB"}]
+    schatten = [{"strategie": "schlecht", "symbol": "B", "r": "-1", "status": "Stop", "filter": ""},
+                {"strategie": "schlecht", "symbol": "B", "r": "1.5", "status": "Ziel", "filter": "ja"},
+                {"strategie": "neu", "symbol": "C", "r": "", "status": "offen", "filter": "ja"}]
+    n = nt.berechnen(trades, schatten, bt, ["gut", "schlecht", "wenig", "neu"])
+    g, s, w, neu = (n["strategien"][x] for x in ("gut", "schlecht", "wenig", "neu"))
+    assert g["live_n"] == 1 and abs(g["erwartung_r"] - (30 * 0.10 + 2.0) / 31) < 1e-3, g
+    assert s["live_n"] == 1 and not s["ok"] and s["gewicht"] < 1, s
+    assert w["backtest_r"] == 0 and w["ok"], w  # Backtest mit nur 5 Trades = kein Vorwissen
+    assert neu["erwartung_r"] == 0 and neu["gewicht"] == 1 and neu["ok"], neu
+    assert g["gewicht"] > neu["gewicht"] > s["gewicht"]
+    assert 0.85 <= nt.gewicht(n, "gut", "A") / g["gewicht"] <= 1.15
+    # Urteile
+    assert nt.urteil(trades[0]).startswith("Fehler: kein volles Signal")
+    assert nt.urteil({"strategie": "x", "r": "1.2", "grund": "Nachzieh-Stop", "signal": "ja", "filter": "ja"}).startswith("Können")
+    assert nt.urteil({"strategie": "x", "r": "-1", "grund": "Stop", "mfe_r": "1.3", "signal": "ja",
+                      "filter": "ja"}).startswith("Pech: war schon")
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
