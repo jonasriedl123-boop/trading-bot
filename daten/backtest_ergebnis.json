@@ -1,6 +1,6 @@
 {
- "erstellt": "2026-11-26T21:42:35.890930+00:00",
- "version": "v3",
+ "erstellt": "2026-12-01T20:33:56.720614+00:00",
+ "version": "v3.2",
  "strategien": {
   "breakout_tag": {
    "bestanden": false,
@@ -14,44 +14,44 @@
     "Nachbar-Einstellungen gehen auch (≥ 3 von 4)": true
    },
    "gruppe": "aktien",
-   "zeitraum": "2016-01-04 bis 2026-11-25, versteckt ab 2023-08-19",
+   "zeitraum": "2016-01-04 bis 2026-11-30, versteckt ab 2023-08-23",
    "ueben": {
-    "n": 2674,
+    "n": 2675,
     "treffer": 0.493,
     "schnitt_r": 0.034,
-    "summe_r": 91.2,
+    "summe_r": 91.1,
     "pf": 1.09,
-    "ertrag": 1.1801,
+    "ertrag": 1.1761,
     "absturz": 0.5573
    },
    "versteckt": {
     "n": 1219,
     "treffer": 0.496,
     "schnitt_r": 0.024,
-    "summe_r": 29.6,
+    "summe_r": 29.4,
     "pf": 1.06,
-    "ertrag": 0.2596,
+    "ertrag": 0.257,
     "absturz": 0.2285
    },
    "halten_versteckt": {
-    "ertrag": 0.7142,
-    "absturz": 0.2018
+    "ertrag": 0.7707,
+    "absturz": 0.202
    },
    "zwillinge": {
-    "echt_prozent": 1.098,
+    "echt_prozent": 1.094,
     "zufall_prozent": [
-     0.708,
-     2.242,
-     1.312,
-     1.707,
-     1.457,
-     2.378,
-     -1.163,
-     3.786,
-     0.236,
-     2.652
+     0.635,
+     3.665,
+     1.602,
+     2.22,
+     1.023,
+     3.17,
+     1.15,
+     3.089,
+     3.046,
+     1.766
     ],
-    "geschlagen": 3
+    "geschlagen": 2
    },
    "nachbarn": [
     {
@@ -59,9 +59,9 @@
      "n": 1288,
      "treffer": 0.502,
      "schnitt_r": 0.027,
-     "summe_r": 34.4,
+     "summe_r": 34.2,
      "pf": 1.07,
-     "ertrag": 0.3181,
+     "ertrag": 0.3154,
      "absturz": 0.2358
     },
     {
@@ -69,9 +69,9 @@
      "n": 1174,
      "treffer": 0.493,
      "schnitt_r": 0.013,
-     "summe_r": 15.4,
+     "summe_r": 15.2,
      "pf": 1.03,
-     "ertrag": 0.0972,
+     "ertrag": 0.095,
      "absturz": 0.2683
     },
     {
@@ -79,19 +79,19 @@
      "n": 1266,
      "treffer": 0.474,
      "schnitt_r": 0.039,
-     "summe_r": 49.7,
+     "summe_r": 49.4,
      "pf": 1.08,
-     "ertrag": 0.5095,
+     "ertrag": 0.5059,
      "absturz": 0.2703
     },
     {
      "aenderung": "stop_atr +0.25",
-     "n": 1194,
+     "n": 1195,
      "treffer": 0.509,
-     "schnitt_r": 0.038,
-     "summe_r": 45.0,
+     "schnitt_r": 0.037,
+     "summe_r": 44.2,
      "pf": 1.11,
-     "ertrag": 0.491,
+     "ertrag": 0.4786,
      "absturz": 0.1821
     }
    ],
@@ -187,19 +187,20 @@
      "absturz": 0.1636
     },
     "2026": {
-     "n": 284,
-     "treffer": 0.475,
-     "schnitt_r": 0.005,
-     "summe_r": 1.5,
+     "n": 285,
+     "treffer": 0.474,
+     "schnitt_r": 0.004,
+     "summe_r": 1.1,
      "pf": 1.01,
-     "ertrag": -0.0033,
+     "ertrag": -0.0071,
      "absturz": 0.2268
     }
    },
    "ausstiege": {
     "Ziel": 297,
     "Stop": 1142,
-    "Zeit": 2454
+    "Nachzieh-Stop": 0,
+    "Zeit": 2455
    }
   },
   "breakout_4h": {
@@ -214,84 +215,84 @@
     "Nachbar-Einstellungen gehen auch (≥ 3 von 4)": false
    },
    "gruppe": "krypto",
-   "zeitraum": "2021-01-01 bis 2026-11-25, versteckt ab 2025-02-17",
+   "zeitraum": "2021-01-01 bis 2026-11-30, versteckt ab 2025-02-20",
    "ueben": {
-    "n": 755,
+    "n": 756,
     "treffer": 0.348,
-    "schnitt_r": -0.167,
-    "summe_r": -126.4,
-    "pf": 0.75,
-    "ertrag": -0.7337,
+    "schnitt_r": -0.169,
+    "summe_r": -127.7,
+    "pf": 0.74,
+    "ertrag": -0.7372,
     "absturz": 0.7913
    },
    "versteckt": {
-    "n": 385,
-    "treffer": 0.351,
-    "schnitt_r": -0.173,
-    "summe_r": -66.4,
+    "n": 384,
+    "treffer": 0.352,
+    "schnitt_r": -0.17,
+    "summe_r": -65.1,
     "pf": 0.75,
-    "ertrag": -0.5018,
+    "ertrag": -0.4951,
     "absturz": 0.5189
    },
    "halten_versteckt": {
-    "ertrag": -0.5631,
-    "absturz": 0.6922
+    "ertrag": -0.5592,
+    "absturz": 0.692
    },
    "zwillinge": {
-    "echt_prozent": -2.696,
+    "echt_prozent": -2.676,
     "zufall_prozent": [
-     -1.066,
-     -1.752,
-     -1.727,
-     -3.836,
-     -3.39,
-     -3.263,
-     -2.019,
-     -2.026,
-     -3.479,
-     -2.054
+     -1.69,
+     -2.238,
+     -0.851,
+     -3.26,
+     -2.647,
+     -3.558,
+     -1.658,
+     -2.054,
+     -2.394,
+     -0.592
     ],
-    "geschlagen": 4
+    "geschlagen": 2
    },
    "nachbarn": [
     {
      "aenderung": "min_stimmen -0.2",
-     "n": 548,
-     "treffer": 0.323,
-     "schnitt_r": -0.231,
-     "summe_r": -126.6,
+     "n": 542,
+     "treffer": 0.325,
+     "schnitt_r": -0.226,
+     "summe_r": -122.5,
      "pf": 0.67,
-     "ertrag": -0.7301,
+     "ertrag": -0.7187,
      "absturz": 0.7352
     },
     {
      "aenderung": "min_stimmen +0.2",
-     "n": 309,
-     "treffer": 0.346,
-     "schnitt_r": -0.174,
-     "summe_r": -53.7,
-     "pf": 0.75,
-     "ertrag": -0.4308,
+     "n": 308,
+     "treffer": 0.347,
+     "schnitt_r": -0.17,
+     "summe_r": -52.4,
+     "pf": 0.76,
+     "ertrag": -0.4232,
      "absturz": 0.447
     },
     {
      "aenderung": "stop_atr -0.25",
-     "n": 411,
-     "treffer": 0.336,
-     "schnitt_r": -0.213,
-     "summe_r": -87.7,
+     "n": 410,
+     "treffer": 0.337,
+     "schnitt_r": -0.21,
+     "summe_r": -86.3,
      "pf": 0.72,
-     "ertrag": -0.5991,
+     "ertrag": -0.5935,
      "absturz": 0.6049
     },
     {
      "aenderung": "stop_atr +0.25",
-     "n": 359,
-     "treffer": 0.365,
-     "schnitt_r": -0.129,
-     "summe_r": -46.4,
+     "n": 358,
+     "treffer": 0.366,
+     "schnitt_r": -0.126,
+     "summe_r": -45.1,
      "pf": 0.8,
-     "ertrag": -0.3884,
+     "ertrag": -0.3806,
      "absturz": 0.4171
     }
    ],
@@ -345,6 +346,7 @@
    "ausstiege": {
     "Ziel": 281,
     "Stop": 611,
+    "Nachzieh-Stop": 0,
     "Zeit": 248
    }
   },
@@ -360,85 +362,85 @@
     "Nachbar-Einstellungen gehen auch (≥ 3 von 4)": false
    },
    "gruppe": "krypto",
-   "zeitraum": "2021-01-01 bis 2026-11-25, versteckt ab 2025-02-17",
+   "zeitraum": "2021-01-01 bis 2026-11-30, versteckt ab 2025-02-20",
    "ueben": {
-    "n": 2750,
-    "treffer": 0.337,
-    "schnitt_r": -0.342,
-    "summe_r": -940.8,
+    "n": 2764,
+    "treffer": 0.336,
+    "schnitt_r": -0.343,
+    "summe_r": -948.6,
     "pf": 0.48,
     "ertrag": -0.9999,
     "absturz": 0.9999
    },
    "versteckt": {
-    "n": 1440,
-    "treffer": 0.331,
-    "schnitt_r": -0.363,
-    "summe_r": -522.6,
+    "n": 1426,
+    "treffer": 0.334,
+    "schnitt_r": -0.361,
+    "summe_r": -514.7,
     "pf": 0.47,
-    "ertrag": -0.9951,
-    "absturz": 0.9951
+    "ertrag": -0.9947,
+    "absturz": 0.9948
    },
    "halten_versteckt": {
-    "ertrag": -0.5631,
-    "absturz": 0.6922
+    "ertrag": -0.5592,
+    "absturz": 0.692
    },
    "zwillinge": {
-    "echt_prozent": -7.174,
+    "echt_prozent": -7.057,
     "zufall_prozent": [
-     -7.104,
-     -8.009,
-     -7.557,
-     -7.138,
-     -8.211,
-     -7.824,
-     -7.347,
-     -6.71,
-     -6.517,
-     -8.244
+     -6.964,
+     -7.562,
+     -6.569,
+     -8.117,
+     -7.619,
+     -7.707,
+     -8.148,
+     -6.763,
+     -8.405,
+     -7.55
     ],
-    "geschlagen": 6
+    "geschlagen": 7
    },
    "nachbarn": [
     {
      "aenderung": "min_stimmen -0.25",
-     "n": 2040,
-     "treffer": 0.318,
+     "n": 2021,
+     "treffer": 0.32,
      "schnitt_r": -0.387,
-     "summe_r": -788.6,
+     "summe_r": -781.1,
      "pf": 0.43,
-     "ertrag": -0.9997,
-     "absturz": 0.9997
+     "ertrag": -0.9996,
+     "absturz": 0.9996
     },
     {
      "aenderung": "min_stimmen +0.25",
-     "n": 997,
-     "treffer": 0.342,
-     "schnitt_r": -0.357,
-     "summe_r": -356.1,
-     "pf": 0.48,
-     "ertrag": -0.9734,
-     "absturz": 0.9746
+     "n": 989,
+     "treffer": 0.345,
+     "schnitt_r": -0.355,
+     "summe_r": -351.6,
+     "pf": 0.49,
+     "ertrag": -0.9722,
+     "absturz": 0.9739
     },
     {
      "aenderung": "stop_atr -0.25",
-     "n": 1512,
-     "treffer": 0.325,
-     "schnitt_r": -0.448,
-     "summe_r": -676.8,
-     "pf": 0.43,
-     "ertrag": -0.999,
-     "absturz": 0.999
+     "n": 1498,
+     "treffer": 0.328,
+     "schnitt_r": -0.446,
+     "summe_r": -667.9,
+     "pf": 0.44,
+     "ertrag": -0.9989,
+     "absturz": 0.9989
     },
     {
      "aenderung": "stop_atr +0.25",
-     "n": 1391,
-     "treffer": 0.335,
-     "schnitt_r": -0.306,
-     "summe_r": -426.1,
-     "pf": 0.48,
-     "ertrag": -0.9869,
-     "absturz": 0.9869
+     "n": 1377,
+     "treffer": 0.338,
+     "schnitt_r": -0.304,
+     "summe_r": -418.9,
+     "pf": 0.49,
+     "ertrag": -0.9859,
+     "absturz": 0.9861
     }
    ],
    "jahre": {
@@ -491,6 +493,7 @@
    "ausstiege": {
     "Ziel": 562,
     "Stop": 1582,
+    "Nachzieh-Stop": 0,
     "Zeit": 2046
    }
   },
@@ -506,84 +509,84 @@
     "Nachbar-Einstellungen gehen auch (≥ 3 von 4)": true
    },
    "gruppe": "aktien",
-   "zeitraum": "2016-01-04 bis 2026-11-25, versteckt ab 2023-08-19",
+   "zeitraum": "2016-01-04 bis 2026-11-30, versteckt ab 2023-08-23",
    "ueben": {
-    "n": 1313,
-    "treffer": 0.455,
-    "schnitt_r": 0.01,
-    "summe_r": 13.5,
-    "pf": 1.02,
-    "ertrag": 0.0482,
-    "absturz": 0.5382
+    "n": 1323,
+    "treffer": 0.454,
+    "schnitt_r": 0.007,
+    "summe_r": 8.7,
+    "pf": 1.01,
+    "ertrag": -0.0013,
+    "absturz": 0.5647
    },
    "versteckt": {
-    "n": 715,
-    "treffer": 0.478,
-    "schnitt_r": 0.025,
-    "summe_r": 17.9,
-    "pf": 1.05,
-    "ertrag": 0.1382,
+    "n": 705,
+    "treffer": 0.481,
+    "schnitt_r": 0.032,
+    "summe_r": 22.7,
+    "pf": 1.07,
+    "ertrag": 0.1946,
     "absturz": 0.4813
    },
    "halten_versteckt": {
-    "ertrag": 0.7142,
-    "absturz": 0.2018
+    "ertrag": 0.7707,
+    "absturz": 0.202
    },
    "zwillinge": {
-    "echt_prozent": -0.092,
+    "echt_prozent": 0.071,
     "zufall_prozent": [
-     0.368,
-     2.698,
-     0.595,
-     -0.191,
-     1.433,
-     1.338,
-     -0.22,
-     1.401,
-     -0.388,
-     0.934
+     0.172,
+     2.067,
+     0.411,
+     0.599,
+     1.144,
+     1.102,
+     -0.636,
+     1.237,
+     0.354,
+     0.523
     ],
-    "geschlagen": 3
+    "geschlagen": 1
    },
    "nachbarn": [
     {
      "aenderung": "rsi_max -5",
-     "n": 379,
-     "treffer": 0.507,
-     "schnitt_r": 0.102,
-     "summe_r": 38.5,
-     "pf": 1.22,
-     "ertrag": 0.4281,
+     "n": 369,
+     "treffer": 0.512,
+     "schnitt_r": 0.117,
+     "summe_r": 43.3,
+     "pf": 1.26,
+     "ertrag": 0.4989,
      "absturz": 0.1494
     },
     {
      "aenderung": "rsi_max +5",
-     "n": 1116,
-     "treffer": 0.465,
-     "schnitt_r": -0.004,
-     "summe_r": -4.0,
-     "pf": 0.99,
-     "ertrag": -0.1111,
+     "n": 1100,
+     "treffer": 0.466,
+     "schnitt_r": 0.0,
+     "summe_r": 0.1,
+     "pf": 1.0,
+     "ertrag": -0.0737,
      "absturz": 0.6824
     },
     {
      "aenderung": "stop_atr -0.2",
-     "n": 724,
-     "treffer": 0.45,
-     "schnitt_r": 0.025,
-     "summe_r": 18.4,
-     "pf": 1.05,
-     "ertrag": 0.1297,
+     "n": 714,
+     "treffer": 0.452,
+     "schnitt_r": 0.03,
+     "summe_r": 21.7,
+     "pf": 1.06,
+     "ertrag": 0.1686,
      "absturz": 0.5226
     },
     {
      "aenderung": "stop_atr +0.2",
-     "n": 706,
-     "treffer": 0.499,
-     "schnitt_r": 0.035,
-     "summe_r": 25.0,
-     "pf": 1.08,
-     "ertrag": 0.2326,
+     "n": 696,
+     "treffer": 0.5,
+     "schnitt_r": 0.04,
+     "summe_r": 27.8,
+     "pf": 1.09,
+     "ertrag": 0.2682,
      "absturz": 0.4041
     }
    ],
@@ -691,6 +694,7 @@
    "ausstiege": {
     "Ziel": 237,
     "Stop": 794,
+    "Nachzieh-Stop": 0,
     "Zeit": 997
    }
   },
@@ -706,84 +710,84 @@
     "Nachbar-Einstellungen gehen auch (≥ 3 von 4)": false
    },
    "gruppe": "krypto",
-   "zeitraum": "2021-01-01 bis 2026-11-25, versteckt ab 2025-02-17",
+   "zeitraum": "2021-01-01 bis 2026-11-30, versteckt ab 2025-02-20",
    "ueben": {
-    "n": 189,
-    "treffer": 0.354,
-    "schnitt_r": -0.176,
-    "summe_r": -33.2,
-    "pf": 0.74,
-    "ertrag": -0.2935,
+    "n": 191,
+    "treffer": 0.361,
+    "schnitt_r": -0.169,
+    "summe_r": -32.4,
+    "pf": 0.75,
+    "ertrag": -0.2876,
     "absturz": 0.2935
    },
    "versteckt": {
-    "n": 78,
-    "treffer": 0.397,
-    "schnitt_r": -0.113,
-    "summe_r": -8.8,
-    "pf": 0.82,
-    "ertrag": -0.0901,
+    "n": 76,
+    "treffer": 0.382,
+    "schnitt_r": -0.127,
+    "summe_r": -9.7,
+    "pf": 0.81,
+    "ertrag": -0.0976,
     "absturz": 0.2054
    },
    "halten_versteckt": {
-    "ertrag": -0.5631,
-    "absturz": 0.6922
+    "ertrag": -0.5592,
+    "absturz": 0.692
    },
    "zwillinge": {
-    "echt_prozent": -0.266,
+    "echt_prozent": -0.289,
     "zufall_prozent": [
-     -0.647,
-     -0.265,
-     0.296,
-     -0.675,
-     -0.711,
-     -0.954,
-     -0.599,
-     -0.606,
-     -0.077,
-     -0.8
+     -0.035,
+     -0.656,
+     -0.604,
+     -0.372,
+     -0.621,
+     -1.368,
+     -0.104,
+     -0.07,
+     -0.289,
+     -0.63
     ],
     "geschlagen": 7
    },
    "nachbarn": [
     {
      "aenderung": "rsi_max -5",
-     "n": 10,
-     "treffer": 0.5,
-     "schnitt_r": 0.132,
-     "summe_r": 1.3,
-     "pf": 1.27,
-     "ertrag": 0.0125,
+     "n": 9,
+     "treffer": 0.444,
+     "schnitt_r": 0.083,
+     "summe_r": 0.8,
+     "pf": 1.15,
+     "ertrag": 0.0067,
      "absturz": 0.0349
     },
     {
      "aenderung": "rsi_max +5",
-     "n": 199,
-     "treffer": 0.372,
-     "schnitt_r": -0.163,
-     "summe_r": -32.4,
-     "pf": 0.76,
-     "ertrag": -0.2885,
+     "n": 195,
+     "treffer": 0.369,
+     "schnitt_r": -0.158,
+     "summe_r": -30.8,
+     "pf": 0.77,
+     "ertrag": -0.2771,
      "absturz": 0.3005
     },
     {
      "aenderung": "stop_atr -0.2",
-     "n": 79,
-     "treffer": 0.354,
-     "schnitt_r": -0.26,
-     "summe_r": -20.5,
-     "pf": 0.66,
-     "ertrag": -0.1912,
+     "n": 77,
+     "treffer": 0.338,
+     "schnitt_r": -0.279,
+     "summe_r": -21.5,
+     "pf": 0.65,
+     "ertrag": -0.1992,
      "absturz": 0.2562
     },
     {
      "aenderung": "stop_atr +0.2",
-     "n": 77,
-     "treffer": 0.403,
-     "schnitt_r": -0.062,
-     "summe_r": -4.7,
-     "pf": 0.89,
-     "ertrag": -0.0513,
+     "n": 75,
+     "treffer": 0.387,
+     "schnitt_r": -0.073,
+     "summe_r": -5.4,
+     "pf": 0.87,
+     "ertrag": -0.058,
      "absturz": 0.1651
     }
    ],
@@ -837,6 +841,7 @@
    "ausstiege": {
     "Ziel": 67,
     "Stop": 138,
+    "Nachzieh-Stop": 0,
     "Zeit": 62
    }
   },
@@ -852,84 +857,84 @@
     "Nachbar-Einstellungen gehen auch (≥ 3 von 4)": false
    },
    "gruppe": "aktien",
-   "zeitraum": "2016-01-04 bis 2026-11-25, versteckt ab 2023-08-19",
+   "zeitraum": "2016-01-04 bis 2026-11-30, versteckt ab 2023-08-23",
    "ueben": {
-    "n": 243,
-    "treffer": 0.424,
-    "schnitt_r": -0.105,
-    "summe_r": -25.6,
-    "pf": 0.82,
-    "ertrag": -0.2401,
+    "n": 246,
+    "treffer": 0.427,
+    "schnitt_r": -0.099,
+    "summe_r": -24.3,
+    "pf": 0.83,
+    "ertrag": -0.2299,
     "absturz": 0.3933
    },
    "versteckt": {
-    "n": 184,
-    "treffer": 0.424,
-    "schnitt_r": -0.115,
-    "summe_r": -21.2,
-    "pf": 0.81,
-    "ertrag": -0.2018,
+    "n": 181,
+    "treffer": 0.42,
+    "schnitt_r": -0.124,
+    "summe_r": -22.5,
+    "pf": 0.8,
+    "ertrag": -0.2123,
     "absturz": 0.233
    },
    "halten_versteckt": {
-    "ertrag": 0.7142,
-    "absturz": 0.2018
+    "ertrag": 0.7707,
+    "absturz": 0.202
    },
    "zwillinge": {
-    "echt_prozent": -0.737,
+    "echt_prozent": -0.729,
     "zufall_prozent": [
-     -0.288,
-     0.502,
-     0.801,
-     -0.136,
-     1.129,
-     -0.134,
-     0.049,
-     0.418,
-     -0.49,
-     -0.818
+     -0.367,
+     0.096,
+     1.021,
+     0.653,
+     0.342,
+     0.077,
+     -0.905,
+     0.619,
+     -0.564,
+     -0.051
     ],
     "geschlagen": 1
    },
    "nachbarn": [
     {
      "aenderung": "rsi_max -5",
-     "n": 118,
-     "treffer": 0.458,
-     "schnitt_r": -0.07,
-     "summe_r": -8.3,
-     "pf": 0.87,
-     "ertrag": -0.087,
+     "n": 116,
+     "treffer": 0.448,
+     "schnitt_r": -0.092,
+     "summe_r": -10.7,
+     "pf": 0.84,
+     "ertrag": -0.1083,
      "absturz": 0.1297
     },
     {
      "aenderung": "rsi_max +5",
-     "n": 387,
-     "treffer": 0.46,
+     "n": 381,
+     "treffer": 0.459,
      "schnitt_r": -0.029,
-     "summe_r": -11.4,
+     "summe_r": -10.9,
      "pf": 0.95,
-     "ertrag": -0.1333,
+     "ertrag": -0.129,
      "absturz": 0.2879
     },
     {
      "aenderung": "stop_atr -0.2",
-     "n": 186,
-     "treffer": 0.409,
-     "schnitt_r": -0.109,
-     "summe_r": -20.4,
-     "pf": 0.83,
-     "ertrag": -0.1968,
+     "n": 183,
+     "treffer": 0.404,
+     "schnitt_r": -0.123,
+     "summe_r": -22.4,
+     "pf": 0.81,
+     "ertrag": -0.2131,
      "absturz": 0.2513
     },
     {
      "aenderung": "stop_atr +0.2",
-     "n": 179,
-     "treffer": 0.43,
-     "schnitt_r": -0.115,
-     "summe_r": -20.7,
-     "pf": 0.79,
-     "ertrag": -0.1955,
+     "n": 176,
+     "treffer": 0.426,
+     "schnitt_r": -0.124,
+     "summe_r": -21.9,
+     "pf": 0.78,
+     "ertrag": -0.205,
      "absturz": 0.2419
     }
    ],
@@ -1037,6 +1042,7 @@
    "ausstiege": {
     "Ziel": 121,
     "Stop": 210,
+    "Nachzieh-Stop": 0,
     "Zeit": 96
    }
   },
@@ -1052,84 +1058,84 @@
     "Nachbar-Einstellungen gehen auch (≥ 3 von 4)": false
    },
    "gruppe": "krypto",
-   "zeitraum": "2021-01-01 bis 2026-11-25, versteckt ab 2025-02-17",
+   "zeitraum": "2021-01-01 bis 2026-11-30, versteckt ab 2025-02-20",
    "ueben": {
-    "n": 169,
-    "treffer": 0.414,
-    "schnitt_r": -0.124,
-    "summe_r": -20.9,
-    "pf": 0.81,
-    "ertrag": -0.1986,
+    "n": 172,
+    "treffer": 0.424,
+    "schnitt_r": -0.102,
+    "summe_r": -17.6,
+    "pf": 0.84,
+    "ertrag": -0.1717,
     "absturz": 0.3896
    },
    "versteckt": {
-    "n": 99,
-    "treffer": 0.525,
-    "schnitt_r": 0.055,
-    "summe_r": 5.4,
-    "pf": 1.1,
-    "ertrag": 0.0479,
+    "n": 96,
+    "treffer": 0.51,
+    "schnitt_r": 0.022,
+    "summe_r": 2.1,
+    "pf": 1.04,
+    "ertrag": 0.0138,
     "absturz": 0.1739
    },
    "halten_versteckt": {
-    "ertrag": -0.5631,
-    "absturz": 0.6922
+    "ertrag": -0.5592,
+    "absturz": 0.692
    },
    "zwillinge": {
-    "echt_prozent": 0.585,
+    "echt_prozent": 0.502,
     "zufall_prozent": [
-     -1.027,
-     -0.281,
-     -0.06,
-     -0.65,
-     -0.422,
-     -0.928,
-     -1.034,
-     -0.649,
-     0.042,
-     -1.095
+     -0.318,
+     -1.187,
+     -0.589,
+     -0.76,
+     -0.657,
+     -0.627,
+     -0.694,
+     -0.907,
+     -0.485,
+     -0.93
     ],
     "geschlagen": 10
    },
    "nachbarn": [
     {
      "aenderung": "rsi_max -5",
-     "n": 43,
-     "treffer": 0.674,
-     "schnitt_r": 0.418,
-     "summe_r": 18.0,
-     "pf": 2.07,
-     "ertrag": 0.1929,
+     "n": 42,
+     "treffer": 0.667,
+     "schnitt_r": 0.405,
+     "summe_r": 17.0,
+     "pf": 2.01,
+     "ertrag": 0.1815,
      "absturz": 0.0457
     },
     {
      "aenderung": "rsi_max +5",
-     "n": 204,
-     "treffer": 0.441,
-     "schnitt_r": -0.166,
-     "summe_r": -33.9,
-     "pf": 0.75,
-     "ertrag": -0.298,
+     "n": 197,
+     "treffer": 0.426,
+     "schnitt_r": -0.193,
+     "summe_r": -38.0,
+     "pf": 0.72,
+     "ertrag": -0.326,
      "absturz": 0.4442
     },
     {
      "aenderung": "stop_atr -0.2",
-     "n": 100,
-     "treffer": 0.46,
-     "schnitt_r": -0.122,
-     "summe_r": -12.2,
-     "pf": 0.82,
-     "ertrag": -0.122,
+     "n": 97,
+     "treffer": 0.464,
+     "schnitt_r": -0.11,
+     "summe_r": -10.7,
+     "pf": 0.84,
+     "ertrag": -0.1088,
      "absturz": 0.2607
     },
     {
      "aenderung": "stop_atr +0.2",
-     "n": 95,
-     "treffer": 0.558,
-     "schnitt_r": 0.119,
-     "summe_r": 11.3,
-     "pf": 1.25,
-     "ertrag": 0.1127,
+     "n": 92,
+     "treffer": 0.543,
+     "schnitt_r": 0.087,
+     "summe_r": 8.0,
+     "pf": 1.18,
+     "ertrag": 0.0771,
      "absturz": 0.1641
     }
    ],
@@ -1183,7 +1189,704 @@
    "ausstiege": {
     "Ziel": 109,
     "Stop": 128,
+    "Nachzieh-Stop": 0,
     "Zeit": 31
+   }
+  },
+  "breakout_tag_lauf": {
+   "bestanden": false,
+   "kriterien": {
+    "mind. 20 Trades (versteckt)": true,
+    "Gewinn nach Gebühren (versteckt)": true,
+    "versteckt mind. halb so gut wie Üben": true,
+    "besser als Halten (Ertrag/Absturz)": true,
+    "besser als Zufall (≥ 8 von 10 Zwillingen)": false,
+    "max. 50 % Absturz": true,
+    "Nachbar-Einstellungen gehen auch (≥ 3 von 4)": true
+   },
+   "gruppe": "aktien",
+   "zeitraum": "2016-01-04 bis 2026-11-30, versteckt ab 2023-08-23",
+   "ueben": {
+    "n": 990,
+    "treffer": 0.426,
+    "schnitt_r": 0.255,
+    "summe_r": 252.1,
+    "pf": 1.55,
+    "ertrag": 9.8002,
+    "absturz": 0.3434
+   },
+   "versteckt": {
+    "n": 471,
+    "treffer": 0.38,
+    "schnitt_r": 0.162,
+    "summe_r": 76.3,
+    "pf": 1.32,
+    "ertrag": 1.0158,
+    "absturz": 0.198
+   },
+   "halten_versteckt": {
+    "ertrag": 0.7707,
+    "absturz": 0.202
+   },
+   "zwillinge": {
+    "echt_prozent": 2.921,
+    "zufall_prozent": [
+     3.615,
+     -0.858,
+     4.639,
+     3.796,
+     3.274,
+     3.684,
+     4.102,
+     3.129,
+     2.476,
+     1.896
+    ],
+    "geschlagen": 3
+   },
+   "nachbarn": [
+    {
+     "aenderung": "lookback -15",
+     "n": 494,
+     "treffer": 0.385,
+     "schnitt_r": 0.215,
+     "summe_r": 106.3,
+     "pf": 1.44,
+     "ertrag": 1.705,
+     "absturz": 0.205
+    },
+    {
+     "aenderung": "lookback +15",
+     "n": 446,
+     "treffer": 0.377,
+     "schnitt_r": 0.163,
+     "summe_r": 72.6,
+     "pf": 1.33,
+     "ertrag": 0.9517,
+     "absturz": 0.1855
+    },
+    {
+     "aenderung": "nachzieh_atr -1",
+     "n": 674,
+     "treffer": 0.381,
+     "schnitt_r": 0.045,
+     "summe_r": 30.0,
+     "pf": 1.12,
+     "ertrag": 0.2957,
+     "absturz": 0.2
+    },
+    {
+     "aenderung": "nachzieh_atr +1",
+     "n": 394,
+     "treffer": 0.371,
+     "schnitt_r": 0.283,
+     "summe_r": 111.6,
+     "pf": 1.47,
+     "ertrag": 1.7849,
+     "absturz": 0.2371
+    }
+   ],
+   "jahre": {
+    "2016": {
+     "n": 35,
+     "treffer": 0.514,
+     "schnitt_r": 0.851,
+     "summe_r": 29.8,
+     "pf": 2.97,
+     "ertrag": 0.3321,
+     "absturz": 0.1341
+    },
+    "2017": {
+     "n": 193,
+     "treffer": 0.477,
+     "schnitt_r": 0.353,
+     "summe_r": 68.2,
+     "pf": 1.82,
+     "ertrag": 0.9233,
+     "absturz": 0.2218
+    },
+    "2018": {
+     "n": 154,
+     "treffer": 0.357,
+     "schnitt_r": -0.081,
+     "summe_r": -12.5,
+     "pf": 0.85,
+     "ertrag": -0.1301,
+     "absturz": 0.235
+    },
+    "2019": {
+     "n": 155,
+     "treffer": 0.497,
+     "schnitt_r": 0.399,
+     "summe_r": 61.9,
+     "pf": 1.97,
+     "ertrag": 0.8202,
+     "absturz": 0.1804
+    },
+    "2020": {
+     "n": 139,
+     "treffer": 0.403,
+     "schnitt_r": 0.387,
+     "summe_r": 53.8,
+     "pf": 1.87,
+     "ertrag": 0.6663,
+     "absturz": 0.1301
+    },
+    "2021": {
+     "n": 172,
+     "treffer": 0.413,
+     "schnitt_r": 0.138,
+     "summe_r": 23.7,
+     "pf": 1.28,
+     "ertrag": 0.2413,
+     "absturz": 0.1056
+    },
+    "2022": {
+     "n": 53,
+     "treffer": 0.245,
+     "schnitt_r": -0.354,
+     "summe_r": -18.8,
+     "pf": 0.43,
+     "ertrag": -0.1738,
+     "absturz": 0.1922
+    },
+    "2023": {
+     "n": 141,
+     "treffer": 0.418,
+     "schnitt_r": 0.392,
+     "summe_r": 55.2,
+     "pf": 1.86,
+     "ertrag": 0.6949,
+     "absturz": 0.19
+    },
+    "2024": {
+     "n": 166,
+     "treffer": 0.404,
+     "schnitt_r": 0.295,
+     "summe_r": 48.9,
+     "pf": 1.62,
+     "ertrag": 0.5898,
+     "absturz": 0.1109
+    },
+    "2025": {
+     "n": 131,
+     "treffer": 0.366,
+     "schnitt_r": 0.149,
+     "summe_r": 19.5,
+     "pf": 1.31,
+     "ertrag": 0.1947,
+     "absturz": 0.1031
+    },
+    "2026": {
+     "n": 122,
+     "treffer": 0.369,
+     "schnitt_r": -0.01,
+     "summe_r": -1.3,
+     "pf": 0.98,
+     "ertrag": -0.0244,
+     "absturz": 0.1757
+    }
+   },
+   "ausstiege": {
+    "Ziel": 0,
+    "Stop": 389,
+    "Nachzieh-Stop": 1045,
+    "Zeit": 27
+   }
+  },
+  "trend_tag": {
+   "bestanden": false,
+   "kriterien": {
+    "mind. 20 Trades (versteckt)": true,
+    "Gewinn nach Gebühren (versteckt)": true,
+    "versteckt mind. halb so gut wie Üben": false,
+    "besser als Halten (Ertrag/Absturz)": false,
+    "besser als Zufall (≥ 8 von 10 Zwillingen)": false,
+    "max. 50 % Absturz": true,
+    "Nachbar-Einstellungen gehen auch (≥ 3 von 4)": false
+   },
+   "gruppe": "aktien",
+   "zeitraum": "2016-01-04 bis 2026-11-30, versteckt ab 2023-08-23",
+   "ueben": {
+    "n": 914,
+    "treffer": 0.406,
+    "schnitt_r": 0.242,
+    "summe_r": 221.6,
+    "pf": 1.5,
+    "ertrag": 6.9648,
+    "absturz": 0.3209
+   },
+   "versteckt": {
+    "n": 398,
+    "treffer": 0.344,
+    "schnitt_r": 0.058,
+    "summe_r": 23.2,
+    "pf": 1.11,
+    "ertrag": 0.2014,
+    "absturz": 0.2508
+   },
+   "halten_versteckt": {
+    "ertrag": 0.7707,
+    "absturz": 0.202
+   },
+   "zwillinge": {
+    "echt_prozent": -0.208,
+    "zufall_prozent": [
+     1.543,
+     2.892,
+     5.328,
+     4.797,
+     4.706,
+     3.658,
+     4.275,
+     4.279,
+     2.226,
+     3.564
+    ],
+    "geschlagen": 0
+   },
+   "nachbarn": [
+    {
+     "aenderung": "tage -30",
+     "n": 389,
+     "treffer": 0.352,
+     "schnitt_r": 0.128,
+     "summe_r": 50.0,
+     "pf": 1.25,
+     "ertrag": 0.5677,
+     "absturz": 0.3126
+    },
+    {
+     "aenderung": "tage +30",
+     "n": 396,
+     "treffer": 0.295,
+     "schnitt_r": -0.032,
+     "summe_r": -12.9,
+     "pf": 0.94,
+     "ertrag": -0.1591,
+     "absturz": 0.3391
+    },
+    {
+     "aenderung": "nachzieh_atr -1",
+     "n": 691,
+     "treffer": 0.36,
+     "schnitt_r": -0.008,
+     "summe_r": -5.5,
+     "pf": 0.98,
+     "ertrag": -0.0885,
+     "absturz": 0.33
+    },
+    {
+     "aenderung": "nachzieh_atr +1",
+     "n": 324,
+     "treffer": 0.327,
+     "schnitt_r": 0.099,
+     "summe_r": 32.1,
+     "pf": 1.16,
+     "ertrag": 0.3028,
+     "absturz": 0.2883
+    }
+   ],
+   "jahre": {
+    "2016": {
+     "n": 28,
+     "treffer": 0.357,
+     "schnitt_r": 0.764,
+     "summe_r": 21.4,
+     "pf": 2.59,
+     "ertrag": 0.2253,
+     "absturz": 0.0812
+    },
+    "2017": {
+     "n": 170,
+     "treffer": 0.5,
+     "schnitt_r": 0.647,
+     "summe_r": 110.0,
+     "pf": 2.74,
+     "ertrag": 1.9076,
+     "absturz": 0.0911
+    },
+    "2018": {
+     "n": 147,
+     "treffer": 0.408,
+     "schnitt_r": 0.005,
+     "summe_r": 0.7,
+     "pf": 1.01,
+     "ertrag": -0.0091,
+     "absturz": 0.2388
+    },
+    "2019": {
+     "n": 140,
+     "treffer": 0.4,
+     "schnitt_r": 0.16,
+     "summe_r": 22.4,
+     "pf": 1.33,
+     "ertrag": 0.2316,
+     "absturz": 0.2807
+    },
+    "2020": {
+     "n": 167,
+     "treffer": 0.389,
+     "schnitt_r": 0.08,
+     "summe_r": 13.4,
+     "pf": 1.16,
+     "ertrag": 0.119,
+     "absturz": 0.2932
+    },
+    "2021": {
+     "n": 152,
+     "treffer": 0.408,
+     "schnitt_r": 0.256,
+     "summe_r": 39.0,
+     "pf": 1.54,
+     "ertrag": 0.4436,
+     "absturz": 0.1198
+    },
+    "2022": {
+     "n": 25,
+     "treffer": 0.04,
+     "schnitt_r": -0.55,
+     "summe_r": -13.8,
+     "pf": 0.24,
+     "ertrag": -0.13,
+     "absturz": 0.13
+    },
+    "2023": {
+     "n": 114,
+     "treffer": 0.325,
+     "schnitt_r": 0.134,
+     "summe_r": 15.2,
+     "pf": 1.23,
+     "ertrag": 0.139,
+     "absturz": 0.2282
+    },
+    "2024": {
+     "n": 169,
+     "treffer": 0.373,
+     "schnitt_r": 0.175,
+     "summe_r": 29.6,
+     "pf": 1.31,
+     "ertrag": 0.3082,
+     "absturz": 0.2436
+    },
+    "2025": {
+     "n": 119,
+     "treffer": 0.353,
+     "schnitt_r": 0.138,
+     "summe_r": 16.4,
+     "pf": 1.29,
+     "ertrag": 0.1623,
+     "absturz": 0.1578
+    },
+    "2026": {
+     "n": 81,
+     "treffer": 0.333,
+     "schnitt_r": -0.118,
+     "summe_r": -9.6,
+     "pf": 0.78,
+     "ertrag": -0.0958,
+     "absturz": 0.1466
+    }
+   },
+   "ausstiege": {
+    "Ziel": 0,
+    "Stop": 376,
+    "Nachzieh-Stop": 916,
+    "Zeit": 20
+   }
+  },
+  "breakout_ktag": {
+   "bestanden": true,
+   "kriterien": {
+    "mind. 20 Trades (versteckt)": true,
+    "Gewinn nach Gebühren (versteckt)": true,
+    "versteckt mind. halb so gut wie Üben": true,
+    "besser als Halten (Ertrag/Absturz)": true,
+    "besser als Zufall (≥ 8 von 10 Zwillingen)": true,
+    "max. 50 % Absturz": true,
+    "Nachbar-Einstellungen gehen auch (≥ 3 von 4)": true
+   },
+   "gruppe": "krypto",
+   "zeitraum": "2021-01-01 bis 2026-11-30, versteckt ab 2025-02-20",
+   "ueben": {
+    "n": 90,
+    "treffer": 0.344,
+    "schnitt_r": 0.276,
+    "summe_r": 24.8,
+    "pf": 1.52,
+    "ertrag": 0.2475,
+    "absturz": 0.1777
+   },
+   "versteckt": {
+    "n": 37,
+    "treffer": 0.541,
+    "schnitt_r": 0.212,
+    "summe_r": 7.9,
+    "pf": 1.69,
+    "ertrag": 0.0794,
+    "absturz": 0.0371
+   },
+   "halten_versteckt": {
+    "ertrag": -0.5592,
+    "absturz": 0.692
+   },
+   "zwillinge": {
+    "echt_prozent": 0.461,
+    "zufall_prozent": [
+     -0.967,
+     -0.859,
+     -0.046,
+     0.544,
+     -1.158,
+     0.16,
+     -0.903,
+     -0.605,
+     -0.404,
+     -0.967
+    ],
+    "geschlagen": 9
+   },
+   "nachbarn": [
+    {
+     "aenderung": "min_stimmen -0.25",
+     "n": 44,
+     "treffer": 0.523,
+     "schnitt_r": 0.326,
+     "summe_r": 14.3,
+     "pf": 1.82,
+     "ertrag": 0.1489,
+     "absturz": 0.0444
+    },
+    {
+     "aenderung": "min_stimmen +0.25",
+     "n": 36,
+     "treffer": 0.556,
+     "schnitt_r": 0.188,
+     "summe_r": 6.8,
+     "pf": 1.61,
+     "ertrag": 0.0681,
+     "absturz": 0.0296
+    },
+    {
+     "aenderung": "nachzieh_atr -1",
+     "n": 42,
+     "treffer": 0.595,
+     "schnitt_r": 0.351,
+     "summe_r": 14.7,
+     "pf": 2.56,
+     "ertrag": 0.1562,
+     "absturz": 0.0264
+    },
+    {
+     "aenderung": "nachzieh_atr +1",
+     "n": 29,
+     "treffer": 0.517,
+     "schnitt_r": 0.598,
+     "summe_r": 17.4,
+     "pf": 2.77,
+     "ertrag": 0.1843,
+     "absturz": 0.032
+    }
+   ],
+   "jahre": {
+    "2021": {
+     "n": 14,
+     "treffer": 0.286,
+     "schnitt_r": 0.836,
+     "summe_r": 11.7,
+     "pf": 2.69,
+     "ertrag": 0.1085,
+     "absturz": 0.0431
+    },
+    "2023": {
+     "n": 29,
+     "treffer": 0.414,
+     "schnitt_r": 0.026,
+     "summe_r": 0.7,
+     "pf": 1.05,
+     "ertrag": 0.0052,
+     "absturz": 0.0998
+    },
+    "2024": {
+     "n": 44,
+     "treffer": 0.341,
+     "schnitt_r": 0.344,
+     "summe_r": 15.1,
+     "pf": 1.63,
+     "ertrag": 0.1512,
+     "absturz": 0.157
+    },
+    "2025": {
+     "n": 26,
+     "treffer": 0.538,
+     "schnitt_r": 0.069,
+     "summe_r": 1.8,
+     "pf": 1.21,
+     "ertrag": 0.0168,
+     "absturz": 0.042
+    },
+    "2026": {
+     "n": 14,
+     "treffer": 0.429,
+     "schnitt_r": 0.235,
+     "summe_r": 3.3,
+     "pf": 1.59,
+     "ertrag": 0.0324,
+     "absturz": 0.0371
+    }
+   },
+   "ausstiege": {
+    "Ziel": 0,
+    "Stop": 33,
+    "Nachzieh-Stop": 94,
+    "Zeit": 0
+   }
+  },
+  "trend_ktag": {
+   "bestanden": false,
+   "kriterien": {
+    "mind. 20 Trades (versteckt)": true,
+    "Gewinn nach Gebühren (versteckt)": false,
+    "versteckt mind. halb so gut wie Üben": false,
+    "besser als Halten (Ertrag/Absturz)": false,
+    "besser als Zufall (≥ 8 von 10 Zwillingen)": false,
+    "max. 50 % Absturz": true,
+    "Nachbar-Einstellungen gehen auch (≥ 3 von 4)": false
+   },
+   "gruppe": "krypto",
+   "zeitraum": "2021-01-01 bis 2026-11-30, versteckt ab 2025-02-20",
+   "ueben": {
+    "n": 78,
+    "treffer": 0.218,
+    "schnitt_r": -0.17,
+    "summe_r": -13.3,
+    "pf": 0.69,
+    "ertrag": -0.131,
+    "absturz": 0.1543
+   },
+   "versteckt": {
+    "n": 35,
+    "treffer": 0.314,
+    "schnitt_r": -0.211,
+    "summe_r": -7.4,
+    "pf": 0.59,
+    "ertrag": -0.0725,
+    "absturz": 0.0773
+   },
+   "halten_versteckt": {
+    "ertrag": -0.5592,
+    "absturz": 0.692
+   },
+   "zwillinge": {
+    "echt_prozent": -0.666,
+    "zufall_prozent": [
+     -0.785,
+     -0.696,
+     -0.149,
+     0.242,
+     -0.744,
+     -1.671,
+     -0.133,
+     0.811,
+     -0.123,
+     -0.474
+    ],
+    "geschlagen": 4
+   },
+   "nachbarn": [
+    {
+     "aenderung": "tage -20",
+     "n": 27,
+     "treffer": 0.37,
+     "schnitt_r": -0.235,
+     "summe_r": -6.4,
+     "pf": 0.53,
+     "ertrag": -0.0625,
+     "absturz": 0.0625
+    },
+    {
+     "aenderung": "tage +30",
+     "n": 31,
+     "treffer": 0.323,
+     "schnitt_r": -0.127,
+     "summe_r": -4.0,
+     "pf": 0.74,
+     "ertrag": -0.0403,
+     "absturz": 0.0755
+    },
+    {
+     "aenderung": "nachzieh_atr -1",
+     "n": 52,
+     "treffer": 0.327,
+     "schnitt_r": -0.188,
+     "summe_r": -9.8,
+     "pf": 0.57,
+     "ertrag": -0.0948,
+     "absturz": 0.0994
+    },
+    {
+     "aenderung": "nachzieh_atr +1",
+     "n": 26,
+     "treffer": 0.308,
+     "schnitt_r": -0.318,
+     "summe_r": -8.3,
+     "pf": 0.48,
+     "ertrag": -0.0806,
+     "absturz": 0.0806
+    }
+   ],
+   "jahre": {
+    "2021": {
+     "n": 13,
+     "treffer": 0.154,
+     "schnitt_r": -0.543,
+     "summe_r": -7.1,
+     "pf": 0.2,
+     "ertrag": -0.0686,
+     "absturz": 0.0741
+    },
+    "2023": {
+     "n": 26,
+     "treffer": 0.231,
+     "schnitt_r": 0.051,
+     "summe_r": 1.3,
+     "pf": 1.1,
+     "ertrag": 0.0096,
+     "absturz": 0.0749
+    },
+    "2024": {
+     "n": 39,
+     "treffer": 0.231,
+     "schnitt_r": -0.194,
+     "summe_r": -7.6,
+     "pf": 0.62,
+     "ertrag": -0.0759,
+     "absturz": 0.0953
+    },
+    "2025": {
+     "n": 20,
+     "treffer": 0.3,
+     "schnitt_r": -0.131,
+     "summe_r": -2.6,
+     "pf": 0.72,
+     "ertrag": -0.0269,
+     "absturz": 0.037
+    },
+    "2026": {
+     "n": 15,
+     "treffer": 0.333,
+     "schnitt_r": -0.316,
+     "summe_r": -4.7,
+     "pf": 0.44,
+     "ertrag": -0.0469,
+     "absturz": 0.0634
+    }
+   },
+   "ausstiege": {
+    "Ziel": 0,
+    "Stop": 25,
+    "Nachzieh-Stop": 88,
+    "Zeit": 0
    }
   }
  }
