@@ -26,6 +26,29 @@
       "kerze_t": "2026-11-25T05:00:00+00:00",
       "mfe_r": 0.29,
       "mae_r": -0.26
+    },
+    "DOGE/USD": {
+      "symbol": "DOGE/USD",
+      "strategie": "ruecksetzer_4h",
+      "lern": true,
+      "art": "4h",
+      "einstieg": 0.05913,
+      "stop": 0.05721727563704952,
+      "ziel": 0.06305204872590095,
+      "menge": 1256.06426992,
+      "zeit": "2026-12-01T10:13:53.315907+00:00",
+      "zeit_kerzen": 12,
+      "stop_order_id": "17168dae-ce88-4af2-8de4-91a90a4d3f32",
+      "bracket": false,
+      "bruchteil": false,
+      "trend": "AB",
+      "rsi": 60.7,
+      "atr_pct": 2.74,
+      "ki": "keine",
+      "news": "",
+      "punkte": 0.2,
+      "info": "Trend ja Ruecklauf ja RSI nein Ausloeser nein",
+      "kerze_t": "2026-12-01T04:00:00+00:00"
     }
   },
   "gesehen": {
@@ -78,9 +101,10 @@
   },
   "tag": {
     "datum": "2026-12-01",
-    "einstiege": 0,
-    "lern": false,
-    "start_equity": 488.38
+    "einstiege": 1,
+    "lern": true,
+    "start_equity": 488.38,
+    "lern_n": 1
   },
   "woche": {
     "kw": "2026-W49",
@@ -686,7 +710,7 @@
     }
   },
   "letzte_preise": {
-    "btc": 60435.8,
+    "btc": 61021.09,
     "spy": 732.95
   },
   "start_trade": "fertig",

@@ -3,6 +3,10 @@
 Der Bot schreibt hier jeden Einstieg und jeden fertigen Trade rein. Claude ergaenzt am Sonntag die Analyse.
 
 <!-- NEU -->
+## Einstieg DOGE ruecksetzer_4h (Lern-Trade, halbes Risiko) | 01.12.2026 11:13
+1256.06 zu 0,0591 · Stop 0,0572 · Ziel 0,0631 · Trend ja Ruecklauf ja RSI nein Ausloeser nein · Markt-Filter AB · RSI 60.7 · ATR 2.74 % · KI keine
+
+
 ## #7 BTC ruecksetzer_4h (Lern-Trade) | 30.11.2026 20:40 | -1.25R (-3.11 $)
 Einstieg 59.321 · Stop 58.081 · Ziel 61.743 · Ausstieg 58.064 (Stop) · MFE 1.29R · MAE -0.9R · KI keine
 Warum rein: Trend nein Ruecklauf ja RSI ja Ausloeser nein
