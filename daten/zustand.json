@@ -13,7 +13,7 @@
       "menge": 0.522,
       "zeit": "2026-11-27T14:55:54.168032+00:00",
       "zeit_kerzen": 5,
-      "stop_order_id": "526222ba-8cc4-4edc-9215-3017cf8af44f",
+      "stop_order_id": "ef9b1c2b-db22-4719-9bf6-8f0b6264bf5a",
       "bracket": false,
       "bruchteil": true,
       "trend": "AB",
@@ -51,6 +51,29 @@
       "kerze_t": "2026-12-01T04:00:00+00:00",
       "mfe_r": 0.17,
       "mae_r": -0.14
+    },
+    "TSLA": {
+      "symbol": "TSLA",
+      "strategie": "breakout_tag",
+      "lern": true,
+      "art": "tag",
+      "einstieg": 418.904,
+      "stop": 389.916794174959,
+      "ziel": 477.6314116500819,
+      "menge": 0.083,
+      "zeit": "2026-12-01T15:13:08.330064+00:00",
+      "zeit_kerzen": 5,
+      "stop_order_id": "ebb0f601-cd1f-4d97-a2e7-1cf0d9fd4061",
+      "bracket": false,
+      "bruchteil": true,
+      "trend": "AB",
+      "rsi": 60.0,
+      "atr_pct": 4.65,
+      "ki": "keine",
+      "news": "",
+      "punkte": 0.8151,
+      "info": "Schluss 413.73 vs 55-Tage-Hoch 407.46, SMA200 380.99",
+      "kerze_t": "2026-11-30T05:00:00+00:00"
     }
   },
   "gesehen": {
@@ -105,10 +128,10 @@
   },
   "tag": {
     "datum": "2026-12-01",
-    "einstiege": 1,
+    "einstiege": 2,
     "lern": true,
     "start_equity": 488.38,
-    "lern_n": 1
+    "lern_n": 2
   },
   "woche": {
     "kw": "2026-W49",
@@ -714,8 +737,8 @@
     }
   },
   "letzte_preise": {
-    "btc": 61189.81,
-    "spy": 732.95
+    "btc": 60700.0,
+    "spy": 735.89
   },
   "start_trade": "fertig",
   "abend": "2026-11-30",

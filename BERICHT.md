@@ -1,13 +1,13 @@
 # Bericht – Trading-Bot v3
 
-Stand: **01.12.2026 13:49** Wien · Paper-Konto · automatisch geschrieben
+Stand: **01.12.2026 16:13** Wien · Paper-Konto · automatisch geschrieben
 
 | | Wert |
 |---|---|
-| Konto | **488,27 $** (-2.3% seit Start 26.11.2026) |
+| Konto | **487,72 $** (-2.4% seit Start 26.11.2026) |
 | Ziel (+50 % in 1 Monat, sehr hoch) | 749,85 $ |
-| Bitcoin halten | +0.6% |
-| S&P 500 (SPY) halten | +2.3% |
+| Bitcoin halten | -0.2% |
+| S&P 500 (SPY) halten | +2.7% |
 | Markt-Filter | Bitcoin über 200-Tage-Schnitt: False · SPY: False |
 | KI-Ampel | keine gültige |
 | Bot | an |
@@ -18,6 +18,7 @@ Stand: **01.12.2026 13:49** Wien · Paper-Konto · automatisch geschrieben
 |---|---|---|---|---|---|
 | PG | breakout_tag (Lern) | 172,63 | 167,82 | 182,07 | 27.11. 15:55 |
 | DOGE/USD | ruecksetzer_4h (Lern) | 0,0591 | 0,0572 | 0,0631 | 01.12. 11:13 |
+| TSLA | breakout_tag (Lern) | 418,90 | 389,92 | 477,63 | 01.12. 16:13 |
 
 ## Trades
 ```

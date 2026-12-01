@@ -3,6 +3,10 @@
 Der Bot schreibt hier jeden Einstieg und jeden fertigen Trade rein. Claude ergaenzt am Sonntag die Analyse.
 
 <!-- NEU -->
+## Einstieg TSLA breakout_tag (Lern-Trade, halbes Risiko) | 01.12.2026 16:13
+0.083 zu 418,90 · Stop 389,92 · Ziel 477,63 · Schluss 413.73 vs 55-Tage-Hoch 407.46, SMA200 380.99 · Markt-Filter AB · RSI 60.0 · ATR 4.65 % · KI keine
+
+
 ## Einstieg DOGE ruecksetzer_4h (Lern-Trade, halbes Risiko) | 01.12.2026 11:13
 1256.06 zu 0,0591 · Stop 0,0572 · Ziel 0,0631 · Trend ja Ruecklauf ja RSI nein Ausloeser nein · Markt-Filter AB · RSI 60.7 · ATR 2.74 % · KI keine
 
