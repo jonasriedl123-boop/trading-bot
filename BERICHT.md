@@ -1,12 +1,12 @@
 # Bericht – Trading-Bot v3
 
-Stand: **01.12.2026 00:12** Wien · Paper-Konto · automatisch geschrieben
+Stand: **01.12.2026 01:28** Wien · Paper-Konto · automatisch geschrieben
 
 | | Wert |
 |---|---|
-| Konto | **488,38 $** (-2.3% seit Start 26.11.2026) |
+| Konto | **488,25 $** (-2.3% seit Start 26.11.2026) |
 | Ziel (+50 % in 1 Monat, sehr hoch) | 749,85 $ |
-| Bitcoin halten | -2.3% |
+| Bitcoin halten | -2.4% |
 | S&P 500 (SPY) halten | +2.3% |
 | Markt-Filter | Bitcoin über 200-Tage-Schnitt: False · SPY: False |
 | KI-Ampel | keine gültige |
@@ -34,6 +34,7 @@ Schatten-Trades (nicht genommen): 18 fertig, Summe -13.9R
 | Wert | Strategie | Signal | Punkte | Info |
 |---|---|---|---|---|
 | AAPL | breakout_tag | JA | 0.82 | Schluss 358.54 vs 55-Tage-Hoch 356.27, SMA200 304.82 |
+| LINK/USD | ruecksetzer_4h | JA | 0.80 | Trend ja Ruecklauf ja RSI ja Ausloeser ja |
 | WMT | breakout_tag | JA | 0.76 | Schluss 133.13 vs 55-Tage-Hoch 132.31, SMA200 119.05 |
 | PG | breakout_tag | nein | 0.76 | Schluss 172.86 vs 55-Tage-Hoch 173.23, SMA200 150.52 |
 | HD | breakout_tag | JA | 0.75 | Schluss 362.15 vs 55-Tage-Hoch 361.26, SMA200 331.06 |
@@ -42,6 +43,5 @@ Schatten-Trades (nicht genommen): 18 fertig, Summe -13.9R
 | V | ruecksetzer_tag | nein | 0.70 | Trend ja Ruecklauf ja RSI nein Ausloeser ja |
 | AMZN | ruecksetzer_tag | JA | 0.68 | Trend ja Ruecklauf ja RSI ja Ausloeser ja |
 | XOM | ruecksetzer_tag | JA | 0.68 | Trend ja Ruecklauf ja RSI ja Ausloeser ja |
-| AAPL | ruecksetzer_tag | nein | 0.67 | Trend ja Ruecklauf ja RSI nein Ausloeser ja |
 
 _Ehrlich: Ein Urteil gibt es erst nach ca. 30 Trades. +50 % im Monat schaffen auch gute Bots praktisch nie – das Risiko wird dafür nicht erhöht._
