@@ -1,0 +1,11 @@
+# Vermutungen (vor jeder Änderung aufschreiben)
+
+Regel: Vor einer Änderung hier eintragen „Wenn ich X ändere, wird Y besser“. Nach 20 Trades prüfen, ob es gestimmt hat.
+Max. 1 Änderung pro Woche. Stimmt es nicht → zurückdrehen (`python3 lernen.py zurueck history/<datei>`).
+
+| Datum | Vermutung (Wenn … dann …) | Geändert (alt → neu) | Prüfen nach | Ergebnis |
+|---|---|---|---|---|
+| 26.11.2026 | Wenn die besten 1–2 Strategien (nach Lern-/Schatten-Trades) live laufen, sind sie nach 20 Trades im Schnitt > 0R, obwohl der Backtest sie nicht bestanden hat | Sonntag 29.11.: `freigegeben` + `risiko_normal` 0.01 → 0.005 | 20 normale Trades | offen |
+| 01.12.2026 | Wenn Lern-Trades nur echte Signale mit passendem Markt-Filter nehmen, ist ihr Schnitt nach 20 Trades besser als −0,73R (bisher) | `lern_nur_echte_signale` neu: true | 20 Lern-Trades | offen |
+| 01.12.2026 | Wenn der Stop nachzieht statt fester Ziel/Zeitstop, ist der Schnitt pro Trade höher (Backtest versteckt: `breakout_tag_lauf` > `breakout_tag` +0,02R) | neue Strategie `breakout_tag_lauf` | nächster Backtest + 20 Trades | offen |
+| 01.12.2026 | Wenn Strategien nach Noten (Backtest + live) Vorrang bekommen, ist der Live-Schnitt aller Trades nach 30 Trades > 0R | `noten.py` neu | 30 Trades | offen |
