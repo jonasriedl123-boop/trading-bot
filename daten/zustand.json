@@ -13,7 +13,7 @@
       "menge": 0.522,
       "zeit": "2026-11-27T14:55:54.168032+00:00",
       "zeit_kerzen": 5,
-      "stop_order_id": "ef9b1c2b-db22-4719-9bf6-8f0b6264bf5a",
+      "stop_order_id": "6dfbc976-3191-4b2a-8b91-3bf64a9b2fa0",
       "bracket": false,
       "bruchteil": true,
       "trend": "AB",
@@ -63,7 +63,7 @@
       "menge": 0.083,
       "zeit": "2026-12-01T15:13:08.330064+00:00",
       "zeit_kerzen": 5,
-      "stop_order_id": "ebb0f601-cd1f-4d97-a2e7-1cf0d9fd4061",
+      "stop_order_id": "746b021f-e341-4f4d-a34a-92171d111bcb",
       "bracket": false,
       "bruchteil": true,
       "trend": "AB",
@@ -74,7 +74,7 @@
       "punkte": 0.8151,
       "info": "Schluss 413.73 vs 55-Tage-Hoch 407.46, SMA200 380.99",
       "kerze_t": "2026-11-30T05:00:00+00:00",
-      "mfe_r": 0.12,
+      "mfe_r": 0.16,
       "mae_r": 0.0
     }
   },
@@ -126,7 +126,14 @@
     "ETH/USD|breakout_4h|2026120100": "2026-12-01T05:05:03.690638+00:00",
     "AVAX/USD|breakout_4h|2026120100": "2026-12-01T05:05:03.690638+00:00",
     "ETH/USD|breakout_4h|2026120108": "2026-12-01T12:49:18.108373+00:00",
-    "BTC/USD|breakout_4h|2026120108": "2026-12-01T12:49:18.108373+00:00"
+    "BTC/USD|breakout_4h|2026120108": "2026-12-01T12:49:18.108373+00:00",
+    "TSLA|breakout_tag_lauf|2026113005": "2026-12-01T21:34:16.938144+00:00",
+    "BITI|breakout_tag_lauf|2026113005": "2026-12-01T21:34:16.938144+00:00",
+    "V|trend_tag|2026113005": "2026-12-01T21:34:16.938144+00:00",
+    "MA|trend_tag|2026113005": "2026-12-01T21:34:16.938144+00:00",
+    "PG|trend_tag|2026113005": "2026-12-01T21:34:16.938144+00:00",
+    "AAPL|trend_tag|2026113005": "2026-12-01T21:34:16.938144+00:00",
+    "KO|trend_tag|2026113005": "2026-12-01T21:34:16.938144+00:00"
   },
   "tag": {
     "datum": "2026-12-01",
@@ -739,15 +746,132 @@
     }
   },
   "letzte_preise": {
-    "btc": 60792.9,
-    "spy": 739.28
+    "btc": 60315.228,
+    "spy": 738.82
   },
   "start_trade": "fertig",
-  "abend": "2026-11-30",
+  "abend": "2026-12-01",
   "sperre_wert": {
     "LINK/USD": "2026-11-30T14:02:17.595856+00:00",
     "SOL/USD": "2026-11-28T21:54:18.482332+00:00",
     "BTC/USD": "2026-11-30T21:40:54.987758+00:00"
   },
-  "pause_bis": "2026-12-01T07:40:54.987758+00:00"
+  "pause_bis": "2026-12-01T07:40:54.987758+00:00",
+  "noten": {
+    "strategien": {
+      "breakout_tag": {
+        "backtest_r": 0.024,
+        "backtest_n": 1219,
+        "live_n": 0,
+        "live_summe_r": 0,
+        "erwartung_r": 0.024,
+        "gewicht": 1.1,
+        "ok": true
+      },
+      "breakout_4h": {
+        "backtest_r": -0.17,
+        "backtest_n": 384,
+        "live_n": 0,
+        "live_summe_r": 0,
+        "erwartung_r": -0.17,
+        "gewicht": 0.32,
+        "ok": false
+      },
+      "breakout_1h": {
+        "backtest_r": -0.361,
+        "backtest_n": 1426,
+        "live_n": 0,
+        "live_summe_r": 0,
+        "erwartung_r": -0.361,
+        "gewicht": 0.25,
+        "ok": false
+      },
+      "ruecksetzer_tag": {
+        "backtest_r": 0.032,
+        "backtest_n": 705,
+        "live_n": 0,
+        "live_summe_r": 0,
+        "erwartung_r": 0.032,
+        "gewicht": 1.13,
+        "ok": true
+      },
+      "ruecksetzer_4h": {
+        "backtest_r": -0.127,
+        "backtest_n": 76,
+        "live_n": 0,
+        "live_summe_r": 0,
+        "erwartung_r": -0.127,
+        "gewicht": 0.49,
+        "ok": false
+      },
+      "umkehr_tag": {
+        "backtest_r": -0.124,
+        "backtest_n": 181,
+        "live_n": 0,
+        "live_summe_r": 0,
+        "erwartung_r": -0.124,
+        "gewicht": 0.5,
+        "ok": false
+      },
+      "umkehr_4h": {
+        "backtest_r": 0.022,
+        "backtest_n": 96,
+        "live_n": 0,
+        "live_summe_r": 0,
+        "erwartung_r": 0.022,
+        "gewicht": 1.09,
+        "ok": true
+      },
+      "breakout_tag_lauf": {
+        "backtest_r": 0.162,
+        "backtest_n": 471,
+        "live_n": 0,
+        "live_summe_r": 0,
+        "erwartung_r": 0.162,
+        "gewicht": 1.65,
+        "ok": true
+      },
+      "trend_tag": {
+        "backtest_r": 0.058,
+        "backtest_n": 398,
+        "live_n": 0,
+        "live_summe_r": 0,
+        "erwartung_r": 0.058,
+        "gewicht": 1.23,
+        "ok": true
+      },
+      "breakout_ktag": {
+        "backtest_r": 0.212,
+        "backtest_n": 37,
+        "live_n": 0,
+        "live_summe_r": 0,
+        "erwartung_r": 0.212,
+        "gewicht": 1.85,
+        "ok": true
+      },
+      "trend_ktag": {
+        "backtest_r": -0.211,
+        "backtest_n": 35,
+        "live_n": 0,
+        "live_summe_r": 0,
+        "erwartung_r": -0.211,
+        "gewicht": 0.25,
+        "ok": false
+      }
+    },
+    "werte": {},
+    "bestanden": {
+      "breakout_tag": false,
+      "breakout_4h": false,
+      "breakout_1h": false,
+      "ruecksetzer_tag": false,
+      "ruecksetzer_4h": false,
+      "umkehr_tag": false,
+      "umkehr_4h": false,
+      "breakout_tag_lauf": false,
+      "trend_tag": false,
+      "breakout_ktag": true,
+      "trend_ktag": false
+    }
+  }
 }

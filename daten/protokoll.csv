@@ -76,3 +76,8 @@ zeit_wien,aktion,text
 2026-12-01 13:49,NICHT,"Markt-Filter: 2 Signale -> Schatten (ETH breakout_4h, BTC breakout_4h)"
 2026-12-01 16:13,KAUF,"TSLA breakout_tag (Lern-Trade, halbes Risiko): 0.083 zu 418,90, Stop 389,92, Ziel 477,63, Punkte 0.8151, KI keine"
 2026-12-01 20:21,LERN,"gerade kein moeglicher Kandidat"
+2026-12-01 22:34,STOP,"PG: Stop fuer den naechsten Handelstag vorgemerkt (167,82)"
+2026-12-01 22:34,STOP,"TSLA: Stop fuer den naechsten Handelstag vorgemerkt (389,92)"
+2026-12-01 22:34,NICHT,"Markt-Filter: 6 Signale -> Schatten (TSLA breakout_tag_lauf, V trend_tag, MA trend_tag, PG trend_tag, AAPL trend_tag, KO trend_tag)"
+2026-12-01 22:34,NICHT,"Strategie hat den Backtest nicht bestanden: 1 Signale -> Schatten (BITI breakout_tag_lauf)"
+2026-12-01 22:34,LERN,"schon 3 Lern-Trades offen -> Platz bleibt fuer normale Trades"
