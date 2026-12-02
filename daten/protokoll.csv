@@ -81,3 +81,5 @@ zeit_wien,aktion,text
 2026-12-01 22:34,NICHT,"Markt-Filter: 6 Signale -> Schatten (TSLA breakout_tag_lauf, V trend_tag, MA trend_tag, PG trend_tag, AAPL trend_tag, KO trend_tag)"
 2026-12-01 22:34,NICHT,"Strategie hat den Backtest nicht bestanden: 1 Signale -> Schatten (BITI breakout_tag_lauf)"
 2026-12-01 22:34,LERN,"schon 3 Lern-Trades offen -> Platz bleibt fuer normale Trades"
+2026-12-02 02:13,SCHATTEN,"#47 ETH/USD breakout_4h (Markt-Filter): Stop -1.17R"
+2026-12-02 02:13,SCHATTEN,"#48 BTC/USD breakout_4h (Markt-Filter): Stop -1.19R"
