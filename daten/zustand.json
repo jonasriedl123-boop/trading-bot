@@ -49,7 +49,7 @@
       "punkte": 0.2,
       "info": "Trend ja Ruecklauf ja RSI nein Ausloeser nein",
       "kerze_t": "2026-12-01T04:00:00+00:00",
-      "mfe_r": 0.25,
+      "mfe_r": 0.6,
       "mae_r": -0.56
     },
     "TSLA": {
@@ -753,8 +753,8 @@
     }
   },
   "letzte_preise": {
-    "btc": 59686.49,
-    "spy": 738.82
+    "btc": 59847.1,
+    "spy": 739.33
   },
   "start_trade": "fertig",
   "abend": "2026-12-01",
