@@ -144,10 +144,10 @@
     "AMD|ruecksetzer_tag|2026120105": "2026-12-02T06:08:14.256965+00:00"
   },
   "tag": {
-    "datum": "2026-12-02",
+    "datum": "2026-12-03",
     "einstiege": 0,
     "lern": false,
-    "start_equity": 487.74
+    "start_equity": 487.92
   },
   "woche": {
     "kw": "2026-W49",
@@ -753,7 +753,7 @@
     }
   },
   "letzte_preise": {
-    "btc": 59176.101,
+    "btc": 58863.73,
     "spy": 738.11
   },
   "start_trade": "fertig",
