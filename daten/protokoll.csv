@@ -83,3 +83,8 @@ zeit_wien,aktion,text
 2026-12-01 22:34,LERN,"schon 3 Lern-Trades offen -> Platz bleibt fuer normale Trades"
 2026-12-02 02:13,SCHATTEN,"#47 ETH/USD breakout_4h (Markt-Filter): Stop -1.17R"
 2026-12-02 02:13,SCHATTEN,"#48 BTC/USD breakout_4h (Markt-Filter): Stop -1.19R"
+2026-12-02 07:08,NICHT,"Strategie hat den Backtest nicht bestanden: 8 Signale -> Schatten (TSLA breakout_tag_lauf, V trend_tag, PG trend_tag, MA trend_tag, AAPL trend_tag, TSLA breakout_tag ...)"
+2026-12-02 07:08,SCHATTEN,"#3 MCD breakout_tag (Markt-Filter): Stop -1.03R"
+2026-12-02 07:08,SCHATTEN,"#21 HD breakout_tag (Markt-Filter): Stop -1.03R"
+2026-12-02 07:08,SCHATTEN,"#40 BITI breakout_tag (Pause bis 01.12. 08:40 (Verlustserie)): Stop -1.17R"
+2026-12-02 07:08,SCHATTEN,"#46 AVAX/USD breakout_4h (Pause bis 01.12. 08:40 (Verlustserie)): Stop -1.14R"
