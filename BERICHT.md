@@ -1,12 +1,12 @@
 # Bericht – Trading-Bot v3.2
 
-Stand: **03.12.2026 05:48** Wien · Paper-Konto · automatisch geschrieben
+Stand: **03.12.2026 08:26** Wien · Paper-Konto · automatisch geschrieben
 
 | | Wert |
 |---|---|
-| Konto | **488,25 $** (-2.3% seit Start 26.11.2026) |
+| Konto | **486,68 $** (-2.6% seit Start 26.11.2026) |
 | Ziel (+50 % in 1 Monat, sehr hoch) | 749,85 $ |
-| Bitcoin halten | -3.5% |
+| Bitcoin halten | -7.9% |
 | S&P 500 (SPY) halten | +3.0% |
 | Markt-Filter | Bitcoin über 200-Tage-Schnitt: False · SPY: True |
 | KI-Ampel | keine gültige |
@@ -17,16 +17,15 @@ Stand: **03.12.2026 05:48** Wien · Paper-Konto · automatisch geschrieben
 | Wert | Strategie | Einstieg | Stop | Ziel | seit |
 |---|---|---|---|---|---|
 | PG | breakout_tag (Lern) | 172,63 | 167,82 | 182,07 | 27.11. 15:55 |
-| DOGE/USD | ruecksetzer_4h (Lern) | 0,0591 | 0,0572 | 0,0631 | 01.12. 11:13 |
 | TSLA | breakout_tag (Lern) | 418,90 | 389,92 | 477,63 | 01.12. 16:13 |
 
 ## Trades
 ```
-GESAMT: 6 Trades · Treffer 17% · Schnitt -0.73R · Summe -4.4R · PF 0.21 · -11.53 $
+GESAMT: 7 Trades · Treffer 14% · Schnitt -0.79R · Summe -5.5R · PF 0.17 · -14.38 $
   normal: 0 Trades
-  Lern-Trades: 6 Trades · Treffer 17% · Schnitt -0.73R · Summe -4.4R · PF 0.21 · -11.53 $
+  Lern-Trades: 7 Trades · Treffer 14% · Schnitt -0.79R · Summe -5.5R · PF 0.17 · -14.38 $
   breakout_1h: 1 Trades · Treffer 0% · Schnitt -1.23R · Summe -1.2R · PF 0.00 · -1.64 $
-  ruecksetzer_4h: 4 Trades · Treffer 0% · Schnitt -1.07R · Summe -4.3R · PF 0.00 · -11.33 $
+  ruecksetzer_4h: 5 Trades · Treffer 0% · Schnitt -1.10R · Summe -5.5R · PF 0.00 · -14.18 $
   umkehr_4h: 1 Trades · Treffer 100% · Schnitt +1.16R · Summe +1.2R · PF inf · +1.44 $
 Schatten-Trades (nicht genommen): 37 fertig, Summe -23.7R
 ```
@@ -35,6 +34,7 @@ Schatten-Trades (nicht genommen): 37 fertig, Summe -23.7R
 
 | # | Wert | Strategie | R | Ausstieg | Urteil |
 |---|---|---|---|---|---|
+| 8 | DOGE | ruecksetzer_4h (Lern) | -1.19 | Stop | Fehler: kein volles Signal |
 | 7 | BTC | ruecksetzer_4h (Lern) | -1.25 | Stop | Fehler: kein volles Signal |
 | 6 | LINK | ruecksetzer_4h (Lern) | -0.66 | Zeit | Fehler: kein volles Signal |
 | 5 | SOL | ruecksetzer_4h (Lern) | -1.25 | Stop | Fehler: kein volles Signal |
@@ -65,15 +65,15 @@ Erwartung = Backtest (zählt wie 30 Trades) + echte Signale live. Gewicht = Fakt
 
 | Wert | Strategie | Signal | Punkte | Info |
 |---|---|---|---|---|
-| TSLA | breakout_tag_lauf | JA | 1.34 | Schluss 424.46 vs 55-Tage-Hoch 413.73, SMA200 381.02 |
-| PG | breakout_tag_lauf | nein | 1.17 | Schluss 172.02 vs 55-Tage-Hoch 173.23, SMA200 150.64 |
-| V | trend_tag | JA | 1.09 | Trend +64%/Jahr, Gleichmaessig R2 0.72, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
-| MA | trend_tag | JA | 1.08 | Trend +61%/Jahr, Gleichmaessig R2 0.66, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
-| MA | breakout_tag_lauf | nein | 1.05 | Schluss 661.42 vs 55-Tage-Hoch 672.68, SMA200 547.95 |
-| PG | trend_tag | JA | 1.02 | Trend +74%/Jahr, Gleichmaessig R2 0.79, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
-| AAPL | trend_tag | JA | 1.02 | Trend +48%/Jahr, Gleichmaessig R2 0.73, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
-| KO | trend_tag | JA | 1.01 | Trend +40%/Jahr, Gleichmaessig R2 0.64, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
-| LLY | trend_tag | nein | 0.96 | Trend +77%/Jahr, Gleichmaessig R2 0.55, Tempo ja Gleichm. nein Ebenen ja Abstand ja |
-| AAPL | breakout_tag_lauf | nein | 0.91 | Schluss 351.19 vs 55-Tage-Hoch 358.54, SMA200 305.76 |
+| MA | breakout_tag_lauf | nein | 1.45 | Schluss 672.19 vs 55-Tage-Hoch 672.68, SMA200 548.70 |
+| PG | breakout_tag_lauf | JA | 1.42 | Schluss 174.32 vs 55-Tage-Hoch 173.23, SMA200 150.71 |
+| TSLA | breakout_tag_lauf | JA | 1.30 | Schluss 424.59 vs 55-Tage-Hoch 424.46, SMA200 381.09 |
+| V | breakout_tag_lauf | nein | 1.25 | Schluss 433.11 vs 55-Tage-Hoch 436.57, SMA200 352.63 |
+| LLY | breakout_tag_lauf | nein | 1.11 | Schluss 1410.55 vs 55-Tage-Hoch 1443.50, SMA200 1130.31 |
+| MA | trend_tag | JA | 1.10 | Trend +62%/Jahr, Gleichmaessig R2 0.67, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
+| V | trend_tag | JA | 1.08 | Trend +65%/Jahr, Gleichmaessig R2 0.73, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
+| KO | trend_tag | JA | 1.07 | Trend +39%/Jahr, Gleichmaessig R2 0.63, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
+| PG | trend_tag | JA | 1.06 | Trend +77%/Jahr, Gleichmaessig R2 0.81, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
+| AAPL | trend_tag | JA | 1.00 | Trend +50%/Jahr, Gleichmaessig R2 0.76, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
 
 _Ehrlich: Ein Urteil gibt es erst nach ca. 30 Trades. +50 % im Monat schaffen auch gute Bots praktisch nie – das Risiko wird dafür nicht erhöht._

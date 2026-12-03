@@ -62,3 +62,12 @@ id,schluessel,symbol,strategie,zeit,kerze_t,einstieg,stop,ziel,zeit_kerzen,warum
 61,TSLA|breakout_tag|2026120105,TSLA,breakout_tag,2026-12-02T06:08:14.256965+00:00,2026-12-01T05:00:00+00:00,423.3,394.807737,480.284525,5,Strategie hat den Backtest nicht bestanden,offen,,,,ja
 62,KO|trend_tag|2026120105,KO,trend_tag,2026-12-02T06:08:14.256965+00:00,2026-12-01T05:00:00+00:00,94.01,90.366707,inf,60,Strategie hat den Backtest nicht bestanden,offen,,,,ja
 63,AMD|ruecksetzer_tag|2026120105,AMD,ruecksetzer_tag,2026-12-02T06:08:14.256965+00:00,2026-12-01T05:00:00+00:00,463.73,412.513315,566.16337,5,Strategie hat den Backtest nicht bestanden,offen,,,,ja
+64,PG|breakout_tag_lauf|2026120205,PG,breakout_tag_lauf,2026-12-03T07:26:36.814508+00:00,2026-12-02T05:00:00+00:00,174.37,168.604195,inf,60,Pause bis 03.12. 20:26 (Verlustserie),offen,,,,ja
+65,TSLA|breakout_tag_lauf|2026120205,TSLA,breakout_tag_lauf,2026-12-03T07:26:36.814508+00:00,2026-12-02T05:00:00+00:00,424.32,387.268151,inf,60,Pause bis 03.12. 20:26 (Verlustserie),offen,,,,ja
+66,V|trend_tag|2026120205,V,trend_tag,2026-12-03T07:26:36.814508+00:00,2026-12-02T05:00:00+00:00,433.105,415.626212,inf,60,Pause bis 03.12. 20:26 (Verlustserie),offen,,,,ja
+67,PG|trend_tag|2026120205,PG,trend_tag,2026-12-03T07:26:36.814508+00:00,2026-12-02T05:00:00+00:00,174.37,168.604195,inf,60,Pause bis 03.12. 20:26 (Verlustserie),offen,,,,ja
+68,MA|trend_tag|2026120205,MA,trend_tag,2026-12-03T07:26:36.814508+00:00,2026-12-02T05:00:00+00:00,673.0,645.332284,inf,60,Pause bis 03.12. 20:26 (Verlustserie),offen,,,,ja
+69,PG|breakout_tag|2026120205,PG,breakout_tag,2026-12-03T07:26:36.814508+00:00,2026-12-02T05:00:00+00:00,174.37,170.045646,183.018708,5,Pause bis 03.12. 20:26 (Verlustserie),offen,,,,ja
+70,AAPL|trend_tag|2026120205,AAPL,trend_tag,2026-12-03T07:26:36.814508+00:00,2026-12-02T05:00:00+00:00,351.0,335.773106,inf,60,Pause bis 03.12. 20:26 (Verlustserie),offen,,,,ja
+71,KO|trend_tag|2026120205,KO,trend_tag,2026-12-03T07:26:36.814508+00:00,2026-12-02T05:00:00+00:00,94.6,90.981228,inf,60,Pause bis 03.12. 20:26 (Verlustserie),offen,,,,ja
+72,TSLA|breakout_tag|2026120205,TSLA,breakout_tag,2026-12-03T07:26:36.814508+00:00,2026-12-02T05:00:00+00:00,424.32,396.531113,479.897773,5,Pause bis 03.12. 20:26 (Verlustserie),offen,,,,ja
