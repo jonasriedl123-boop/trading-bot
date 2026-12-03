@@ -13,7 +13,7 @@
       "menge": 0.522,
       "zeit": "2026-11-27T14:55:54.168032+00:00",
       "zeit_kerzen": 5,
-      "stop_order_id": "c47c2a16-2515-43e4-a837-68bebe25862e",
+      "stop_order_id": "69c8db0e-ebfb-481c-b8ee-f9b6590486b9",
       "bracket": false,
       "bruchteil": true,
       "trend": "AB",
@@ -24,7 +24,7 @@
       "punkte": 0.8502,
       "info": "Schluss 173.23 vs 55-Tage-Hoch 173.02, SMA200 150.46",
       "kerze_t": "2026-11-25T05:00:00+00:00",
-      "mfe_r": 0.48,
+      "mfe_r": 0.52,
       "mae_r": -0.35
     },
     "TSLA": {
@@ -38,7 +38,7 @@
       "menge": 0.083,
       "zeit": "2026-12-01T15:13:08.330064+00:00",
       "zeit_kerzen": 5,
-      "stop_order_id": "376cfc3b-dc96-4391-baa0-9517feffb404",
+      "stop_order_id": "cb61619f-68c8-41f8-b373-edb617546ede",
       "bracket": false,
       "bruchteil": true,
       "trend": "AB",
@@ -742,11 +742,11 @@
     }
   },
   "letzte_preise": {
-    "btc": 51365.038,
-    "spy": 738.59
+    "btc": 53819.6,
+    "spy": 739.22
   },
   "start_trade": "fertig",
-  "abend": "2026-12-02",
+  "abend": "2026-12-03",
   "sperre_wert": {
     "LINK/USD": "2026-11-30T14:02:17.595856+00:00",
     "SOL/USD": "2026-11-28T21:54:18.482332+00:00",
