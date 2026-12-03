@@ -1,12 +1,12 @@
 # Bericht – Trading-Bot v3.2
 
-Stand: **03.12.2026 08:26** Wien · Paper-Konto · automatisch geschrieben
+Stand: **03.12.2026 11:16** Wien · Paper-Konto · automatisch geschrieben
 
 | | Wert |
 |---|---|
-| Konto | **486,68 $** (-2.6% seit Start 26.11.2026) |
+| Konto | **486,25 $** (-2.7% seit Start 26.11.2026) |
 | Ziel (+50 % in 1 Monat, sehr hoch) | 749,85 $ |
-| Bitcoin halten | -7.9% |
+| Bitcoin halten | -11.9% |
 | S&P 500 (SPY) halten | +3.0% |
 | Markt-Filter | Bitcoin über 200-Tage-Schnitt: False · SPY: True |
 | KI-Ampel | keine gültige |
@@ -66,14 +66,14 @@ Erwartung = Backtest (zählt wie 30 Trades) + echte Signale live. Gewicht = Fakt
 | Wert | Strategie | Signal | Punkte | Info |
 |---|---|---|---|---|
 | MA | breakout_tag_lauf | nein | 1.45 | Schluss 672.19 vs 55-Tage-Hoch 672.68, SMA200 548.70 |
-| PG | breakout_tag_lauf | JA | 1.42 | Schluss 174.32 vs 55-Tage-Hoch 173.23, SMA200 150.71 |
+| PG | breakout_tag_lauf | JA | 1.40 | Schluss 174.32 vs 55-Tage-Hoch 173.23, SMA200 150.71 |
 | TSLA | breakout_tag_lauf | JA | 1.30 | Schluss 424.59 vs 55-Tage-Hoch 424.46, SMA200 381.09 |
 | V | breakout_tag_lauf | nein | 1.25 | Schluss 433.11 vs 55-Tage-Hoch 436.57, SMA200 352.63 |
-| LLY | breakout_tag_lauf | nein | 1.11 | Schluss 1410.55 vs 55-Tage-Hoch 1443.50, SMA200 1130.31 |
+| LLY | breakout_tag_lauf | nein | 1.10 | Schluss 1410.55 vs 55-Tage-Hoch 1443.50, SMA200 1130.31 |
 | MA | trend_tag | JA | 1.10 | Trend +62%/Jahr, Gleichmaessig R2 0.67, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
 | V | trend_tag | JA | 1.08 | Trend +65%/Jahr, Gleichmaessig R2 0.73, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
-| KO | trend_tag | JA | 1.07 | Trend +39%/Jahr, Gleichmaessig R2 0.63, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
-| PG | trend_tag | JA | 1.06 | Trend +77%/Jahr, Gleichmaessig R2 0.81, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
+| KO | trend_tag | JA | 1.05 | Trend +39%/Jahr, Gleichmaessig R2 0.63, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
+| PG | trend_tag | JA | 1.05 | Trend +77%/Jahr, Gleichmaessig R2 0.81, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
 | AAPL | trend_tag | JA | 1.00 | Trend +50%/Jahr, Gleichmaessig R2 0.76, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
 
 _Ehrlich: Ein Urteil gibt es erst nach ca. 30 Trades. +50 % im Monat schaffen auch gute Bots praktisch nie – das Risiko wird dafür nicht erhöht._
