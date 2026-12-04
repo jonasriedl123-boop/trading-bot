@@ -13,7 +13,7 @@
       "menge": 0.522,
       "zeit": "2026-11-27T14:55:54.168032+00:00",
       "zeit_kerzen": 5,
-      "stop_order_id": "69c8db0e-ebfb-481c-b8ee-f9b6590486b9",
+      "stop_order_id": "dcf4e8a6-6302-4b34-9c2e-8bce964d0d4a",
       "bracket": false,
       "bruchteil": true,
       "trend": "AB",
@@ -38,7 +38,7 @@
       "menge": 0.083,
       "zeit": "2026-12-01T15:13:08.330064+00:00",
       "zeit_kerzen": 5,
-      "stop_order_id": "cb61619f-68c8-41f8-b373-edb617546ede",
+      "stop_order_id": "d50f27a1-d6f7-463f-844f-3bc6144222c9",
       "bracket": false,
       "bruchteil": true,
       "trend": "AB",
@@ -738,8 +738,8 @@
     }
   },
   "letzte_preise": {
-    "btc": 48139.046,
-    "spy": 726.5
+    "btc": 48193.9,
+    "spy": 728.16
   },
   "start_trade": "fertig",
   "abend": "2026-12-04",

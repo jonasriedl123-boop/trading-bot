@@ -121,3 +121,6 @@ zeit_wien,aktion,text
 2026-12-04 19:01,LERN,"schon 2 Lern-Trades offen -> Platz bleibt fuer normale Trades"
 2026-12-04 21:24,SCHATTEN,"#90 BTC/USD umkehr_4h (Markt-Filter): Stop -1.13R"
 2026-12-04 21:24,SCHATTEN,"#91 BTC/USD umkehr_4h (Markt-Filter): Stop -1.13R"
+2026-12-04 22:25,STOP,"PG: Stop fuer den naechsten Handelstag vorgemerkt (167,82)"
+2026-12-04 22:25,STOP,"TSLA: Stop fuer den naechsten Handelstag vorgemerkt (389,92)"
+2026-12-04 22:25,LERN,"schon 2 Lern-Trades offen -> Platz bleibt fuer normale Trades"
