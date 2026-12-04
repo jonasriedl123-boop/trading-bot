@@ -129,10 +129,10 @@
     "BTC/USD|umkehr_4h|2026120412": "2026-12-04T17:03:46.100262+00:00"
   },
   "tag": {
-    "datum": "2026-12-04",
+    "datum": "2026-12-05",
     "einstiege": 0,
     "lern": false,
-    "start_equity": 486.92
+    "start_equity": 485.94
   },
   "woche": {
     "kw": "2026-W49",
@@ -738,7 +738,7 @@
     }
   },
   "letzte_preise": {
-    "btc": 48016.7,
+    "btc": 44804.465,
     "spy": 728.21
   },
   "start_trade": "fertig",
