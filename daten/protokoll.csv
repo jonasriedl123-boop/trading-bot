@@ -131,3 +131,5 @@ zeit_wien,aktion,text
 2026-12-05 06:04,SCHATTEN,"#24 META ruecksetzer_tag (Markt-Filter): Zeit -0.16R"
 2026-12-05 06:04,SCHATTEN,"#25 GLD umkehr_tag (Strategie hat den Backtest nicht bestand): Ziel +1.46R"
 2026-12-05 10:28,LERN,"schon 2 Lern-Trades offen -> Platz bleibt fuer normale Trades"
+2026-12-05 21:51,NICHT,"Markt-Filter: 3 Signale -> Schatten (DOGE umkehr_4h, LINK umkehr_4h, BTC umkehr_4h)"
+2026-12-05 21:51,LERN,"schon 2 Lern-Trades offen -> Platz bleibt fuer normale Trades"
