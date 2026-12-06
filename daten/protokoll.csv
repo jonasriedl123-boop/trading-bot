@@ -146,3 +146,6 @@ zeit_wien,aktion,text
 2026-12-06 17:49,SCHATTEN,"#107 DOGE/USD umkehr_4h (Markt-Filter): Ziel +1.43R"
 2026-12-06 17:49,SCHATTEN,"#109 BTC/USD umkehr_4h (Markt-Filter): Ziel +1.41R"
 2026-12-06 17:49,SCHATTEN,"#110 DOGE/USD breakout_1h (Markt-Filter): Ziel +1.85R"
+2026-12-06 18:47,NICHT,"Markt-Filter: 1 Signale -> Schatten (SOL breakout_1h)"
+2026-12-06 18:47,LERN,"schon 2 Lern-Trades offen -> Platz bleibt fuer normale Trades"
+2026-12-06 18:47,SCHATTEN,"#111 SOL/USD breakout_1h (Markt-Filter): Zeit +1.09R"
