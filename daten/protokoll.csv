@@ -141,3 +141,8 @@ zeit_wien,aktion,text
 2026-12-06 13:25,LERN,"schon 2 Lern-Trades offen -> Platz bleibt fuer normale Trades"
 2026-12-06 14:40,NICHT,"Markt-Filter: 6 Signale -> Schatten (SOL breakout_1h, DOGE breakout_1h, LINK breakout_1h, ETH breakout_1h, BTC breakout_1h, AVAX breakout_1h)"
 2026-12-06 14:40,LERN,"schon 2 Lern-Trades offen -> Platz bleibt fuer normale Trades"
+2026-12-06 17:49,NICHT,"Markt-Filter: 1 Signale -> Schatten (AVAX breakout_1h)"
+2026-12-06 17:49,LERN,"schon 2 Lern-Trades offen -> Platz bleibt fuer normale Trades"
+2026-12-06 17:49,SCHATTEN,"#107 DOGE/USD umkehr_4h (Markt-Filter): Ziel +1.43R"
+2026-12-06 17:49,SCHATTEN,"#109 BTC/USD umkehr_4h (Markt-Filter): Ziel +1.41R"
+2026-12-06 17:49,SCHATTEN,"#110 DOGE/USD breakout_1h (Markt-Filter): Ziel +1.85R"
