@@ -1,30 +1,28 @@
 # Bericht – Trading-Bot v3.2
 
-Stand: **07.12.2026 14:19** Wien · Paper-Konto · automatisch geschrieben
+Stand: **07.12.2026 15:45** Wien · Paper-Konto · automatisch geschrieben
 
 | | Wert |
 |---|---|
-| Konto | **484,22 $** (-3.1% seit Start 26.11.2026) |
+| Konto | **483,74 $** (-3.2% seit Start 26.11.2026) |
 | Ziel (+50 % in 1 Monat, sehr hoch) | 749,85 $ |
-| Bitcoin halten | -23.5% |
-| S&P 500 (SPY) halten | +1.2% |
+| Bitcoin halten | -23.3% |
+| S&P 500 (SPY) halten | +1.0% |
 | Markt-Filter | Bitcoin über 200-Tage-Schnitt: False · SPY: False |
 | KI-Ampel | keine gültige |
 | Bot | an |
 
 ## Offene Positionen
 
-| Wert | Strategie | Einstieg | Stop | Ziel | seit |
-|---|---|---|---|---|---|
-| PG | breakout_tag (Lern) | 172,63 | 167,82 | 182,07 | 27.11. 15:55 |
-| TSLA | breakout_tag (Lern) | 418,90 | 389,92 | 477,63 | 01.12. 16:13 |
+keine
 
 ## Trades
 ```
-GESAMT: 7 Trades · Treffer 14% · Schnitt -0.79R · Summe -5.5R · PF 0.17 · -14.38 $
+GESAMT: 9 Trades · Treffer 22% · Schnitt -0.69R · Summe -6.2R · PF 0.25 · -15.98 $
   normal: 0 Trades
-  Lern-Trades: 7 Trades · Treffer 14% · Schnitt -0.79R · Summe -5.5R · PF 0.17 · -14.38 $
+  Lern-Trades: 9 Trades · Treffer 22% · Schnitt -0.69R · Summe -6.2R · PF 0.25 · -15.98 $
   breakout_1h: 1 Trades · Treffer 0% · Schnitt -1.23R · Summe -1.2R · PF 0.00 · -1.64 $
+  breakout_tag: 2 Trades · Treffer 50% · Schnitt -0.35R · Summe -0.7R · PF 0.58 · -1.60 $
   ruecksetzer_4h: 5 Trades · Treffer 0% · Schnitt -1.10R · Summe -5.5R · PF 0.00 · -14.18 $
   umkehr_4h: 1 Trades · Treffer 100% · Schnitt +1.16R · Summe +1.2R · PF inf · +1.44 $
 Schatten-Trades (nicht genommen): 75 fertig, Summe -27.2R
@@ -34,14 +32,14 @@ Schatten-Trades (nicht genommen): 75 fertig, Summe -27.2R
 
 | # | Wert | Strategie | R | Ausstieg | Urteil |
 |---|---|---|---|---|---|
+| 10 | TSLA | breakout_tag (Lern) | -1.65 | Stop | Fehler: gegen den Markt-Trend gekauft |
+| 9 | PG | breakout_tag (Lern) | +0.95 | Zeit | Glück: Gewinn gegen den Markt-Trend |
 | 8 | DOGE | ruecksetzer_4h (Lern) | -1.19 | Stop | Fehler: kein volles Signal |
 | 7 | BTC | ruecksetzer_4h (Lern) | -1.25 | Stop | Fehler: kein volles Signal |
 | 6 | LINK | ruecksetzer_4h (Lern) | -0.66 | Zeit | Fehler: kein volles Signal |
 | 5 | SOL | ruecksetzer_4h (Lern) | -1.25 | Stop | Fehler: kein volles Signal |
 | 4 | SOL | ruecksetzer_4h (Lern) | -1.13 | Stop | Fehler: kein volles Signal |
 | 3 | XRP | umkehr_4h (Lern) | +1.16 | Ziel | Glück: Gewinn ohne volles Signal |
-| 2 | LINK | breakout_1h (Lern) | -1.23 | Stop | Fehler: kein volles Signal |
-| 1 | BTC | START | -0.42 | Start-Test fertig | Test (nur Technik) |
 
 ## Strategie-Noten (wer hat Vorrang?)
 

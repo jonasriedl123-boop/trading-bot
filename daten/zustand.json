@@ -1,58 +1,7 @@
 {
   "version": 3,
   "alt_v2": {},
-  "positionen": {
-    "PG": {
-      "symbol": "PG",
-      "strategie": "breakout_tag",
-      "lern": true,
-      "art": "tag",
-      "einstieg": 172.626,
-      "stop": 167.81912888982902,
-      "ziel": 182.07174222034195,
-      "menge": 0.522,
-      "zeit": "2026-11-27T14:55:54.168032+00:00",
-      "zeit_kerzen": 5,
-      "stop_order_id": "dcf4e8a6-6302-4b34-9c2e-8bce964d0d4a",
-      "bracket": false,
-      "bruchteil": true,
-      "trend": "AB",
-      "rsi": 66.8,
-      "atr_pct": 1.84,
-      "ki": "keine",
-      "news": "",
-      "punkte": 0.8502,
-      "info": "Schluss 173.23 vs 55-Tage-Hoch 173.02, SMA200 150.46",
-      "kerze_t": "2026-11-25T05:00:00+00:00",
-      "mfe_r": 1.17,
-      "mae_r": -0.35
-    },
-    "TSLA": {
-      "symbol": "TSLA",
-      "strategie": "breakout_tag",
-      "lern": true,
-      "art": "tag",
-      "einstieg": 418.904,
-      "stop": 389.916794174959,
-      "ziel": 477.6314116500819,
-      "menge": 0.083,
-      "zeit": "2026-12-01T15:13:08.330064+00:00",
-      "zeit_kerzen": 5,
-      "stop_order_id": "d50f27a1-d6f7-463f-844f-3bc6144222c9",
-      "bracket": false,
-      "bruchteil": true,
-      "trend": "AB",
-      "rsi": 60.0,
-      "atr_pct": 4.65,
-      "ki": "keine",
-      "news": "",
-      "punkte": 0.8151,
-      "info": "Schluss 413.73 vs 55-Tage-Hoch 407.46, SMA200 380.99",
-      "kerze_t": "2026-11-30T05:00:00+00:00",
-      "mfe_r": 0.4,
-      "mae_r": -1.56
-    }
-  },
+  "positionen": {},
   "gesehen": {
     "DOGE/USD|breakout_1h|2026113022": "2026-11-30T23:12:24.259870+00:00",
     "AVAX/USD|breakout_1h|2026113022": "2026-11-30T23:12:24.259870+00:00",
@@ -763,8 +712,8 @@
     }
   },
   "letzte_preise": {
-    "btc": 46528.682199908,
-    "spy": 725.33
+    "btc": 46668.5,
+    "spy": 724.085
   },
   "start_trade": "fertig",
   "abend": "2026-12-06",
@@ -772,7 +721,8 @@
     "LINK/USD": "2026-11-30T14:02:17.595856+00:00",
     "SOL/USD": "2026-11-28T21:54:18.482332+00:00",
     "BTC/USD": "2026-11-30T21:40:54.987758+00:00",
-    "DOGE/USD": "2026-12-03T09:26:36.814508+00:00"
+    "DOGE/USD": "2026-12-03T09:26:36.814508+00:00",
+    "TSLA": "2026-12-07T16:45:54.652089+00:00"
   },
   "pause_bis": "2026-12-03T19:26:36.814508+00:00",
   "noten": {

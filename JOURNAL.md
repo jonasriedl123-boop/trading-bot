@@ -3,6 +3,16 @@
 Der Bot schreibt hier jeden Einstieg und jeden fertigen Trade rein. Claude ergaenzt am Sonntag die Analyse.
 
 <!-- NEU -->
+## #10 TSLA breakout_tag (Lern-Trade) | 07.12.2026 15:45 | -1.65R (-3.98 $)
+Einstieg 418,90 · Stop 389,92 · Ziel 477,63 · Ausstieg 371,00 (Stop) · MFE 0.4R · MAE -1.56R · KI keine
+Warum rein: Schluss 413.73 vs 55-Tage-Hoch 407.46, SMA200 380.99
+
+
+## #9 PG breakout_tag (Lern-Trade) | 07.12.2026 15:45 | +0.95R (+2.38 $)
+Einstieg 172,63 · Stop 167,82 · Ziel 182,07 · Ausstieg 177,18 (Zeit) · MFE 1.17R · MAE -0.35R · KI keine
+Warum rein: Schluss 173.23 vs 55-Tage-Hoch 173.02, SMA200 150.46
+
+
 ## #8 DOGE ruecksetzer_4h (Lern-Trade) | 03.12.2026 08:26 | -1.19R (-2.85 $)
 Einstieg 0,0591 · Stop 0,0572 · Ziel 0,0631 · Ausstieg 0,0571 (Stop) · MFE 2.25R · MAE -0.89R · KI keine
 Warum rein: Trend ja Ruecklauf ja RSI nein Ausloeser nein
