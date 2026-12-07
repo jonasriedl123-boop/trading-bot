@@ -1,13 +1,13 @@
 # Bericht – Trading-Bot v3.2
 
-Stand: **07.12.2026 15:45** Wien · Paper-Konto · automatisch geschrieben
+Stand: **07.12.2026 17:10** Wien · Paper-Konto · automatisch geschrieben
 
 | | Wert |
 |---|---|
 | Konto | **483,74 $** (-3.2% seit Start 26.11.2026) |
 | Ziel (+50 % in 1 Monat, sehr hoch) | 749,85 $ |
-| Bitcoin halten | -23.3% |
-| S&P 500 (SPY) halten | +1.0% |
+| Bitcoin halten | -21.2% |
+| S&P 500 (SPY) halten | +0.7% |
 | Markt-Filter | Bitcoin über 200-Tage-Schnitt: False · SPY: False |
 | KI-Ampel | keine gültige |
 | Bot | an |
@@ -25,7 +25,7 @@ GESAMT: 9 Trades · Treffer 22% · Schnitt -0.69R · Summe -6.2R · PF 0.25 · -
   breakout_tag: 2 Trades · Treffer 50% · Schnitt -0.35R · Summe -0.7R · PF 0.58 · -1.60 $
   ruecksetzer_4h: 5 Trades · Treffer 0% · Schnitt -1.10R · Summe -5.5R · PF 0.00 · -14.18 $
   umkehr_4h: 1 Trades · Treffer 100% · Schnitt +1.16R · Summe +1.2R · PF inf · +1.44 $
-Schatten-Trades (nicht genommen): 75 fertig, Summe -27.2R
+Schatten-Trades (nicht genommen): 76 fertig, Summe -28.4R
 ```
 
 ## Letzte Trades – Urteil
