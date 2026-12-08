@@ -197,3 +197,5 @@ zeit_wien,aktion,text
 2026-12-08 06:11,SCHATTEN,"#88 TSLA breakout_tag (Strategie hat den Backtest nicht bestand): Stop -2.02R"
 2026-12-08 06:11,SCHATTEN,"#100 TSLA trend_tag (Markt-Filter): Stop -1.13R"
 2026-12-08 10:07,LERN,"kein echtes Signal mit passendem Markt-Filter -> heute lieber kein Lern-Trade"
+2026-12-08 12:34,NICHT,"Markt-Filter: 1 Signale -> Schatten (AVAX breakout_1h)"
+2026-12-08 12:34,LERN,"kein echtes Signal mit passendem Markt-Filter -> heute lieber kein Lern-Trade"
