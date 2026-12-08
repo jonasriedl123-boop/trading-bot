@@ -141,4 +141,4 @@ id,schluessel,symbol,strategie,zeit,kerze_t,einstieg,stop,ziel,zeit_kerzen,warum
 140,COST|trend_tag|2026120705,COST,trend_tag,2026-12-08T05:11:52.869326+00:00,2026-12-07T05:00:00+00:00,1096.905,1058.503043,inf,60,Markt-Filter,offen,,,,nein
 141,WMT|trend_tag|2026120705,WMT,trend_tag,2026-12-08T05:11:52.869326+00:00,2026-12-07T05:00:00+00:00,125.76,120.14974,inf,60,Markt-Filter,offen,,,,nein
 142,KO|trend_tag|2026120705,KO,trend_tag,2026-12-08T05:11:52.869326+00:00,2026-12-07T05:00:00+00:00,96.36,92.975451,inf,60,Markt-Filter,offen,,,,nein
-143,AVAX/USD|breakout_1h|2026120810,AVAX/USD,breakout_1h,2026-12-08T11:34:41.955469+00:00,2026-12-08T10:00:00+00:00,5.839,5.750743,6.015513,6,Markt-Filter,offen,,,,nein
+143,AVAX/USD|breakout_1h|2026120810,AVAX/USD,breakout_1h,2026-12-08T11:34:41.955469+00:00,2026-12-08T10:00:00+00:00,5.839,5.750743,6.015513,6,Markt-Filter,Stop,5.750743,2026-12-08T13:00:00+00:00,-1.33,nein
