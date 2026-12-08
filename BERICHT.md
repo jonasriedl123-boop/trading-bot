@@ -1,12 +1,12 @@
 # Bericht – Trading-Bot v3.2
 
-Stand: **08.12.2026 08:58** Wien · Paper-Konto · automatisch geschrieben
+Stand: **08.12.2026 10:07** Wien · Paper-Konto · automatisch geschrieben
 
 | | Wert |
 |---|---|
-| Konto | **483,74 $** (-3.2% seit Start 26.11.2026) |
+| Konto | **483,72 $** (-3.2% seit Start 26.11.2026) |
 | Ziel (+50 % in 1 Monat, sehr hoch) | 749,85 $ |
-| Bitcoin halten | -21.7% |
+| Bitcoin halten | -21.6% |
 | S&P 500 (SPY) halten | +0.6% |
 | Markt-Filter | Bitcoin über 200-Tage-Schnitt: False · SPY: False |
 | KI-Ampel | keine gültige |
@@ -67,7 +67,7 @@ Erwartung = Backtest (zählt wie 30 Trades) + echte Signale live. Gewicht = Fakt
 | MA | breakout_tag_lauf | JA | 0.95 | Schluss 674.55 vs 55-Tage-Hoch 672.68, SMA200 550.88 |
 | LLY | trend_tag | JA | 0.92 | Trend +89%/Jahr, Gleichmaessig R2 0.63, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
 | MA | trend_tag | JA | 0.92 | Trend +67%/Jahr, Gleichmaessig R2 0.70, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
-| PG | breakout_tag_lauf | JA | 0.90 | Schluss 176.77 vs 55-Tage-Hoch 175.88, SMA200 150.97 |
+| PG | breakout_tag_lauf | JA | 0.89 | Schluss 176.77 vs 55-Tage-Hoch 175.88, SMA200 150.97 |
 | V | trend_tag | JA | 0.89 | Trend +70%/Jahr, Gleichmaessig R2 0.76, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
 | KO | trend_tag | JA | 0.86 | Trend +41%/Jahr, Gleichmaessig R2 0.66, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
 | LLY | breakout_tag_lauf | nein | 0.84 | Schluss 1428.54 vs 55-Tage-Hoch 1443.50, SMA200 1136.26 |
