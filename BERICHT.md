@@ -1,12 +1,12 @@
-# Bericht – Trading-Bot v3.2
+# Bericht – Trading-Bot v3.3
 
-Stand: **09.12.2026 07:13** Wien · Paper-Konto · automatisch geschrieben
+Stand: **09.12.2026 09:38** Wien · Paper-Konto · automatisch geschrieben
 
 | | Wert |
 |---|---|
 | Konto | **483,72 $** (-3.2% seit Start 26.11.2026) |
 | Ziel (+50 % in 1 Monat, sehr hoch) | 749,85 $ |
-| Bitcoin halten | -21.9% |
+| Bitcoin halten | -20.6% |
 | S&P 500 (SPY) halten | +1.1% |
 | Markt-Filter | Bitcoin über 200-Tage-Schnitt: False · SPY: False |
 | KI-Ampel | keine gültige |
@@ -48,10 +48,10 @@ Erwartung = Backtest (zählt wie 30 Trades) + echte Signale live. Gewicht = Fakt
 | Strategie | Backtest R | Live-Trades | Live Summe R | Erwartung R | Gewicht | Status |
 |---|---|---|---|---|---|---|
 | breakout_ktag | +0.21 (37) | 0 | +0.0 | +0.212 | 1.85 | ✅ normal + Lern |
-| ruecksetzer_tag | +0.03 (705) | 0 | +0.0 | +0.032 | 1.13 | 🧪 nur Lern-Trades |
 | umkehr_4h | +0.02 (96) | 0 | +0.0 | +0.022 | 1.09 | 🧪 nur Lern-Trades |
 | breakout_tag_lauf | +0.16 (471) | 3 | -4.4 | +0.015 | 1.06 | 🧪 nur Lern-Trades |
 | trend_tag | +0.06 (398) | 1 | -1.5 | +0.007 | 1.03 | 🧪 nur Lern-Trades |
+| ruecksetzer_tag | +0.03 (705) | 1 | -0.9 | +0.003 | 1.01 | 🧪 nur Lern-Trades |
 | breakout_tag | +0.02 (1219) | 4 | -3.8 | -0.092 | 0.63 | 🧪 nur Lern-Trades |
 | umkehr_tag | -0.12 (181) | 0 | +0.0 | -0.124 | 0.50 | ⏸️ pausiert |
 | ruecksetzer_4h | -0.13 (76) | 0 | +0.0 | -0.127 | 0.49 | ⏸️ pausiert |
@@ -72,6 +72,6 @@ Erwartung = Backtest (zählt wie 30 Trades) + echte Signale live. Gewicht = Fakt
 | MA | trend_tag | JA | 0.90 | Trend +69%/Jahr, Gleichmaessig R2 0.71, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
 | PG | trend_tag | JA | 0.87 | Trend +88%/Jahr, Gleichmaessig R2 0.86, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
 | AAPL | trend_tag | JA | 0.87 | Trend +54%/Jahr, Gleichmaessig R2 0.86, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
-| MSFT | ruecksetzer_tag | JA | 0.86 | Trend ja Ruecklauf ja RSI ja Ausloeser ja |
+| KO | trend_tag | JA | 0.85 | Trend +42%/Jahr, Gleichmaessig R2 0.67, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
 
 _Ehrlich: Ein Urteil gibt es erst nach ca. 30 Trades. +50 % im Monat schaffen auch gute Bots praktisch nie – das Risiko wird dafür nicht erhöht._

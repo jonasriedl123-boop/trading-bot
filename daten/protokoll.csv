@@ -205,3 +205,4 @@ zeit_wien,aktion,text
 2026-12-09 07:13,NICHT,"Strategie hat den Backtest nicht bestanden: 2 Signale -> Schatten (BITI breakout_tag_lauf, BITI breakout_tag)"
 2026-12-09 07:13,NICHT,"Markt-Filter: 15 Signale -> Schatten (V breakout_tag_lauf, MA breakout_tag_lauf, LLY trend_tag, V trend_tag, PG breakout_tag_lauf, MA trend_tag ...)"
 2026-12-09 07:13,SCHATTEN,"#63 AMD ruecksetzer_tag (Strategie hat den Backtest nicht bestand): Zeit -0.88R"
+2026-12-09 09:38,NICHT,"Markt-Filter: 1 Signale -> Schatten (BTC breakout_1h)"
