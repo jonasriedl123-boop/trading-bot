@@ -61,7 +61,7 @@ id,schluessel,symbol,strategie,zeit,kerze_t,einstieg,stop,ziel,zeit_kerzen,warum
 60,AAPL|trend_tag|2026120105,AAPL,trend_tag,2026-12-02T06:08:14.256965+00:00,2026-12-01T05:00:00+00:00,351.49,335.529499,inf,60,Strategie hat den Backtest nicht bestanden,offen,,,,ja
 61,TSLA|breakout_tag|2026120105,TSLA,breakout_tag,2026-12-02T06:08:14.256965+00:00,2026-12-01T05:00:00+00:00,423.3,394.807737,480.284525,5,Strategie hat den Backtest nicht bestanden,Stop,370.805,2026-12-07T05:00:00+00:00,-1.86,ja
 62,KO|trend_tag|2026120105,KO,trend_tag,2026-12-02T06:08:14.256965+00:00,2026-12-01T05:00:00+00:00,94.01,90.366707,inf,60,Strategie hat den Backtest nicht bestanden,offen,,,,ja
-63,AMD|ruecksetzer_tag|2026120105,AMD,ruecksetzer_tag,2026-12-02T06:08:14.256965+00:00,2026-12-01T05:00:00+00:00,463.73,412.513315,566.16337,5,Strategie hat den Backtest nicht bestanden,offen,,,,ja
+63,AMD|ruecksetzer_tag|2026120105,AMD,ruecksetzer_tag,2026-12-02T06:08:14.256965+00:00,2026-12-01T05:00:00+00:00,463.73,412.513315,566.16337,5,Strategie hat den Backtest nicht bestanden,Zeit,418.96,2026-12-08T05:00:00+00:00,-0.88,ja
 64,PG|breakout_tag_lauf|2026120205,PG,breakout_tag_lauf,2026-12-03T07:26:36.814508+00:00,2026-12-02T05:00:00+00:00,174.37,168.604195,inf,60,Pause bis 03.12. 20:26 (Verlustserie),offen,,,,ja
 65,TSLA|breakout_tag_lauf|2026120205,TSLA,breakout_tag_lauf,2026-12-03T07:26:36.814508+00:00,2026-12-02T05:00:00+00:00,424.32,387.268151,inf,60,Pause bis 03.12. 20:26 (Verlustserie),Stop,370.805,2026-12-07T05:00:00+00:00,-1.46,ja
 66,V|trend_tag|2026120205,V,trend_tag,2026-12-03T07:26:36.814508+00:00,2026-12-02T05:00:00+00:00,433.105,415.626212,inf,60,Pause bis 03.12. 20:26 (Verlustserie),offen,,,,ja
@@ -142,3 +142,20 @@ id,schluessel,symbol,strategie,zeit,kerze_t,einstieg,stop,ziel,zeit_kerzen,warum
 141,WMT|trend_tag|2026120705,WMT,trend_tag,2026-12-08T05:11:52.869326+00:00,2026-12-07T05:00:00+00:00,125.76,120.14974,inf,60,Markt-Filter,offen,,,,nein
 142,KO|trend_tag|2026120705,KO,trend_tag,2026-12-08T05:11:52.869326+00:00,2026-12-07T05:00:00+00:00,96.36,92.975451,inf,60,Markt-Filter,offen,,,,nein
 143,AVAX/USD|breakout_1h|2026120810,AVAX/USD,breakout_1h,2026-12-08T11:34:41.955469+00:00,2026-12-08T10:00:00+00:00,5.839,5.750743,6.015513,6,Markt-Filter,Stop,5.750743,2026-12-08T13:00:00+00:00,-1.33,nein
+144,BITI|breakout_tag_lauf|2026120805,BITI,breakout_tag_lauf,2026-12-09T06:13:41.339061+00:00,2026-12-08T05:00:00+00:00,58.19,53.342671,inf,60,Strategie hat den Backtest nicht bestanden,offen,,,,ja
+145,V|breakout_tag_lauf|2026120805,V,breakout_tag_lauf,2026-12-09T06:13:41.339061+00:00,2026-12-08T05:00:00+00:00,437.205,420.598212,inf,60,Markt-Filter,offen,,,,nein
+146,MA|breakout_tag_lauf|2026120805,MA,breakout_tag_lauf,2026-12-09T06:13:41.339061+00:00,2026-12-08T05:00:00+00:00,677.1,650.474188,inf,60,Markt-Filter,offen,,,,nein
+147,LLY|trend_tag|2026120805,LLY,trend_tag,2026-12-09T06:13:41.339061+00:00,2026-12-08T05:00:00+00:00,1424.04,1343.536868,inf,60,Markt-Filter,offen,,,,nein
+148,V|trend_tag|2026120805,V,trend_tag,2026-12-09T06:13:41.339061+00:00,2026-12-08T05:00:00+00:00,437.205,420.598212,inf,60,Markt-Filter,offen,,,,nein
+149,PG|breakout_tag_lauf|2026120805,PG,breakout_tag_lauf,2026-12-09T06:13:41.339061+00:00,2026-12-08T05:00:00+00:00,177.095,171.573553,inf,60,Markt-Filter,offen,,,,nein
+150,MA|trend_tag|2026120805,MA,trend_tag,2026-12-09T06:13:41.339061+00:00,2026-12-08T05:00:00+00:00,677.1,650.474188,inf,60,Markt-Filter,offen,,,,nein
+151,PG|trend_tag|2026120805,PG,trend_tag,2026-12-09T06:13:41.339061+00:00,2026-12-08T05:00:00+00:00,177.095,171.573553,inf,60,Markt-Filter,offen,,,,nein
+152,AAPL|trend_tag|2026120805,AAPL,trend_tag,2026-12-09T06:13:41.339061+00:00,2026-12-08T05:00:00+00:00,353.32,338.512928,inf,60,Markt-Filter,offen,,,,nein
+153,COST|trend_tag|2026120805,COST,trend_tag,2026-12-09T06:13:41.339061+00:00,2026-12-08T05:00:00+00:00,1085.57,1047.923897,inf,60,Markt-Filter,offen,,,,nein
+154,WMT|trend_tag|2026120805,WMT,trend_tag,2026-12-09T06:13:41.339061+00:00,2026-12-08T05:00:00+00:00,126.25,120.771901,inf,60,Markt-Filter,offen,,,,nein
+155,KO|trend_tag|2026120805,KO,trend_tag,2026-12-09T06:13:41.339061+00:00,2026-12-08T05:00:00+00:00,97.035,93.675062,inf,60,Markt-Filter,offen,,,,nein
+156,MSFT|ruecksetzer_tag|2026120805,MSFT,ruecksetzer_tag,2026-12-09T06:13:41.339061+00:00,2026-12-08T05:00:00+00:00,472.59,453.927494,509.915013,5,Markt-Filter,offen,,,,nein
+157,BITI|breakout_tag|2026120805,BITI,breakout_tag,2026-12-09T06:13:41.339061+00:00,2026-12-08T05:00:00+00:00,58.19,54.554503,65.460994,5,Strategie hat den Backtest nicht bestanden,offen,,,,ja
+158,V|breakout_tag|2026120805,V,breakout_tag,2026-12-09T06:13:41.339061+00:00,2026-12-08T05:00:00+00:00,437.205,424.749909,462.115182,5,Markt-Filter,offen,,,,nein
+159,MA|breakout_tag|2026120805,MA,breakout_tag,2026-12-09T06:13:41.339061+00:00,2026-12-08T05:00:00+00:00,677.1,657.130641,717.038718,5,Markt-Filter,offen,,,,nein
+160,PG|breakout_tag|2026120805,PG,breakout_tag,2026-12-09T06:13:41.339061+00:00,2026-12-08T05:00:00+00:00,177.095,172.953915,185.37717,5,Markt-Filter,offen,,,,nein
