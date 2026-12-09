@@ -1,7 +1,36 @@
 {
   "version": 3,
   "alt_v2": {},
-  "positionen": {},
+  "positionen": {
+    "BITI": {
+      "symbol": "BITI",
+      "strategie": "breakout_tag_lauf",
+      "lern": true,
+      "art": "tag",
+      "einstieg": 54.39,
+      "stop": 49.69267079938914,
+      "ziel": Infinity,
+      "menge": 1.0,
+      "zeit": "2026-12-09T14:57:29.984896+00:00",
+      "zeit_kerzen": 60,
+      "stop_order_id": "7a42ed55-facb-428c-8251-4d4600e3a608",
+      "bracket": false,
+      "bruchteil": false,
+      "trend": "AUF",
+      "rsi": 79.1,
+      "atr_pct": 4.44,
+      "ki": "keine",
+      "news": "",
+      "punkte": 1.088,
+      "info": "Schluss 58.16 vs 55-Tage-Hoch 57.84, SMA200 45.96",
+      "kerze_t": "2026-12-08T05:00:00+00:00",
+      "stop_start": 49.69267079938914,
+      "signal": "ja",
+      "filter": "ja",
+      "ausstieg": "nachziehen",
+      "nachzieh_atr": 3.0
+    }
+  },
   "gesehen": {
     "PG|breakout_tag_lauf|2026120205": "2026-12-03T07:26:36.814508+00:00",
     "TSLA|breakout_tag_lauf|2026120205": "2026-12-03T07:26:36.814508+00:00",
@@ -104,9 +133,10 @@
   },
   "tag": {
     "datum": "2026-12-09",
-    "einstiege": 0,
-    "lern": false,
-    "start_equity": 483.72
+    "einstiege": 1,
+    "lern": true,
+    "start_equity": 483.72,
+    "lern_n": 1
   },
   "woche": {
     "kw": "2026-W50",
@@ -712,8 +742,8 @@
     }
   },
   "letzte_preise": {
-    "btc": 49395.074,
-    "spy": 724.57
+    "btc": 50546.6,
+    "spy": 726.81
   },
   "start_trade": "fertig",
   "abend": "2026-12-08",

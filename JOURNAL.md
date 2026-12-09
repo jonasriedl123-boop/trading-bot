@@ -3,6 +3,10 @@
 Der Bot schreibt hier jeden Einstieg und jeden fertigen Trade rein. Claude ergaenzt am Sonntag die Analyse.
 
 <!-- NEU -->
+## Einstieg BITI breakout_tag_lauf (Lern-Trade, halbes Risiko) | 09.12.2026 15:57
+1 zu 54,39 · Stop 49,69 · Ziel zieht nach · Schluss 58.16 vs 55-Tage-Hoch 57.84, SMA200 45.96 · Markt-Filter AUF · RSI 79.1 · ATR 4.44 % · KI keine
+
+
 ## #10 TSLA breakout_tag (Lern-Trade) | 07.12.2026 15:45 | -1.65R (-3.98 $)
 Einstieg 418,90 · Stop 389,92 · Ziel 477,63 · Ausstieg 371,00 (Stop) · MFE 0.4R · MAE -1.56R · KI keine
 Warum rein: Schluss 413.73 vs 55-Tage-Hoch 407.46, SMA200 380.99

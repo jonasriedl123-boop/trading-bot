@@ -207,3 +207,5 @@ zeit_wien,aktion,text
 2026-12-09 07:13,SCHATTEN,"#63 AMD ruecksetzer_tag (Strategie hat den Backtest nicht bestand): Zeit -0.88R"
 2026-12-09 09:38,NICHT,"Markt-Filter: 1 Signale -> Schatten (BTC breakout_1h)"
 2026-12-09 11:50,LERN,"kein echtes Signal mit passendem Markt-Filter -> heute lieber kein Lern-Trade"
+2026-12-09 15:57,KAUF,"BITI breakout_tag_lauf (Lern-Trade, halbes Risiko): 1 zu 54,39, Stop 49,69, Ziel zieht nach, Punkte 1.088, KI keine"
+2026-12-09 15:57,SCHATTEN,"#161 BTC/USD breakout_1h (Markt-Filter): Ziel +1.69R"
