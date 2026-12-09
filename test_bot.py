@@ -133,6 +133,8 @@ class FakeAlpaca:
             o = self.orders.get(p.split("/")[-1])
             if methode == "DELETE" and o:
                 o["status"] = "canceled"
+            if methode == "PATCH" and o:
+                o.update(body)
             return o
         if p.endswith("/bars"):
             stunden = {"1Hour": 1, "4Hour": 4, "1Day": 24}[q["timeframe"]]
@@ -356,6 +358,57 @@ def test_max_krypto_positionen():
     krypto = [s for s in z["positionen"] if "/" in s]
     assert sorted(krypto) == ["ETH/USD", "SOL/USD"], list(z["positionen"])
     assert "max. Krypto-Positionen" in bot.SCHATTEN.read_text()
+
+
+def test_ganzes_stueck_ohne_bruchteile():
+    """v3.3: BITI hat keine Bruchteile -> 1 ganzes Stueck, solange das Risiko unter HART risiko_max bleibt."""
+    fake = FakeAlpaca()
+    neu_aufsetzen(fake)
+    cfg = bot.lade_config()
+    fake.kurse["BITI"] = 58.0
+    assets = {"BITI": {"ok": True, "bruchteil": False}}
+    konto = {"equity": "483", "cash": "483"}
+    z = {"positionen": {}, "tag": {"einstiege": 0}}
+    k = {"symbol": "BITI", "preis": 58.0, "stop": 54.5, "ziel": 65.0, "strategie": "breakout_tag", "art": "tag",
+         "zeit_kerzen": 5, "info": "test"}
+    ok, warum = bot.kaufen(z, cfg, JETZT[0], k, 0.005, True, konto, assets, 0)
+    assert ok, warum
+    assert z["positionen"]["BITI"]["menge"] == 1 and z["positionen"]["BITI"]["bracket"]
+    # Stop viel zu weit weg (Risiko 18 $ > 2 % von 483 $) -> kein Kauf
+    z2 = {"positionen": {}, "tag": {"einstiege": 0}}
+    ok, warum = bot.kaufen(z2, cfg, JETZT[0], dict(k, stop=40.0), 0.005, True, konto, assets, 0)
+    assert not ok and warum == "keine Bruchteile moeglich", warum
+
+
+def test_gewinn_sichern():
+    """v3.3: Kurs war +1R im Plus -> Stop wandert auf Einstieg + Gebuehren (auch bei festem Ziel)."""
+    fake = FakeAlpaca(trend=0.004)
+    neu_aufsetzen(fake)
+    JETZT[0] = datetime(2026, 12, 1, 19, 10, tzinfo=timezone.utc)
+    fake.kerzen("ETH/USD", 24, "", "z")
+    preis = fake.kurse["ETH/USD"]
+    e, stop0 = preis * 0.95, preis * 0.92  # 1R = 0,03 * preis, Kurs schon > +1R
+    fake.pos["ETHUSD"] = {"qty": 0.5, "avg": e, "sym": "ETH/USD"}
+    fake.neue_order({"symbol": "ETH/USD", "qty": "0.498", "side": "sell", "type": "stop_limit",
+                     "time_in_force": "gtc", "stop_price": str(stop0), "limit_price": str(stop0 * 0.995)})
+    pos = _position("ETH/USD", "4h", "ruecksetzer_4h", e, stop0, 0.2, ziel=preis * 1.5, ausstieg="fest",
+                    zeit_kerzen=99)
+    bot.ZUSTAND.write_text(json.dumps({"version": 3, "gesehen": {}, "start_trade": "fertig",
+                                       "positionen": {"ETH/USD": pos}}))
+    bot.lauf()
+    t = json.loads(bot.ZUSTAND.read_text())["positionen"]["ETH/USD"]
+    assert t["stop"] >= e * 1.005 - 1e-6 and t["stop_start"] == stop0, (t["stop"], e)
+
+
+def test_schatten_nicht_doppelt():
+    """v3.3: pro Wert + Strategie nur 1 offener Schatten-Trade."""
+    neu_aufsetzen(FakeAlpaca())
+    k = {"schluessel": "PG|trend_tag|1", "symbol": "PG", "strategie": "trend_tag", "kerze_t": JETZT[0].isoformat(),
+         "preis": 170.0, "stop": 165.0, "ziel": float("inf"), "zeit_kerzen": 60, "filter": False}
+    bot.schatten_neu({}, k, JETZT[0], "Markt-Filter")
+    bot.schatten_neu({}, dict(k, schluessel="PG|trend_tag|2"), JETZT[0], "Markt-Filter")
+    bot.schatten_neu({}, dict(k, schluessel="PG|breakout_tag|2", strategie="breakout_tag"), JETZT[0], "Markt-Filter")
+    assert len(bot.lies_csv(bot.SCHATTEN)) == 2
 
 
 if __name__ == "__main__":

@@ -9,3 +9,5 @@ Max. 1 Änderung pro Woche. Stimmt es nicht → zurückdrehen (`python3 lernen.p
 | 01.12.2026 | Wenn Lern-Trades nur echte Signale mit passendem Markt-Filter nehmen, ist ihr Schnitt nach 20 Trades besser als −0,73R (bisher) | `lern_nur_echte_signale` neu: true | 20 Lern-Trades | offen |
 | 01.12.2026 | Wenn der Stop nachzieht statt fester Ziel/Zeitstop, ist der Schnitt pro Trade höher (Backtest versteckt: `breakout_tag_lauf` > `breakout_tag` +0,02R) | neue Strategie `breakout_tag_lauf` | nächster Backtest + 20 Trades | offen |
 | 01.12.2026 | Wenn Strategien nach Noten (Backtest + live) Vorrang bekommen, ist der Live-Schnitt aller Trades nach 30 Trades > 0R | `noten.py` neu | 30 Trades | offen |
+| 09.12.2026 | Wenn BITI/SETH bei fallendem Bitcoin echt gehandelt werden, sind sie nach 10 Trades im Schnitt > 0R | `freigegeben_werte` BITI, SETH | 10 Trades | offen |
+| 09.12.2026 | Wenn der Stop ab +1R auf den Einstieg geht, gibt es weniger Trades, die erst im Plus und dann ≤ −1R enden | `gewinn_sichern_r` 1.0 | 20 Trades | offen |

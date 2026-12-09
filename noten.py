@@ -55,7 +55,7 @@ def ergebnisse(trades, schatten):
         out.append((t["strategie"], t["symbol"], r))
     for s in schatten:
         r = _zahl(s.get("r"))
-        if r is None or s.get("status") in ("offen", "") or s.get("strategie") in NICHT_ZAEHLEN:
+        if r is None or s.get("status") in ("offen", "", "doppelt") or s.get("strategie") in NICHT_ZAEHLEN:
             continue
         # alte Schatten-Zeilen haben keine Spalte 'filter': damals war der Markt-Filter immer aus (BTC + SPY
         # unter dem 200-Tage-Schnitt) -> nicht zaehlen. Das sind Beweise fuer den Filter, nicht fuer die Strategie.

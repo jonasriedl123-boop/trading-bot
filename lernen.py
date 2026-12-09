@@ -77,7 +77,7 @@ def analyse():
     alle = [z for z in lies(TRADES) if z["strategie"] != "START"]
     woche = [z for z in alle if datetime.fromisoformat(z["ausstieg_zeit"]) >= now - timedelta(days=7)]
     normal, lern = [z for z in alle if z["lern"] == "nein"], [z for z in alle if z["lern"] == "ja"]
-    sch = [z for z in lies(SCHATTEN) if z["status"] != "offen"]
+    sch = [z for z in lies(SCHATTEN) if z["status"] not in ("offen", "doppelt")]
     vorschlaege = []
     for s, zs in sorted({x["strategie"]: [z for z in normal if z["strategie"] == x["strategie"]] for x in normal}.items()):
         st = stat(zs)

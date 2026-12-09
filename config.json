@@ -1,6 +1,6 @@
 {
-  "_info": "v3.2 (01.12.2026): ausstieg nachziehen = Stop folgt dem Kurs nach oben (nachzieh_atr x ATR unter dem Hoch seit Kauf), kein festes Ziel. wie = gleiche Einstiegs-Regel wie eine andere Strategie. Noten (noten.py): Backtest + echte Signale bestimmen Vorrang, Erwartung unter -0,10R = pausiert. lern_nur_echte_signale = Lern-Trades nur mit vollem Signal + passendem Markt-Filter. max_lern_positionen = so viele Lern-Trades gleichzeitig, Rest bleibt frei fuer normale Trades. max_krypto_positionen = Krypto faellt meist gemeinsam (29.11.: BTC, ETH, SOL gleichzeitig im Stop). nur_schatten = Strategien, die nie echt gehandelt werden, nur als Schatten-Trades (breakout_1h: Gebuehren zu hoch, Wunsch Jonas 26.11.). freigegeben = Strategien, die Claude am Sonntag trotz Backtest freischaltet (Jonas hat zugestimmt, anfangs risiko_normal 0.005). lern_zeiten_wien = bis zu 1 Lern-Trade pro Uhrzeit, solange heute kein normaler Trade war. Einstellungen v3. ntfy-Kanal steht NUR im GitHub-Secret NTFY_TOPIC (Repo ist oeffentlich). Das Sonntags-Lernen darf max. 1 Wert pro Woche aendern (vorher Kopie in history/). Harte Grenzen stehen in bot.py (HART) und gelten immer.",
-  "version": "v3.2",
+  "_info": "v3.2 (01.12.2026): ausstieg nachziehen = Stop folgt dem Kurs nach oben (nachzieh_atr x ATR unter dem Hoch seit Kauf), kein festes Ziel. wie = gleiche Einstiegs-Regel wie eine andere Strategie. Noten (noten.py): Backtest + echte Signale bestimmen Vorrang, Erwartung unter -0,10R = pausiert. lern_nur_echte_signale = Lern-Trades nur mit vollem Signal + passendem Markt-Filter. max_lern_positionen = so viele Lern-Trades gleichzeitig, Rest bleibt frei fuer normale Trades. max_krypto_positionen = Krypto faellt meist gemeinsam (29.11.: BTC, ETH, SOL gleichzeitig im Stop). nur_schatten = Strategien, die nie echt gehandelt werden, nur als Schatten-Trades (breakout_1h: Gebuehren zu hoch, Wunsch Jonas 26.11.). freigegeben = Strategien, die Claude am Sonntag trotz Backtest freischaltet (Jonas hat zugestimmt, anfangs risiko_normal 0.005). lern_zeiten_wien = bis zu 1 Lern-Trade pro Uhrzeit, solange heute kein normaler Trade war. Einstellungen v3. ntfy-Kanal steht NUR im GitHub-Secret NTFY_TOPIC (Repo ist oeffentlich). Das Sonntags-Lernen darf max. 1 Wert pro Woche aendern (vorher Kopie in history/). Harte Grenzen stehen in bot.py (HART) und gelten immer. v3.3 (09.12.2026, Wunsch Jonas): freigegeben_werte = Werte, die trotz nicht bestandenem Backtest/Note echt gehandelt werden (BITI/SETH: inverse ETFs, Schatten im Plus). gewinn_sichern_r = ab so viel R im Plus wandert der Stop auf den Einstieg (+Gebuehr). TSLA gesperrt (0 von 10 Schatten gewonnen).",
+  "version": "v3.3",
   "risiko_normal": 0.01,
   "risiko_lern": 0.005,
   "risiko_max_abstimmung": 0.015,
@@ -21,8 +21,10 @@
              "NFLX", "AMD", "CRM", "ORCL", "ADBE", "SPY", "QQQ", "IWM"],
   "neutral": ["GLD", "TLT"],
   "invers_aktien": ["SH", "PSQ"],
-  "invers_krypto": ["BITI"],
-  "gesperrte_werte": [],
+  "invers_krypto": ["BITI", "SETH"],
+  "gesperrte_werte": ["TSLA"],
+  "freigegeben_werte": ["BITI", "SETH"],
+  "gewinn_sichern_r": 1.0,
   "strategien": {
     "breakout_tag":    {"aktiv": true, "gewicht": 1.0, "lookback": 55, "stop_atr": 1.5, "ziel_r": 2.0, "zeit_kerzen": 5},
     "breakout_4h":     {"aktiv": true, "gewicht": 1.0, "lookbacks": [10, 20, 30, 40, 55], "min_stimmen": 0.4, "stop_atr": 1.5, "ziel_r": 2.0, "zeit_kerzen": 12},

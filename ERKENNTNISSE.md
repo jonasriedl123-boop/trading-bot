@@ -21,11 +21,20 @@
 | 01.12.2026 | v3.2: **Nachzieh-Stop** + neue Strategien `breakout_tag_lauf`, `trend_tag`, `breakout_ktag`, `trend_ktag` | neu | Backtest `breakout_tag`: 63 % der Trades endeten am 5-Tage-Zeitstop → Gewinner zu früh abgeschnitten. Trade #7 war +1,29R im Plus und endete −1,25R. Trend = Wunsch Jonas („Kurse, die konstant steigen/fallen“). Handeln normal erst nach bestandenem Backtest. |
 | 01.12.2026 | v3.2: **Noten** (`noten.py`) – Backtest + echte Signale bestimmen Vorrang, Erwartung < −0,10R → pausiert | `gewicht` fest → automatisch | Wunsch Jonas: bessere Strategien bevorzugen. Pausiert ab Start: `breakout_4h`, `breakout_1h`, `ruecksetzer_4h`, `umkehr_tag` (Backtest negativ). |
 | 01.12.2026 | v3.2: Aktien-Stops (Bruchteile) werden **nach Börsenschluss für den nächsten Tag vorgemerkt** | Lücke ab 15:30 → keine | PG war am 01.12. 43 Min. ohne Stop (Stop erst 16:13 Wien gesetzt). |
+| 09.12.2026 | **v3.3 (Analyse + Wunsch Jonas)** – mehrere Änderungen, ab hier neu messen | siehe unten | Analyse 09.12.: Konto 483,72 $ (−3,3 %), 10 Lern-Trades 2 Treffer |
+| 09.12.2026 | v3.3: TSLA gesperrt | – → `gesperrte_werte: [TSLA]` | 0 von 10 Schatten gewonnen (−15,7R), echter Trade −1,65R (Wochenend-Lücke: Stop 389,92, verkauft 371) |
+| 09.12.2026 | v3.3: `freigegeben_werte` BITI + SETH (neu), handeln trotz Backtest/Note | nur Schatten → echt | BITI wird mit Aktien-Regeln getestet; BITI-Schatten: #83 +1,98R, offene alle im Plus. BTC fällt seit Wochen |
+| 09.12.2026 | v3.3: ganze Stücke für Werte ohne Bruchteile, wenn 1 Stück ≤ 2 % Risiko | Lern-Trade scheitert → 1 Stück | „BITI: keine Bruchteile möglich“ 3× (07./08.12.) |
+| 09.12.2026 | v3.3: `gewinn_sichern_r` 1.0 – ab +1R Stop auf Einstieg + Gebühr (auch Bracket per PATCH) | – → 1.0 | DOGE #8 +2,25R → −1,19R, BTC #7 +1,29R → −1,25R |
+| 09.12.2026 | v3.3: Schatten pro Wert + Strategie nur 1× offen; 51 alte doppelte als `doppelt` markiert (zählen nicht) | – | PG 16×, MA 11×, V 9× gleichzeitig offen → Statistik verzerrt |
 
 ## Lektionen
 - 01.12.: Lern-Trades auf „fast“-Signale gegen den Trend = Rauschen handeln. Markt-Filter hat 20 schlechte Signale (−13,1R) richtig gesperrt.
 - 01.12.: Krypto-Gebühren (0,5 % hin+zurück) kosten pro Trade ca. 0,25R – bei engen Stops frisst das den Vorteil. Krypto darum nur noch mit Tageskerzen (weite Stops → ca. 0,05R).
 - 01.12.: Feste 5-Tage-Zeitstops schneiden Gewinner ab. Trend-Strategien brauchen einen Nachzieh-Stop.
+- 09.12.: Gewinne wurden wieder hergegeben (2 Trades > +1R endeten im Stop) → Gewinn sichern.
+- 09.12.: Aktien-Stops schützen nicht vor Lücken über Nacht/Wochenende (TSLA).
+- 09.12.: Sonntags-Lernen und KI-Ampel liefen seit 26.11. nicht (keine Wochen-Rückblicke, Ampel abgelaufen).
 _(Claude trägt jeden Sonntag ein, was die Trades gezeigt haben)_
 
 ## Wochen-Rückblicke

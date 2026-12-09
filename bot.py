@@ -497,6 +497,14 @@ def positionen_verwalten(z, cfg, now, alp_pos, offene, preise, inds, uhr, assets
         if t.get("ausstieg") == "nachziehen" and k:
             s = max(s, st.nachzieh_stop(k, ein, st.STUNDEN[t["art"]], e, s_start,
                                         {"nachzieh_atr": t.get("nachzieh_atr", 3.0)}))
+        # v3.3 Gewinn sichern: war der Kurs nach dem Kauf schon +X R im Plus -> Stop auf Einstieg + Gebuehren.
+        # (DOGE #8 war +2,25R und endete -1,19R, BTC #7 +1,29R -> -1,25R.) Nur Kerzen NACH dem Kauf zaehlen.
+        g_r = float(cfg.get("gewinn_sichern_r") or 0)
+        if g_r > 0 and t["strategie"] != "START" and risiko > 0:
+            hoch_nach = max([k["h"][i] for i, tt in enumerate(k["t"]) if tt >= ein] + [preis]) if k else preis
+            if hoch_nach >= e + g_r * risiko:
+                fee = cfg["slippage_aktie"] if aktie else cfg["gebuehr_krypto"]
+                s = max(s, e * (1 + 2 * fee))
         grund = None
         if t["strategie"] == "START":
             if now - zeit(t["zeit"]) >= timedelta(hours=1):
@@ -514,7 +522,19 @@ def positionen_verwalten(z, cfg, now, alp_pos, offene, preise, inds, uhr, assets
             continue
         # Stop pruefen: bei Krypto offene Orders mit "BTC/USD" suchen, nicht "BTCUSD"
         stops = [o for o in offene if o["side"] == "sell" and o["symbol"] in (sym, pos_sym(sym))]
-        if s > s_alt * 1.002:  # Nachzieh-Stop ist gestiegen -> alten Stop bei Alpaca ersetzen
+        bracket_stops = [o for o in stops if o.get("type") == "stop"] if t.get("bracket") else []
+        if s > s_alt * 1.002 and bracket_stops:  # v3.3: Bracket-Order -> Stop-Teil aendern (Ziel bleibt bestehen)
+            try:
+                for o in bracket_stops:
+                    api("PATCH", f"{TRADING}/v2/orders/{o['id']}", {"stop_price": preis_txt(s)})
+                t["stop"] = s
+                protokoll(now, "STOP", f"{sym}: Stop {zahl(s_alt)} -> {zahl(s)} (Bracket)")
+                if s > e >= s_alt:
+                    melden(f"🔒 {kurz(sym)}: Stop jetzt über dem Einstieg ({zahl(s)} $) → Gewinn gesichert")
+            except Exception as ex:
+                s = s_alt
+                warnung(z, f"nachzieh-{sym}", f"⚠️ Stop {kurz(sym)} hochziehen ging nicht: {str(ex)[:100]}", now)
+        elif s > s_alt * 1.002:  # Nachzieh-Stop ist gestiegen -> alten Stop bei Alpaca ersetzen
             for o in stops:
                 api("DELETE", f"{TRADING}/v2/orders/{o['id']}", ok404=True)
             if stops:
@@ -593,6 +613,10 @@ def kaufen(z, cfg, now, k, risiko, lern, konto, assets, offene_anz):
                        "client_order_id": cid + "-m"})
     else:
         ganz = math.floor(menge)
+        # v3.3: Werte ohne Bruchteile (BITI, SETH): 1 ganzes Stueck, wenn das Risiko trotzdem in den harten Grenzen bleibt
+        if ganz < 1 and not assets.get(sym, {}).get("bruchteil") and dist <= equity * HART["risiko_max"] \
+                and preis <= min(cash * HART["max_cash_anteil"], equity * cfg["max_anteil_pro_position"]):
+            ganz = 1
         fest = math.isfinite(ziel)  # False = Nachzieh-Stop ohne festes Ziel -> keine Bracket-Order
         if ganz >= 1 and fest:  # ganze Stueck -> Bracket-Order (Stop + Ziel gleich bei Alpaca)
             bracket = True
@@ -658,6 +682,9 @@ def kaufen(z, cfg, now, k, risiko, lern, konto, assets, offene_anz):
 # ---------------- Schatten-Trades ----------------
 def schatten_neu(z, k, now, warum):
     zeilen = lies_csv(SCHATTEN)
+    # v3.3: pro Wert + Strategie nur 1 offener Schatten-Trade (vorher z. B. PG 16x gleichzeitig -> Statistik verzerrt)
+    if any(s["status"] == "offen" and s["symbol"] == k["symbol"] and s["strategie"] == k["strategie"] for s in zeilen):
+        return
     zeilen.append({"id": len(zeilen) + 1, "schluessel": k["schluessel"], "symbol": k["symbol"],
                    "strategie": k["strategie"], "zeit": now.isoformat(), "kerze_t": k["kerze_t"],
                    "einstieg": k["preis"], "stop": round(k["stop"], 6), "ziel": round(k["ziel"], 6),
@@ -714,7 +741,7 @@ def stats_text():
            f"  Lern-Trades: {statistik([x for x in zeilen if x['lern'] == 'ja'])}"]
     for s in sorted({x["strategie"] for x in zeilen}):
         out.append(f"  {s}: {statistik([x for x in zeilen if x['strategie'] == s])}")
-    sch = [x for x in lies_csv(SCHATTEN) if x["status"] != "offen"]
+    sch = [x for x in lies_csv(SCHATTEN) if x["status"] not in ("offen", "doppelt")]
     out.append(f"Schatten-Trades (nicht genommen): {len(sch)} fertig, Summe "
                f"{sum(float(x['r']) for x in sch):+.1f}R")
     return out
@@ -891,6 +918,7 @@ def _lauf(z, cfg, now, nur_pruefen):
             preis = p_alt[0] if p_alt else ind["c"][i]
             stop, ziel = st.ausstieg_preise(preis, sg["atr"], s)
             tag_ind = inds.get((sym, "tag"))
+            frei_wert = sym in cfg.get("freigegeben_werte", [])  # v3.3: z. B. BITI/SETH trotz Backtest + Note
             kandidaten.append({
                 "symbol": sym, "strategie": name, "art": art, "signal": sg["signal"], "info": sg["info"],
                 "preis": preis, "stop": stop, "ziel": ziel, "zeit_kerzen": s["zeit_kerzen"],
@@ -898,8 +926,9 @@ def _lauf(z, cfg, now, nur_pruefen):
                 "rsi": sg["rsi"], "atr_pct": round(sg["atr"] / preis * 100, 2), "frisch": alt_min <= HART["daten_max_alter_min"],
                 "filter": filter_ok(sym, cfg, filt),
                 "strategie_ok": bool(s.get("aktiv")) and name not in cfg.get("nur_schatten", [])
-                and (bool(passt.get(name)) or name in cfg.get("freigegeben", [])) and nt.strategie_ok(noten, name),
-                "note_ok": bool(s.get("aktiv")) and nt.strategie_ok(noten, name),
+                and (frei_wert or ((bool(passt.get(name)) or name in cfg.get("freigegeben", []))
+                                   and nt.strategie_ok(noten, name))),
+                "note_ok": bool(s.get("aktiv")) and (frei_wert or nt.strategie_ok(noten, name)),
                 "trend": "AUF" if filter_ok(sym, cfg, filt) else "AB", "nachzieh_atr": s.get("nachzieh_atr", 3.0),
                 "punkte": st.punkte(sg, ind, i, tag_ind, float(s.get("gewicht", 1)) * nt.gewicht(noten, name, sym)),
                 "punkte_lern": st.punkte(sg, ind, i, tag_ind, float(s.get("gewicht", 1)) * nt.gewicht(noten, name, sym),
