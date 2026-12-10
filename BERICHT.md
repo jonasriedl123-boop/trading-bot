@@ -1,10 +1,10 @@
 # Bericht – Trading-Bot v3.3
 
-Stand: **09.12.2026 23:42** Wien · Paper-Konto · automatisch geschrieben
+Stand: **10.12.2026 01:05** Wien · Paper-Konto · automatisch geschrieben
 
 | | Wert |
 |---|---|
-| Konto | **484,44 $** (-3.1% seit Start 26.11.2026) |
+| Konto | **483,76 $** (-3.2% seit Start 26.11.2026) |
 | Ziel (+50 % in 1 Monat, sehr hoch) | 749,85 $ |
 | Bitcoin halten | -17.4% |
 | S&P 500 (SPY) halten | +1.4% |
@@ -66,6 +66,7 @@ Erwartung = Backtest (zählt wie 30 Trades) + echte Signale live. Gewicht = Fakt
 | Wert | Strategie | Signal | Punkte | Info |
 |---|---|---|---|---|
 | BITI | breakout_tag_lauf | JA | 1.09 | Schluss 58.16 vs 55-Tage-Hoch 57.84, SMA200 45.96 |
+| SETH | breakout_tag_lauf | JA | 0.92 | Schluss 53.81 vs 55-Tage-Hoch 53.03, SMA200 43.53 |
 | V | breakout_tag_lauf | JA | 0.92 | Schluss 437.47 vs 55-Tage-Hoch 436.57, SMA200 354.96 |
 | MA | breakout_tag_lauf | JA | 0.92 | Schluss 677.43 vs 55-Tage-Hoch 674.55, SMA200 551.78 |
 | LLY | trend_tag | JA | 0.91 | Trend +91%/Jahr, Gleichmaessig R2 0.63, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
@@ -74,6 +75,5 @@ Erwartung = Backtest (zählt wie 30 Trades) + echte Signale live. Gewicht = Fakt
 | MA | trend_tag | JA | 0.90 | Trend +69%/Jahr, Gleichmaessig R2 0.71, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
 | PG | trend_tag | JA | 0.87 | Trend +88%/Jahr, Gleichmaessig R2 0.86, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
 | AAPL | trend_tag | JA | 0.87 | Trend +54%/Jahr, Gleichmaessig R2 0.86, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
-| KO | trend_tag | JA | 0.85 | Trend +42%/Jahr, Gleichmaessig R2 0.67, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
 
 _Ehrlich: Ein Urteil gibt es erst nach ca. 30 Trades. +50 % im Monat schaffen auch gute Bots praktisch nie – das Risiko wird dafür nicht erhöht._
