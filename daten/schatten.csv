@@ -67,7 +67,7 @@ id,schluessel,symbol,strategie,zeit,kerze_t,einstieg,stop,ziel,zeit_kerzen,warum
 66,V|trend_tag|2026120205,V,trend_tag,2026-12-03T07:26:36.814508+00:00,2026-12-02T05:00:00+00:00,433.105,415.626212,inf,60,Pause bis 03.12. 20:26 (Verlustserie),doppelt,,,,ja
 67,PG|trend_tag|2026120205,PG,trend_tag,2026-12-03T07:26:36.814508+00:00,2026-12-02T05:00:00+00:00,174.37,168.604195,inf,60,Pause bis 03.12. 20:26 (Verlustserie),doppelt,,,,ja
 68,MA|trend_tag|2026120205,MA,trend_tag,2026-12-03T07:26:36.814508+00:00,2026-12-02T05:00:00+00:00,673.0,645.332284,inf,60,Pause bis 03.12. 20:26 (Verlustserie),doppelt,,,,ja
-69,PG|breakout_tag|2026120205,PG,breakout_tag,2026-12-03T07:26:36.814508+00:00,2026-12-02T05:00:00+00:00,174.37,170.045646,183.018708,5,Pause bis 03.12. 20:26 (Verlustserie),offen,,,,ja
+69,PG|breakout_tag|2026120205,PG,breakout_tag,2026-12-03T07:26:36.814508+00:00,2026-12-02T05:00:00+00:00,174.37,170.045646,183.018708,5,Pause bis 03.12. 20:26 (Verlustserie),Zeit,176.53,2026-12-09T05:00:00+00:00,0.46,ja
 70,AAPL|trend_tag|2026120205,AAPL,trend_tag,2026-12-03T07:26:36.814508+00:00,2026-12-02T05:00:00+00:00,351.0,335.773106,inf,60,Pause bis 03.12. 20:26 (Verlustserie),doppelt,,,,ja
 71,KO|trend_tag|2026120205,KO,trend_tag,2026-12-03T07:26:36.814508+00:00,2026-12-02T05:00:00+00:00,94.6,90.981228,inf,60,Pause bis 03.12. 20:26 (Verlustserie),doppelt,,,,ja
 72,TSLA|breakout_tag|2026120205,TSLA,breakout_tag,2026-12-03T07:26:36.814508+00:00,2026-12-02T05:00:00+00:00,424.32,396.531113,479.897773,5,Pause bis 03.12. 20:26 (Verlustserie),Stop,370.805,2026-12-07T05:00:00+00:00,-1.94,ja
@@ -154,7 +154,7 @@ id,schluessel,symbol,strategie,zeit,kerze_t,einstieg,stop,ziel,zeit_kerzen,warum
 153,COST|trend_tag|2026120805,COST,trend_tag,2026-12-09T06:13:41.339061+00:00,2026-12-08T05:00:00+00:00,1085.57,1047.923897,inf,60,Markt-Filter,doppelt,,,,nein
 154,WMT|trend_tag|2026120805,WMT,trend_tag,2026-12-09T06:13:41.339061+00:00,2026-12-08T05:00:00+00:00,126.25,120.771901,inf,60,Markt-Filter,doppelt,,,,nein
 155,KO|trend_tag|2026120805,KO,trend_tag,2026-12-09T06:13:41.339061+00:00,2026-12-08T05:00:00+00:00,97.035,93.675062,inf,60,Markt-Filter,doppelt,,,,nein
-156,MSFT|ruecksetzer_tag|2026120805,MSFT,ruecksetzer_tag,2026-12-09T06:13:41.339061+00:00,2026-12-08T05:00:00+00:00,472.59,453.927494,509.915013,5,Markt-Filter,offen,,,,nein
+156,MSFT|ruecksetzer_tag|2026120805,MSFT,ruecksetzer_tag,2026-12-09T06:13:41.339061+00:00,2026-12-08T05:00:00+00:00,472.59,453.927494,509.915013,5,Markt-Filter,Stop,453.927494,2026-12-09T05:00:00+00:00,-1.02,nein
 157,BITI|breakout_tag|2026120805,BITI,breakout_tag,2026-12-09T06:13:41.339061+00:00,2026-12-08T05:00:00+00:00,58.19,54.554503,65.460994,5,Strategie hat den Backtest nicht bestanden,doppelt,,,,ja
 158,V|breakout_tag|2026120805,V,breakout_tag,2026-12-09T06:13:41.339061+00:00,2026-12-08T05:00:00+00:00,437.205,424.749909,462.115182,5,Markt-Filter,offen,,,,nein
 159,MA|breakout_tag|2026120805,MA,breakout_tag,2026-12-09T06:13:41.339061+00:00,2026-12-08T05:00:00+00:00,677.1,657.130641,717.038718,5,Markt-Filter,doppelt,,,,nein
@@ -164,4 +164,4 @@ id,schluessel,symbol,strategie,zeit,kerze_t,einstieg,stop,ziel,zeit_kerzen,warum
 163,XRP/USD|breakout_4h|2026120912,XRP/USD,breakout_4h,2026-12-09T16:47:41.711406+00:00,2026-12-09T12:00:00+00:00,0.817395,0.776488,0.899209,12,Markt-Filter,offen,,,,nein
 164,BTC/USD|breakout_4h|2026120912,BTC/USD,breakout_4h,2026-12-09T16:47:41.711406+00:00,2026-12-09T12:00:00+00:00,50718.134,48376.544846,55401.312308,12,Markt-Filter,offen,,,,nein
 165,ETH/USD|breakout_4h|2026120912,ETH/USD,breakout_4h,2026-12-09T16:47:41.711406+00:00,2026-12-09T12:00:00+00:00,1510.6,1440.991633,1649.816733,12,Markt-Filter,offen,,,,nein
-166,AVAX/USD|breakout_4h|2026120912,AVAX/USD,breakout_4h,2026-12-09T16:47:41.711406+00:00,2026-12-09T12:00:00+00:00,5.88286,5.638677,6.371225,12,Markt-Filter,offen,,,,nein
+166,AVAX/USD|breakout_4h|2026120912,AVAX/USD,breakout_4h,2026-12-09T16:47:41.711406+00:00,2026-12-09T12:00:00+00:00,5.88286,5.638677,6.371225,12,Markt-Filter,Stop,5.638677,2026-12-10T00:00:00+00:00,-1.12,nein
