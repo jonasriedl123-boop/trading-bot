@@ -1,12 +1,12 @@
 # Bericht – Trading-Bot v3.3
 
-Stand: **10.12.2026 06:46** Wien · Paper-Konto · automatisch geschrieben
+Stand: **10.12.2026 08:56** Wien · Paper-Konto · automatisch geschrieben
 
 | | Wert |
 |---|---|
-| Konto | **486,06 $** (-2.8% seit Start 26.11.2026) |
+| Konto | **486,10 $** (-2.8% seit Start 26.11.2026) |
 | Ziel (+50 % in 1 Monat, sehr hoch) | 749,85 $ |
-| Bitcoin halten | -20.1% |
+| Bitcoin halten | -20.4% |
 | S&P 500 (SPY) halten | +1.4% |
 | Markt-Filter | Bitcoin über 200-Tage-Schnitt: False · SPY: False |
 | KI-Ampel | keine gültige |
@@ -54,7 +54,7 @@ Erwartung = Backtest (zählt wie 30 Trades) + echte Signale live. Gewicht = Fakt
 | breakout_tag_lauf | +0.16 (471) | 3 | -4.4 | +0.015 | 1.06 | 🧪 nur Lern-Trades |
 | trend_tag | +0.06 (398) | 1 | -1.5 | +0.007 | 1.03 | 🧪 nur Lern-Trades |
 | ruecksetzer_tag | +0.03 (705) | 1 | -0.9 | +0.003 | 1.01 | 🧪 nur Lern-Trades |
-| breakout_tag | +0.02 (1219) | 4 | -3.8 | -0.092 | 0.63 | 🧪 nur Lern-Trades |
+| breakout_tag | +0.02 (1219) | 5 | -3.4 | -0.076 | 0.70 | 🧪 nur Lern-Trades |
 | umkehr_tag | -0.12 (181) | 0 | +0.0 | -0.124 | 0.50 | ⏸️ pausiert |
 | ruecksetzer_4h | -0.13 (76) | 0 | +0.0 | -0.127 | 0.49 | ⏸️ pausiert |
 | breakout_4h | -0.17 (384) | 0 | +0.0 | -0.170 | 0.32 | ⏸️ pausiert |
@@ -68,12 +68,12 @@ Erwartung = Backtest (zählt wie 30 Trades) + echte Signale live. Gewicht = Fakt
 | V | breakout_tag_lauf | JA | 0.95 | Schluss 439.72 vs 55-Tage-Hoch 437.47, SMA200 355.62 |
 | V | trend_tag | JA | 0.92 | Trend +73%/Jahr, Gleichmaessig R2 0.78, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
 | MA | breakout_tag_lauf | nein | 0.92 | Schluss 676.70 vs 55-Tage-Hoch 677.43, SMA200 552.68 |
+| PG | trend_tag | JA | 0.91 | Trend +90%/Jahr, Gleichmaessig R2 0.86, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
 | MA | trend_tag | JA | 0.91 | Trend +71%/Jahr, Gleichmaessig R2 0.72, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
 | LLY | trend_tag | JA | 0.90 | Trend +91%/Jahr, Gleichmaessig R2 0.63, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
-| PG | trend_tag | JA | 0.87 | Trend +90%/Jahr, Gleichmaessig R2 0.86, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
+| PG | breakout_tag_lauf | nein | 0.87 | Schluss 176.53 vs 55-Tage-Hoch 177.08, SMA200 151.09 |
 | AAPL | trend_tag | JA | 0.85 | Trend +53%/Jahr, Gleichmaessig R2 0.85, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
 | KO | trend_tag | JA | 0.84 | Trend +42%/Jahr, Gleichmaessig R2 0.67, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
-| PG | breakout_tag_lauf | nein | 0.83 | Schluss 176.53 vs 55-Tage-Hoch 177.08, SMA200 151.09 |
 | COST | trend_tag | JA | 0.80 | Trend +74%/Jahr, Gleichmaessig R2 0.66, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
 
 _Ehrlich: Ein Urteil gibt es erst nach ca. 30 Trades. +50 % im Monat schaffen auch gute Bots praktisch nie – das Risiko wird dafür nicht erhöht._
