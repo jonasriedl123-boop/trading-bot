@@ -135,10 +135,10 @@
     "V|breakout_tag|2026120905": "2026-12-10T05:46:51.669890+00:00"
   },
   "tag": {
-    "datum": "2026-12-10",
+    "datum": "2026-12-11",
     "einstiege": 0,
     "lern": false,
-    "start_equity": 483.76
+    "start_equity": 487.61
   },
   "woche": {
     "kw": "2026-W50",
@@ -748,8 +748,8 @@
     }
   },
   "letzte_preise": {
-    "btc": 47280.149,
-    "spy": 702.06
+    "btc": 47138.43,
+    "spy": 702.44
   },
   "start_trade": "fertig",
   "abend": "2026-12-10",
