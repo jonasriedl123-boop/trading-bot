@@ -29,7 +29,7 @@
       "filter": "ja",
       "ausstieg": "nachziehen",
       "nachzieh_atr": 3.0,
-      "mfe_r": 0.82,
+      "mfe_r": 0.88,
       "mae_r": -0.12,
       "vormerken_fehler": "2026-12-11"
     }
@@ -743,8 +743,8 @@
     }
   },
   "letzte_preise": {
-    "btc": 46622.75,
-    "spy": 703.52
+    "btc": 46656.9,
+    "spy": 707.93
   },
   "start_trade": "fertig",
   "abend": "2026-12-10",
