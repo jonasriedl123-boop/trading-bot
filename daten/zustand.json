@@ -129,10 +129,10 @@
     "KO|trend_tag|2026121005": "2026-12-11T06:40:46.566202+00:00"
   },
   "tag": {
-    "datum": "2026-12-11",
+    "datum": "2026-12-12",
     "einstiege": 0,
     "lern": false,
-    "start_equity": 487.61
+    "start_equity": 487.95
   },
   "woche": {
     "kw": "2026-W50",
@@ -742,7 +742,7 @@
     }
   },
   "letzte_preise": {
-    "btc": 46708.43,
+    "btc": 46725.3,
     "spy": 705.85
   },
   "start_trade": "fertig",
