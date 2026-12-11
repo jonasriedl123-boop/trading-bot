@@ -29,13 +29,12 @@
       "filter": "ja",
       "ausstieg": "nachziehen",
       "nachzieh_atr": 3.0,
-      "mfe_r": 0.88,
+      "mfe_r": 0.91,
       "mae_r": -0.12,
       "vormerken_fehler": "2026-12-11"
     }
   },
   "gesehen": {
-    "BTC/USD|umkehr_4h|2026120412": "2026-12-04T17:03:46.100262+00:00",
     "BITI|breakout_tag_lauf|2026120405": "2026-12-05T05:04:09.282855+00:00",
     "PG|breakout_tag_lauf|2026120405": "2026-12-05T05:04:09.282855+00:00",
     "MCD|breakout_tag_lauf|2026120405": "2026-12-05T05:04:09.282855+00:00",
@@ -743,8 +742,8 @@
     }
   },
   "letzte_preise": {
-    "btc": 46656.9,
-    "spy": 707.93
+    "btc": 46686.6,
+    "spy": 709.04
   },
   "start_trade": "fertig",
   "abend": "2026-12-10",
