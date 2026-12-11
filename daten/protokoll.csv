@@ -225,3 +225,5 @@ zeit_wien,aktion,text
 2026-12-11 07:40,NICHT,"Markt-Filter: 7 Signale -> Schatten (LLY trend_tag, PG trend_tag, V trend_tag, MA trend_tag, COST trend_tag, WMT trend_tag ...)"
 2026-12-11 07:40,SCHATTEN,"#103 COST trend_tag (Markt-Filter): Stop -1.03R"
 2026-12-11 09:58,FEHLER,"RuntimeError('DELETE https://paper-api.alpaca.markets/v2/orders/7a42ed55-facb-428c-8251-4d4600e3a608 -> 422: {'code':42210000,'message':'order pending cancel'}')"
+2026-12-11 11:45,STOP,"BITI: Nachzieh-Stop 49,69 -> 50,38"
+2026-12-11 11:45,LERN,"kein echtes Signal mit passendem Markt-Filter -> heute lieber kein Lern-Trade"

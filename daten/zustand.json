@@ -8,12 +8,12 @@
       "lern": true,
       "art": "tag",
       "einstieg": 54.39,
-      "stop": 49.69267079938914,
+      "stop": 50.384041058532176,
       "ziel": Infinity,
       "menge": 1.0,
       "zeit": "2026-12-09T14:57:29.984896+00:00",
       "zeit_kerzen": 60,
-      "stop_order_id": "7a42ed55-facb-428c-8251-4d4600e3a608",
+      "stop_order_id": "654733a0-4a6f-4ea7-90fc-6567be3788bd",
       "bracket": false,
       "bruchteil": false,
       "trend": "AUF",
@@ -744,7 +744,7 @@
     }
   },
   "letzte_preise": {
-    "btc": 46442.3,
+    "btc": 46692.54,
     "spy": 702.44
   },
   "start_trade": "fertig",
