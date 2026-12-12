@@ -229,3 +229,8 @@ zeit_wien,aktion,text
 2026-12-11 11:45,LERN,"kein echtes Signal mit passendem Markt-Filter -> heute lieber kein Lern-Trade"
 2026-12-12 03:20,NICHT,"Markt-Filter: 1 Signale -> Schatten (BTC breakout_1h)"
 2026-12-12 05:02,NICHT,"Markt-Filter: 2 Signale -> Schatten (BTC ruecksetzer_4h, AVAX breakout_1h)"
+2026-12-12 06:28,NICHT,"schon drin: 2 Signale -> Schatten (BITI breakout_tag_lauf, BITI breakout_tag)"
+2026-12-12 06:28,NICHT,"Markt-Filter: 10 Signale -> Schatten (MA trend_tag, LLY trend_tag, V trend_tag, PG trend_tag, COST trend_tag, WMT trend_tag ...)"
+2026-12-12 06:28,SCHATTEN,"#96 BITI breakout_tag (Strategie hat den Backtest nicht bestand): Zeit +0.63R"
+2026-12-12 06:28,SCHATTEN,"#106 MCD breakout_tag (Markt-Filter): Zeit -0.13R"
+2026-12-12 06:28,SCHATTEN,"#169 AVAX/USD breakout_1h (Markt-Filter): Ziel +1.65R"
