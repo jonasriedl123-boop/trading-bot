@@ -742,7 +742,7 @@
     }
   },
   "letzte_preise": {
-    "btc": 47483.728,
+    "btc": 47513.7,
     "spy": 705.85
   },
   "start_trade": "fertig",
@@ -760,10 +760,10 @@
       "breakout_tag": {
         "backtest_r": 0.024,
         "backtest_n": 1219,
-        "live_n": 5,
-        "live_summe_r": -3.38,
-        "erwartung_r": -0.076,
-        "gewicht": 0.7,
+        "live_n": 6,
+        "live_summe_r": -2.75,
+        "erwartung_r": -0.056,
+        "gewicht": 0.77,
         "ok": true
       },
       "breakout_4h": {
@@ -865,9 +865,9 @@
         "gewicht": 0.92
       },
       "BITI": {
-        "n": 1,
-        "summe_r": 1.98,
-        "erwartung_r": 0.18,
+        "n": 2,
+        "summe_r": 2.61,
+        "erwartung_r": 0.217,
         "gewicht": 1.15
       },
       "PG": {
@@ -899,6 +899,6 @@
   },
   "warnungen": {
     "nachzieh-BITI": "2026-12-12T05:28:20.617032+00:00",
-    "absturz": "2026-12-11T08:58:02.557907+00:00"
+    "absturz": "2026-12-12T06:56:40.486238+00:00"
   }
 }

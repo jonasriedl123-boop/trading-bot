@@ -234,3 +234,4 @@ zeit_wien,aktion,text
 2026-12-12 06:28,SCHATTEN,"#96 BITI breakout_tag (Strategie hat den Backtest nicht bestand): Zeit +0.63R"
 2026-12-12 06:28,SCHATTEN,"#106 MCD breakout_tag (Markt-Filter): Zeit -0.13R"
 2026-12-12 06:28,SCHATTEN,"#169 AVAX/USD breakout_1h (Markt-Filter): Ziel +1.65R"
+2026-12-12 07:56,FEHLER,"RuntimeError('DELETE https://paper-api.alpaca.markets/v2/orders/654733a0-4a6f-4ea7-90fc-6567be3788bd -> 422: {'code':42210000,'message':'order pending cancel'}')"
