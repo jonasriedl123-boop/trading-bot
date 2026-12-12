@@ -227,3 +227,4 @@ zeit_wien,aktion,text
 2026-12-11 09:58,FEHLER,"RuntimeError('DELETE https://paper-api.alpaca.markets/v2/orders/7a42ed55-facb-428c-8251-4d4600e3a608 -> 422: {'code':42210000,'message':'order pending cancel'}')"
 2026-12-11 11:45,STOP,"BITI: Nachzieh-Stop 49,69 -> 50,38"
 2026-12-11 11:45,LERN,"kein echtes Signal mit passendem Markt-Filter -> heute lieber kein Lern-Trade"
+2026-12-12 03:20,NICHT,"Markt-Filter: 1 Signale -> Schatten (BTC breakout_1h)"
