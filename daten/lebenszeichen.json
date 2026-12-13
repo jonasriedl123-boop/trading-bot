@@ -1,1 +1,1 @@
-{"zeit": "2026-12-13T13:20:33.040790+00:00", "wien": "13.12.2026 14:20", "status": "fehler: DELETE https://paper-api.alpaca.markets/v2/orders/654733a0-4a6f-4ea7-90fc-6567be3788bd -> 422: {\"code\":42210000,\"message\":\"order pending cancel\"}"}
+{"zeit": "2026-12-13T14:47:11.352991+00:00", "wien": "13.12.2026 15:47", "status": "fehler: DELETE https://paper-api.alpaca.markets/v2/orders/654733a0-4a6f-4ea7-90fc-6567be3788bd -> 422: {\"code\":42210000,\"message\":\"order pending cancel\"}"}
