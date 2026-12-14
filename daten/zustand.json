@@ -106,10 +106,10 @@
     "DOGE/USD|breakout_1h|2026121204": "2026-12-12T05:28:20.617032+00:00"
   },
   "tag": {
-    "datum": "2026-12-14",
+    "datum": "2026-12-15",
     "einstiege": 0,
     "lern": false,
-    "start_equity": 488.37
+    "start_equity": 489.71
   },
   "woche": {
     "kw": "2026-W51",
@@ -719,7 +719,7 @@
     }
   },
   "letzte_preise": {
-    "btc": 46413.9,
+    "btc": 45589.88,
     "spy": 699.88
   },
   "start_trade": "fertig",
