@@ -1,12 +1,12 @@
 # Bericht – Trading-Bot v3.3
 
-Stand: **12.12.2026 06:28** Wien · Paper-Konto · automatisch geschrieben
+Stand: **14.12.2026 10:38** Wien · Paper-Konto · automatisch geschrieben
 
 | | Wert |
 |---|---|
-| Konto | **488,37 $** (-2.3% seit Start 26.11.2026) |
+| Konto | **488,03 $** (-2.4% seit Start 26.11.2026) |
 | Ziel (+50 % in 1 Monat, sehr hoch) | 749,85 $ |
-| Bitcoin halten | -21.9% |
+| Bitcoin halten | -23.1% |
 | S&P 500 (SPY) halten | -1.5% |
 | Markt-Filter | Bitcoin über 200-Tage-Schnitt: False · SPY: False |
 | KI-Ampel | keine gültige |
@@ -16,7 +16,7 @@ Stand: **12.12.2026 06:28** Wien · Paper-Konto · automatisch geschrieben
 
 | Wert | Strategie | Einstieg | Stop | Ziel | seit |
 |---|---|---|---|---|---|
-| BITI | breakout_tag_lauf (Lern) | 54,39 | 50,38 | zieht nach | 09.12. 15:57 |
+| BITI | breakout_tag_lauf (Lern) | 54,39 | 54,44 | zieht nach | 09.12. 15:57 |
 
 ## Trades
 ```
@@ -27,7 +27,7 @@ GESAMT: 9 Trades · Treffer 22% · Schnitt -0.69R · Summe -6.2R · PF 0.25 · -
   breakout_tag: 2 Trades · Treffer 50% · Schnitt -0.35R · Summe -0.7R · PF 0.58 · -1.60 $
   ruecksetzer_4h: 5 Trades · Treffer 0% · Schnitt -1.10R · Summe -5.5R · PF 0.00 · -14.18 $
   umkehr_4h: 1 Trades · Treffer 100% · Schnitt +1.16R · Summe +1.2R · PF inf · +1.44 $
-Schatten-Trades (nicht genommen): 102 fertig, Summe -48.0R
+Schatten-Trades (nicht genommen): 106 fertig, Summe -48.8R
 ```
 
 ## Letzte Trades – Urteil
@@ -54,7 +54,7 @@ Erwartung = Backtest (zählt wie 30 Trades) + echte Signale live. Gewicht = Fakt
 | breakout_tag_lauf | +0.16 (471) | 3 | -4.4 | +0.015 | 1.06 | 🧪 nur Lern-Trades |
 | trend_tag | +0.06 (398) | 1 | -1.5 | +0.007 | 1.03 | 🧪 nur Lern-Trades |
 | ruecksetzer_tag | +0.03 (705) | 1 | -0.9 | +0.003 | 1.01 | 🧪 nur Lern-Trades |
-| breakout_tag | +0.02 (1219) | 5 | -3.4 | -0.076 | 0.70 | 🧪 nur Lern-Trades |
+| breakout_tag | +0.02 (1219) | 6 | -2.8 | -0.056 | 0.77 | 🧪 nur Lern-Trades |
 | umkehr_tag | -0.12 (181) | 0 | +0.0 | -0.124 | 0.50 | ⏸️ pausiert |
 | ruecksetzer_4h | -0.13 (76) | 0 | +0.0 | -0.127 | 0.49 | ⏸️ pausiert |
 | breakout_4h | -0.17 (384) | 0 | +0.0 | -0.170 | 0.32 | ⏸️ pausiert |
@@ -73,7 +73,7 @@ Erwartung = Backtest (zählt wie 30 Trades) + echte Signale live. Gewicht = Fakt
 | SETH | breakout_tag_lauf | nein | 0.86 | Schluss 53.67 vs 55-Tage-Hoch 53.81, SMA200 43.48 |
 | KO | trend_tag | JA | 0.81 | Trend +41%/Jahr, Gleichmaessig R2 0.66, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
 | COST | trend_tag | JA | 0.78 | Trend +76%/Jahr, Gleichmaessig R2 0.68, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
+| BITI | breakout_tag | JA | 0.76 | Schluss 59.05 vs 55-Tage-Hoch 58.16, SMA200 45.97 |
 | WMT | trend_tag | JA | 0.75 | Trend +85%/Jahr, Gleichmaessig R2 0.66, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
-| MCD | breakout_tag_lauf | nein | 0.70 | Schluss 283.78 vs 55-Tage-Hoch 284.64, SMA200 276.92 |
 
 _Ehrlich: Ein Urteil gibt es erst nach ca. 30 Trades. +50 % im Monat schaffen auch gute Bots praktisch nie – das Risiko wird dafür nicht erhöht._
