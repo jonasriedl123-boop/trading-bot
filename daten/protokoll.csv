@@ -249,3 +249,5 @@ zeit_wien,aktion,text
 2026-12-15 07:38,SCHATTEN,"#54 AAPL trend_tag (Markt-Filter): Stop -1.02R"
 2026-12-15 07:38,SCHATTEN,"#137 MA breakout_tag (Markt-Filter): Zeit -0.90R"
 2026-12-15 10:00,LERN,"kein echtes Signal mit passendem Markt-Filter -> heute lieber kein Lern-Trade"
+2026-12-15 13:31,NICHT,"Markt-Filter: 2 Signale -> Schatten (BTC umkehr_4h, ETH umkehr_4h)"
+2026-12-15 13:31,LERN,"kein echtes Signal mit passendem Markt-Filter -> heute lieber kein Lern-Trade"
