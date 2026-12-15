@@ -103,10 +103,10 @@
     "LINK/USD|breakout_1h|2026121519": "2026-12-15T20:48:06.435251+00:00"
   },
   "tag": {
-    "datum": "2026-12-15",
+    "datum": "2026-12-16",
     "einstiege": 0,
     "lern": false,
-    "start_equity": 489.71
+    "start_equity": 491.36
   },
   "woche": {
     "kw": "2026-W51",
@@ -716,7 +716,7 @@
     }
   },
   "letzte_preise": {
-    "btc": 45133.6,
+    "btc": 44323.218,
     "spy": 689.42
   },
   "start_trade": "fertig",
