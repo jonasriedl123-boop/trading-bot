@@ -89,7 +89,9 @@
       "signal": "ja",
       "filter": "ja",
       "ausstieg": "nachziehen",
-      "nachzieh_atr": 3.0
+      "nachzieh_atr": 3.0,
+      "mfe_r": 0.0,
+      "mae_r": -0.01
     }
   },
   "gesehen": {
@@ -763,8 +765,8 @@
     }
   },
   "letzte_preise": {
-    "btc": 43752.3,
-    "spy": 697.94
+    "btc": 43730.422,
+    "spy": 697.02
   },
   "start_trade": "fertig",
   "abend": "2026-12-16",
