@@ -29,9 +29,37 @@
       "filter": "ja",
       "ausstieg": "nachziehen",
       "nachzieh_atr": 3.0,
-      "mfe_r": 1.5,
+      "mfe_r": 1.9,
       "mae_r": -0.12,
       "vormerken_fehler": "2026-12-12"
+    },
+    "SH": {
+      "symbol": "SH",
+      "strategie": "breakout_tag_lauf",
+      "lern": true,
+      "art": "tag",
+      "einstieg": 36.01,
+      "stop": 34.79989140734969,
+      "ziel": Infinity,
+      "menge": 2.018,
+      "zeit": "2026-12-16T14:51:07.442697+00:00",
+      "zeit_kerzen": 60,
+      "stop_order_id": "db964248-043e-4dd9-8c43-b698f6806d3b",
+      "bracket": false,
+      "bruchteil": true,
+      "trend": "AUF",
+      "rsi": 69.5,
+      "atr_pct": 1.69,
+      "ki": "keine",
+      "news": "",
+      "punkte": 0.8258,
+      "info": "Schluss 36.05 vs 55-Tage-Hoch 35.93, SMA200 33.79",
+      "kerze_t": "2026-12-15T05:00:00+00:00",
+      "stop_start": 34.79989140734969,
+      "signal": "ja",
+      "filter": "ja",
+      "ausstieg": "nachziehen",
+      "nachzieh_atr": 3.0
     }
   },
   "gesehen": {
@@ -94,9 +122,10 @@
   },
   "tag": {
     "datum": "2026-12-16",
-    "einstiege": 0,
-    "lern": false,
-    "start_equity": 491.36
+    "einstiege": 1,
+    "lern": true,
+    "start_equity": 491.36,
+    "lern_n": 1
   },
   "woche": {
     "kw": "2026-W51",
@@ -706,8 +735,8 @@
     }
   },
   "letzte_preise": {
-    "btc": 43731.64,
-    "spy": 689.42
+    "btc": 43312.2,
+    "spy": 689.66
   },
   "start_trade": "fertig",
   "abend": "2026-12-15",

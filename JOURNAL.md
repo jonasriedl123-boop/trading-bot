@@ -3,6 +3,10 @@
 Der Bot schreibt hier jeden Einstieg und jeden fertigen Trade rein. Claude ergaenzt am Sonntag die Analyse.
 
 <!-- NEU -->
+## Einstieg SH breakout_tag_lauf (Lern-Trade, halbes Risiko) | 16.12.2026 15:51
+2.018 zu 36,01 · Stop 34,80 · Ziel zieht nach · Schluss 36.05 vs 55-Tage-Hoch 35.93, SMA200 33.79 · Markt-Filter AUF · RSI 69.5 · ATR 1.69 % · KI keine
+
+
 ## Einstieg BITI breakout_tag_lauf (Lern-Trade, halbes Risiko) | 09.12.2026 15:57
 1 zu 54,39 · Stop 49,69 · Ziel zieht nach · Schluss 58.16 vs 55-Tage-Hoch 57.84, SMA200 45.96 · Markt-Filter AUF · RSI 79.1 · ATR 4.44 % · KI keine
 
