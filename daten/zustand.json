@@ -61,7 +61,7 @@
       "ausstieg": "nachziehen",
       "nachzieh_atr": 3.0,
       "mfe_r": 0.0,
-      "mae_r": -0.15
+      "mae_r": -0.34
     }
   },
   "gesehen": {
@@ -732,8 +732,8 @@
     }
   },
   "letzte_preise": {
-    "btc": 42592.15,
-    "spy": 693.69
+    "btc": 43522.9,
+    "spy": 697.265
   },
   "start_trade": "fertig",
   "abend": "2026-12-15",
