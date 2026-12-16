@@ -270,3 +270,7 @@ zeit_wien,aktion,text
 2026-12-16 14:56,LERN,"kein echtes Signal mit passendem Markt-Filter -> heute lieber kein Lern-Trade"
 2026-12-16 15:51,KAUF,"SH breakout_tag_lauf (Lern-Trade, halbes Risiko): 2.018 zu 36,01, Stop 34,80, Ziel zieht nach, Punkte 0.8258, KI keine"
 2026-12-16 16:41,LERN,"schon 2 Lern-Trades offen -> Platz bleibt fuer normale Trades"
+2026-12-16 21:05,KAUF,"SETH breakout_tag_lauf: 1 zu 57,00, Stop 52,72, Ziel zieht nach, Punkte 0.9038, KI keine"
+2026-12-16 21:05,NICHT,"schon drin: 1 Signale -> Schatten (SETH breakout_tag)"
+2026-12-16 21:05,NICHT,"Markt-Filter: 1 Signale -> Schatten (BTC umkehr_4h)"
+2026-12-16 21:05,LERN,"schon 2 Lern-Trades offen -> Platz bleibt fuer normale Trades"

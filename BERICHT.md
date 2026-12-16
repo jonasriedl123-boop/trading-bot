@@ -1,13 +1,13 @@
 # Bericht – Trading-Bot v3.3
 
-Stand: **16.12.2026 20:16** Wien · Paper-Konto · automatisch geschrieben
+Stand: **16.12.2026 21:05** Wien · Paper-Konto · automatisch geschrieben
 
 | | Wert |
 |---|---|
-| Konto | **491,49 $** (-1.7% seit Start 26.11.2026) |
+| Konto | **491,10 $** (-1.8% seit Start 26.11.2026) |
 | Ziel (+50 % in 1 Monat, sehr hoch) | 749,85 $ |
-| Bitcoin halten | -28.5% |
-| S&P 500 (SPY) halten | -2.7% |
+| Bitcoin halten | -28.1% |
+| S&P 500 (SPY) halten | -2.6% |
 | Markt-Filter | Bitcoin über 200-Tage-Schnitt: False · SPY: False |
 | KI-Ampel | keine gültige |
 | Bot | an |
@@ -18,6 +18,7 @@ Stand: **16.12.2026 20:16** Wien · Paper-Konto · automatisch geschrieben
 |---|---|---|---|---|---|
 | BITI | breakout_tag_lauf (Lern) | 54,39 | 54,44 | zieht nach | 09.12. 15:57 |
 | SH | breakout_tag_lauf (Lern) | 36,01 | 34,80 | zieht nach | 16.12. 15:51 |
+| SETH | breakout_tag_lauf | 57,00 | 52,72 | zieht nach | 16.12. 21:05 |
 
 ## Trades
 ```
@@ -73,8 +74,8 @@ Erwartung = Backtest (zählt wie 30 Trades) + echte Signale live. Gewicht = Fakt
 | LLY | trend_tag | JA | 0.88 | Trend +91%/Jahr, Gleichmaessig R2 0.64, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
 | MA | trend_tag | JA | 0.88 | Trend +73%/Jahr, Gleichmaessig R2 0.74, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
 | SH | breakout_tag_lauf | JA | 0.83 | Schluss 36.05 vs 55-Tage-Hoch 35.93, SMA200 33.79 |
+| BTC/USD | umkehr_4h | JA | 0.79 | ueberverkauft ja unter Tief ja zurueck ja |
 | BITI | breakout_tag | JA | 0.77 | Schluss 60.50 vs 55-Tage-Hoch 59.09, SMA200 46.02 |
 | LLY | ruecksetzer_tag | nein | 0.72 | Trend ja Ruecklauf ja RSI ja Ausloeser nein |
-| MA | ruecksetzer_tag | nein | 0.71 | Trend ja Ruecklauf ja RSI ja Ausloeser nein |
 
 _Ehrlich: Ein Urteil gibt es erst nach ca. 30 Trades. +50 % im Monat schaffen auch gute Bots praktisch nie – das Risiko wird dafür nicht erhöht._
