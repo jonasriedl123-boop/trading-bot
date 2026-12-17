@@ -1,13 +1,13 @@
 # Bericht – Trading-Bot v3.3
 
-Stand: **17.12.2026 17:42** Wien · Paper-Konto · automatisch geschrieben
+Stand: **17.12.2026 18:35** Wien · Paper-Konto · automatisch geschrieben
 
 | | Wert |
 |---|---|
-| Konto | **481,09 $** (-3.8% seit Start 26.11.2026) |
+| Konto | **480,35 $** (-3.9% seit Start 26.11.2026) |
 | Ziel (+50 % in 1 Monat, sehr hoch) | 749,85 $ |
-| Bitcoin halten | -25.0% |
-| S&P 500 (SPY) halten | -0.2% |
+| Bitcoin halten | -24.0% |
+| S&P 500 (SPY) halten | -0.1% |
 | Markt-Filter | Bitcoin über 200-Tage-Schnitt: False · SPY: False |
 | KI-Ampel | keine gültige |
 | Bot | an |
@@ -28,7 +28,7 @@ GESAMT: 11 Trades · Treffer 18% · Schnitt -0.78R · Summe -8.6R · PF 0.20 · 
   breakout_tag_lauf: 2 Trades · Treffer 0% · Schnitt -1.16R · Summe -2.3R · PF 0.00 · -8.10 $
   ruecksetzer_4h: 5 Trades · Treffer 0% · Schnitt -1.10R · Summe -5.5R · PF 0.00 · -14.18 $
   umkehr_4h: 1 Trades · Treffer 100% · Schnitt +1.16R · Summe +1.2R · PF inf · +1.44 $
-Schatten-Trades (nicht genommen): 128 fertig, Summe -57.2R
+Schatten-Trades (nicht genommen): 130 fertig, Summe -57.3R
 ```
 
 ## Letzte Trades – Urteil
@@ -54,8 +54,8 @@ Erwartung = Backtest (zählt wie 30 Trades) + echte Signale live. Gewicht = Fakt
 | umkehr_4h | +0.02 (96) | 0 | +0.0 | +0.022 | 1.09 | 🧪 nur Lern-Trades |
 | trend_tag | +0.06 (398) | 1 | -1.5 | +0.007 | 1.03 | 🧪 nur Lern-Trades |
 | ruecksetzer_tag | +0.03 (705) | 1 | -0.9 | +0.003 | 1.01 | 🧪 nur Lern-Trades |
-| breakout_tag_lauf | +0.16 (471) | 5 | -6.4 | -0.045 | 0.82 | 🧪 nur Lern-Trades |
 | breakout_tag | +0.02 (1219) | 6 | -2.8 | -0.056 | 0.77 | 🧪 nur Lern-Trades |
+| breakout_tag_lauf | +0.16 (471) | 6 | -7.4 | -0.071 | 0.71 | 🧪 nur Lern-Trades |
 | umkehr_tag | -0.12 (181) | 0 | +0.0 | -0.124 | 0.50 | ⏸️ pausiert |
 | ruecksetzer_4h | -0.13 (76) | 0 | +0.0 | -0.127 | 0.49 | ⏸️ pausiert |
 | breakout_4h | -0.17 (384) | 0 | +0.0 | -0.170 | 0.32 | ⏸️ pausiert |
@@ -69,8 +69,8 @@ Erwartung = Backtest (zählt wie 30 Trades) + echte Signale live. Gewicht = Fakt
 | MA | trend_tag | JA | 0.91 | Trend +72%/Jahr, Gleichmaessig R2 0.73, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
 | V | trend_tag | JA | 0.91 | Trend +75%/Jahr, Gleichmaessig R2 0.79, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
 | PG | trend_tag | JA | 0.91 | Trend +98%/Jahr, Gleichmaessig R2 0.91, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
-| BITI | breakout_tag_lauf | JA | 0.86 | Schluss 62.64 vs 55-Tage-Hoch 60.50, SMA200 46.06 |
 | BITI | breakout_tag | JA | 0.80 | Schluss 62.64 vs 55-Tage-Hoch 60.50, SMA200 46.06 |
+| BITI | breakout_tag_lauf | JA | 0.74 | Schluss 62.64 vs 55-Tage-Hoch 60.50, SMA200 46.06 |
 | MA | ruecksetzer_tag | nein | 0.74 | Trend ja Ruecklauf ja RSI ja Ausloeser nein |
 | LLY | trend_tag | nein | 0.74 | Trend +92%/Jahr, Gleichmaessig R2 0.64, Tempo ja Gleichm. ja Ebenen nein Abstand ja |
 | LLY | ruecksetzer_tag | nein | 0.72 | Trend ja Ruecklauf ja RSI ja Ausloeser nein |
