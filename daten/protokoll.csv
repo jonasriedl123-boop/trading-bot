@@ -280,3 +280,5 @@ zeit_wien,aktion,text
 2026-12-17 01:03,NICHT,"Markt-Filter: 2 Signale -> Schatten (ETH umkehr_4h, BTC umkehr_4h)"
 2026-12-17 02:53,NICHT,"Markt-Filter: 1 Signale -> Schatten (AVAX breakout_1h)"
 2026-12-17 04:40,NICHT,"Markt-Filter: 1 Signale -> Schatten (LINK breakout_1h)"
+2026-12-17 05:46,NICHT,"Markt-Filter: 2 Signale -> Schatten (LINK breakout_1h, AVAX breakout_1h)"
+2026-12-17 05:46,SCHATTEN,"#182 AVAX/USD breakout_1h (Markt-Filter): Ziel +1.69R"
