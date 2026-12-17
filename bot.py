@@ -1091,8 +1091,11 @@ def _lauf(z, cfg, now, nur_pruefen):
     lern_n = int(z["tag"].get("lern_n", 0))
     normal_n = z["tag"]["einstiege"] - lern_n
     faellig = sum(1 for h in zeiten if wien.hour >= h)
+    # v3.5 (Wunsch Jonas 17.12.): Lern-Trades auch waehrend der Pause nach einer Verlustserie (Spielgeld, mehr lernen)
+    lern_sperre = None if (sperre or "").startswith("Pause bis") and cfg.get("lern_trotz_pause") else sperre
     if lern_n < faellig and (normal_n == 0 or not cfg.get("lern_nur_ohne_normal", False)):
-        if sperre:
+        if lern_sperre:
+            sperre = lern_sperre
             protokoll(now, "LERN", f"Lern-Trade gerade nicht moeglich: {sperre}")
         else:
             frei = [k for k in kandidaten if not blockiert(k) and k["strategie"] not in cfg.get("nur_schatten", [])]
@@ -1100,7 +1103,7 @@ def _lauf(z, cfg, now, nur_pruefen):
             if cfg.get("lern_nur_echte_signale"):
                 # Auswertung 01.12.: Lern-Trades mit "fast"-Signalen gegen den Markt-Filter = 6 Trades, -4,4R.
                 # Darum nur noch echte Signale, die zum Markt-Filter passen (inverse ETFs zaehlen, wenn der Markt faellt).
-                moegliche = [k for k in moegliche if k["signal"] and k["filter"]]
+                moegliche = [k for k in moegliche if k["signal"] and (k["filter"] or cfg.get("lern_ohne_markt_filter"))]
             moegliche = [k for k in moegliche if k.get("note_ok", True)]  # pausierte Strategien (schlechte Note) nie
             lern_offen = sum(1 for t in z["positionen"].values() if t.get("lern"))
             if lern_offen >= int(cfg.get("max_lern_positionen", 2)):

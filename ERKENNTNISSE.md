@@ -28,6 +28,7 @@
 | 09.12.2026 | v3.3: `gewinn_sichern_r` 1.0 – ab +1R Stop auf Einstieg + Gebühr (auch Bracket per PATCH) | – → 1.0 | DOGE #8 +2,25R → −1,19R, BTC #7 +1,29R → −1,25R |
 | 09.12.2026 | v3.3: Schatten pro Wert + Strategie nur 1× offen; 51 alte doppelte als `doppelt` markiert (zählen nicht) | – | PG 16×, MA 11×, V 9× gleichzeitig offen → Statistik verzerrt |
 | 17.12.2026 | **v3.4 (Fehler-Fix, Strategie gleich)**: Aktien-Stop nur bei offener Börse nachziehen; Stop, der gerade storniert wird, nicht nochmal löschen; Fehler bei einem Wert stoppt nicht mehr den ganzen Lauf | Absturz → überspringen | 12.–14.12. ist jeder Lauf abgestürzt („order pending cancel“ beim BITI-Stop, Börse zu) → Bot war das ganze Wochenende aus, auch für Krypto. Am 17.12. nochmal um 07:56. |
+| 17.12.2026 | **v3.5 (Wunsch Jonas)**: Lern-Trades bis 4×/Tag (10/14/18/21 Uhr), max. 3 offen, auch gegen den Markt-Filter und während der Verlust-Pause; weiter nur volle Signale + halbes Risiko | 3×/Tag, nur mit Filter → 4×/Tag ohne Filter | Bot hat seit 09.12. kaum gehandelt, Test soll weitergehen. Achtung: Schatten gegen den Filter waren −22R → genau beobachten. |
 
 ## Lektionen
 - 01.12.: Lern-Trades auf „fast“-Signale gegen den Trend = Rauschen handeln. Markt-Filter hat 20 schlechte Signale (−13,1R) richtig gesperrt.

@@ -339,7 +339,12 @@ def test_max_lern_positionen():
         pos[sym] = _position(sym, "tag", "breakout_tag", p, p * 0.9, 1, bruchteil=True, ziel=p * 1.2,
                              ausstieg="fest", zeit_kerzen=5, menge=0.2)
     bot.ZUSTAND.write_text(json.dumps({"version": 3, "gesehen": {}, "start_trade": "fertig", "positionen": pos}))
-    bot.lauf()
+    echt = bot.lade_config
+    bot.lade_config = lambda: dict(echt(), max_lern_positionen=2)  # Grenze testen (config hat seit v3.5 3)
+    try:
+        bot.lauf()
+    finally:
+        bot.lade_config = echt
     z = json.loads(bot.ZUSTAND.read_text())
     assert set(z["positionen"]) == {"GLD", "TLT"}, list(z["positionen"])
     assert "schon 2 Lern-Trades offen" in bot.PROTOKOLL.read_text()
