@@ -3,6 +3,11 @@
 Der Bot schreibt hier jeden Einstieg und jeden fertigen Trade rein. Claude ergaenzt am Sonntag die Analyse.
 
 <!-- NEU -->
+## #11 SETH breakout_tag_lauf | 17.12.2026 16:40 | -1.32R (-5.65 $)
+Einstieg 57,00 · Stop 52,72 · Ziel zieht nach · Ausstieg 51,35 (Stop) · MFE 0.41R · MAE -0.04R · KI keine
+Warum rein: Schluss 54.90 vs 55-Tage-Hoch 53.81, SMA200 43.47
+
+
 ## Einstieg SETH breakout_tag_lauf | 16.12.2026 21:05
 1 zu 57,00 · Stop 52,72 · Ziel zieht nach · Schluss 54.90 vs 55-Tage-Hoch 53.81, SMA200 43.47 · Markt-Filter AUF · RSI 72.8 · ATR 3.73 % · KI keine
 

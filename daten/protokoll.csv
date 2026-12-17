@@ -306,3 +306,7 @@ zeit_wien,aktion,text
 2026-12-17 14:56,LERN,"schon 2 Lern-Trades offen -> Platz bleibt fuer normale Trades"
 2026-12-17 15:48,NICHT,"Markt-Filter: 1 Signale -> Schatten (ETH breakout_1h)"
 2026-12-17 15:48,LERN,"schon 2 Lern-Trades offen -> Platz bleibt fuer normale Trades"
+2026-12-17 16:40,VERKAUF,"SETH Stop 51,35 -> -5.65 $ (-1.32R)"
+2026-12-17 16:40,NICHT,"Markt-Filter: 6 Signale -> Schatten (ETH breakout_1h, BTC breakout_1h, AVAX breakout_1h, XRP breakout_1h, SOL breakout_1h, DOGE breakout_1h)"
+2026-12-17 16:40,LERN,"schon 2 Lern-Trades offen -> Platz bleibt fuer normale Trades"
+2026-12-17 16:40,SCHATTEN,"#194 ETH/USD breakout_1h (Markt-Filter): Ziel +1.67R"
