@@ -782,7 +782,7 @@
     }
   },
   "letzte_preise": {
-    "btc": 45119.3,
+    "btc": 45109.11,
     "spy": 696.18
   },
   "start_trade": "fertig",
@@ -863,10 +863,10 @@
       "breakout_tag_lauf": {
         "backtest_r": 0.162,
         "backtest_n": 471,
-        "live_n": 3,
-        "live_summe_r": -4.37,
-        "erwartung_r": 0.015,
-        "gewicht": 1.06,
+        "live_n": 4,
+        "live_summe_r": -5.11,
+        "erwartung_r": -0.007,
+        "gewicht": 0.97,
         "ok": true
       },
       "trend_tag": {
@@ -911,10 +911,10 @@
         "gewicht": 1.15
       },
       "PG": {
-        "n": 1,
-        "summe_r": 0.46,
-        "erwartung_r": 0.042,
-        "gewicht": 1.042
+        "n": 2,
+        "summe_r": -0.28,
+        "erwartung_r": -0.023,
+        "gewicht": 0.977
       },
       "TSLA": {
         "n": 7,
@@ -939,6 +939,6 @@
   },
   "warnungen": {
     "nachzieh-BITI": "2026-12-17T05:43:34.865695+00:00",
-    "absturz": "2026-12-14T06:37:32.928052+00:00"
+    "absturz": "2026-12-17T06:56:01.863823+00:00"
   }
 }

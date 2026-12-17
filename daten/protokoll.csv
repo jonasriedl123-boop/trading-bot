@@ -290,3 +290,4 @@ zeit_wien,aktion,text
 2026-12-17 06:43,SCHATTEN,"#95 LLY trend_tag (Markt-Filter): Nachzieh-Stop -1.11R"
 2026-12-17 06:43,SCHATTEN,"#170 COST trend_tag (Markt-Filter): Stop -1.25R"
 2026-12-17 06:43,SCHATTEN,"#174 MCD breakout_tag (Markt-Filter): Stop -1.24R"
+2026-12-17 07:56,FEHLER,"RuntimeError('DELETE https://paper-api.alpaca.markets/v2/orders/2fbad5d5-ff49-49ec-b51b-4c0639af337f -> 422: {'code':42210000,'message':'order pending cancel'}')"
