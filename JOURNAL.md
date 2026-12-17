@@ -3,6 +3,11 @@
 Der Bot schreibt hier jeden Einstieg und jeden fertigen Trade rein. Claude ergaenzt am Sonntag die Analyse.
 
 <!-- NEU -->
+## #12 SH breakout_tag_lauf (Lern-Trade) | 17.12.2026 17:42 | -1.00R (-2.45 $)
+Einstieg 36,01 · Stop 34,80 · Ziel zieht nach · Ausstieg 34,79 (Stop) · MFE 0.08R · MAE -0.94R · KI keine
+Warum rein: Schluss 36.05 vs 55-Tage-Hoch 35.93, SMA200 33.79
+
+
 ## #11 SETH breakout_tag_lauf | 17.12.2026 16:40 | -1.32R (-5.65 $)
 Einstieg 57,00 · Stop 52,72 · Ziel zieht nach · Ausstieg 51,35 (Stop) · MFE 0.41R · MAE -0.04R · KI keine
 Warum rein: Schluss 54.90 vs 55-Tage-Hoch 53.81, SMA200 43.47
