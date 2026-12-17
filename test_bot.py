@@ -35,6 +35,8 @@ class FakeAlpaca:
         self.trend = trend
         self.kurse = {}
         self.boerse_offen = True
+        self.storno_haengt = False  # True = Alpaca storniert erst spaeter (Boerse zu) -> "pending_cancel"
+        self.qty_sperre = False  # True = neuer Aktien-Stop wird abgelehnt, solange ein alter das Stueck festhaelt
 
     def kerzen(self, sym, stunden, start, ende):
         rnd = random.Random(zlib.crc32(f"{sym}{stunden}".encode()))
@@ -65,6 +67,11 @@ class FakeAlpaca:
         return self.cash + sum(p["qty"] * self.preis(s) for s, p in self.pos.items())
 
     def neue_order(self, b):
+        if self.qty_sperre and b["side"] == "sell" and "/" not in b["symbol"]:
+            fest = sum(float(o["qty"]) for o in self.orders.values() if o["symbol"] == b["symbol"]
+                       and o["side"] == "sell" and o["status"] in ("new", "held", "accepted", "pending_cancel"))
+            if fest + float(b["qty"]) > self.pos.get(b["symbol"], {}).get("qty", 0) + 1e-9:
+                raise RuntimeError("POST /v2/orders -> 403: insufficient qty available for order")
         self.n += 1
         o = dict(b, id=f"o{self.n}", status="new", filled_qty="0", filled_avg_price=None,
                  created_at=JETZT[0].isoformat(), legs=[])
@@ -127,12 +134,14 @@ class FakeAlpaca:
             st = q.get("status")
             alle = list(self.orders.values())
             if st == "open":
-                return [o for o in alle if o["status"] in ("new", "held", "accepted")]
+                return [o for o in alle if o["status"] in ("new", "held", "accepted", "pending_cancel")]
             return [o for o in alle if o["status"] == "filled" and o["symbol"] == q.get("symbols")][::-1]
         if p.startswith("/v2/orders/"):
             o = self.orders.get(p.split("/")[-1])
             if methode == "DELETE" and o:
-                o["status"] = "canceled"
+                if o["status"] == "pending_cancel":  # so wie echtes Alpaca (BITI 12.12.)
+                    raise RuntimeError(f"DELETE {p} -> 422: {{'code':42210000,'message':'order pending cancel'}}")
+                o["status"] = "pending_cancel" if self.storno_haengt else "canceled"
             if methode == "PATCH" and o:
                 o.update(body)
             return o
@@ -409,6 +418,94 @@ def test_schatten_nicht_doppelt():
     bot.schatten_neu({}, dict(k, schluessel="PG|trend_tag|2"), JETZT[0], "Markt-Filter")
     bot.schatten_neu({}, dict(k, schluessel="PG|breakout_tag|2", strategie="breakout_tag"), JETZT[0], "Markt-Filter")
     assert len(bot.lies_csv(bot.SCHATTEN)) == 2
+
+
+def test_aktien_stop_tausch_stuerzt_nicht_ab():
+    """v3.4 (BITI 12.-14.12.): Stop nachziehen bei Boerse zu / haengendem Storno -> kein Absturz, alter Stop bleibt,
+    sobald das Storno fertig ist und die Boerse offen hat, kommt der hoehere Stop."""
+    fake = FakeAlpaca(trend=0.004)
+    fake.qty_sperre = True
+    neu_aufsetzen(fake)
+    JETZT[0] = datetime(2026, 12, 12, 6, 56, tzinfo=timezone.utc)  # Sa 07:56 Wien, Boerse zu
+    fake.boerse_offen = False
+    preis = fake.preis("BITI")
+    stop0 = preis * 0.6
+    fake.pos["BITI"] = {"qty": 1.0, "avg": preis * 0.7, "sym": "BITI"}
+    alt = fake.neue_order({"symbol": "BITI", "qty": "1", "side": "sell", "type": "stop", "time_in_force": "gtc",
+                           "stop_price": str(stop0)})
+    pos = _position("BITI", "tag", "breakout_tag_lauf", preis * 0.7, stop0, 20)
+    pos["menge"] = 1.0
+    bot.ZUSTAND.write_text(json.dumps({"version": 3, "gesehen": {}, "start_trade": "fertig",
+                                       "positionen": {"BITI": pos}}))
+
+    def biti():
+        return json.loads(bot.ZUSTAND.read_text())["positionen"]["BITI"]
+
+    def biti_stops():
+        return [o for o in fake.orders.values() if o["symbol"] == "BITI" and o["side"] == "sell"
+                and o["status"] in ("new", "pending_cancel")]
+
+    bot.lauf()  # 1) Boerse zu -> nichts anfassen
+    assert fake.orders[alt["id"]]["status"] == "new" and biti()["stop"] == stop0
+    # 2) Storno haengt noch (pending_cancel), Boerse offen -> kein zweites Loeschen, kein Absturz
+    fake.orders[alt["id"]]["status"] = "pending_cancel"
+    fake.boerse_offen = True
+    JETZT[0] = datetime(2026, 12, 14, 15, 10, tzinfo=timezone.utc)  # Mo 16:10 Wien
+    bot.lauf()
+    assert biti()["stop"] == stop0 and biti_stops() == [fake.orders[alt["id"]]]
+    assert "FEHLER" not in bot.PROTOKOLL.read_text()
+    # 3) Storno fertig -> neuer, hoeherer Stop (genau 1 Stop-Order)
+    fake.orders[alt["id"]]["status"] = "canceled"
+    JETZT[0] += timedelta(minutes=30)
+    bot.lauf()
+    t, offen = biti(), biti_stops()
+    assert t["stop"] > stop0 and len(offen) == 1, (t["stop"], offen)
+    assert abs(float(offen[0]["stop_price"]) - t["stop"]) / t["stop"] < 0.001
+    # 4) Boerse offen, Alpaca storniert aber langsam -> alter Stop bleibt gemerkt, kein Absturz
+    fake.storno_haengt = True
+    fake.kurse["BITI"] *= 1.0  # gleicher Kurs
+    s1 = t["stop"]
+    t2 = dict(t, stop=s1 * 0.9)  # so tun, als waere der Stop noch tief -> Bot will nachziehen
+    offen[0]["stop_price"] = str(s1 * 0.9)
+    bot.ZUSTAND.write_text(json.dumps({"version": 3, "gesehen": {}, "start_trade": "fertig",
+                                       "positionen": {"BITI": t2}}))
+    JETZT[0] += timedelta(minutes=30)
+    bot.lauf()
+    assert abs(biti()["stop"] - s1 * 0.9) < 1e-6 and "FEHLER" not in bot.PROTOKOLL.read_text()
+    bot.lauf()  # naechster Lauf: Storno haengt noch -> wieder kein Absturz
+    assert "FEHLER" not in bot.PROTOKOLL.read_text()
+
+
+def test_fehler_bei_einem_wert_stoppt_nicht_alles():
+    """v3.4: Fehler bei einer Position -> wird gemeldet, die anderen Positionen laufen normal weiter."""
+    fake = FakeAlpaca(trend=0.004)
+    neu_aufsetzen(fake)
+    JETZT[0] = datetime(2026, 12, 1, 19, 10, tzinfo=timezone.utc)
+    fake.kerzen("ETH/USD", 24, "", "z")
+    preis = fake.kurse["ETH/USD"]
+    stop0 = preis * 0.6
+    fake.pos["ETHUSD"] = {"qty": 0.5, "avg": preis * 0.7, "sym": "ETH/USD"}
+    fake.neue_order({"symbol": "ETH/USD", "qty": "0.498", "side": "sell", "type": "stop_limit",
+                     "time_in_force": "gtc", "stop_price": str(stop0), "limit_price": str(stop0 * 0.995)})
+    kaputt = _position("PG", "tag", "breakout_tag", 170.0, 160.0, 3)  # PG ist bei Alpaca weg -> schluss_info
+    bot.ZUSTAND.write_text(json.dumps({"version": 3, "gesehen": {}, "start_trade": "fertig", "positionen": {
+        "PG": kaputt, "ETH/USD": _position("ETH/USD", "ktag", "trend_ktag", preis * 0.7, stop0, 20)}}))
+    echt = bot.schluss_info
+
+    def kaputte_info(sym, seit):
+        if sym == "PG":
+            raise RuntimeError("GET /v2/orders -> 500: kaputt")
+        return echt(sym, seit)
+
+    bot.schluss_info = kaputte_info
+    try:
+        bot.lauf()  # darf nicht abstuerzen
+    finally:
+        bot.schluss_info = echt
+    z = json.loads(bot.ZUSTAND.read_text())
+    assert z["positionen"]["ETH/USD"]["stop"] > stop0  # ETH wurde trotzdem nachgezogen
+    assert "PG" in z["positionen"]  # PG nicht vergessen, naechster Lauf probiert es wieder
+    assert "FEHLER" in bot.PROTOKOLL.read_text() and "PG:" in bot.PROTOKOLL.read_text()
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Jonas' Trading-Bot v3.2. Laeuft auf GitHub alle 30 Minuten. NUR Alpaca PAPER (Spielgeld).
+Jonas' Trading-Bot v3.4. Laeuft auf GitHub alle 30 Minuten. NUR Alpaca PAPER (Spielgeld).
 
 Handelt Krypto (24/7) und US-Aktien/ETFs (Mo-Fr Boersenzeit). Fallende Kurse nur ueber inverse ETFs ohne Hebel.
 Jeder Lauf: Daten holen, alle Werte bewerten, offene Positionen + Stops pruefen, beste Signale kaufen,
@@ -440,13 +440,25 @@ def schluss_info(sym, seit):
 
 def verkaufen(sym, offene):
     for o in offene:
-        if o["side"] == "sell" and o["symbol"] in (sym, pos_sym(sym)):
+        if o["side"] == "sell" and o["symbol"] in (sym, pos_sym(sym)) and o.get("status") != "pending_cancel":
             api("DELETE", f"{TRADING}/v2/orders/{o['id']}", ok404=True)
     time.sleep(2)
     r = api("DELETE", f"{TRADING}/v2/positions/{urllib.parse.quote(pos_sym(sym))}", ok404=True)
     fill = warte_auf_fill(r["id"], 20) if r and r.get("id") else None
     return float(fill["filled_avg_price"]) if fill and fill.get("filled_avg_price") else None
 
+
+def storno_abwarten(stops, sekunden=10):
+    """v3.4: True, wenn alle alten Orders weg sind. Solange eine noch "pending_cancel" ist, haelt sie das Stueck
+    fest und ein neuer Stop wuerde abgelehnt."""
+    offen = [o["id"] for o in stops]
+    for _ in range(max(1, sekunden // 2)):
+        offen = [i for i in offen if ((api("GET", f"{TRADING}/v2/orders/{i}", ok404=True) or {}).get("status")
+                                      not in (None, "canceled", "filled", "expired", "rejected", "replaced"))]
+        if not offen:
+            return True
+        time.sleep(2)
+    return False
 
 def stop_setzen(sym, menge, stop, assets, now, bruchteil=False):
     if ist_krypto(sym):
@@ -464,81 +476,103 @@ def stop_setzen(sym, menge, stop, assets, now, bruchteil=False):
 
 # ---------------- Positionen verwalten ----------------
 def positionen_verwalten(z, cfg, now, alp_pos, offene, preise, inds, uhr, assets, konto):
+    """v3.4: jede Position einzeln absichern -> ein Fehler bei einem Wert stoppt nicht mehr den ganzen Lauf
+    (12.-14.12.: BITI-Fehler hat den Bot das ganze Wochenende lahmgelegt, auch fuer Krypto)."""
     boerse = bool(uhr.get("is_open"))
     for sym, t in list(z["positionen"].items()):
-        ap = alp_pos.get(pos_sym(sym))
-        rest = max(2.0, 0.02 * float(t["einstieg"]) * float(t["menge"]))  # Krypto-Gebuehr laesst Staub uebrig
-        menge = float(ap["qty"]) if ap and abs(float(ap.get("market_value") or 0)) >= rest else 0.0
-        if menge <= 0:  # bei Alpaca weg -> Stop oder Ziel hat ausgeloest
-            aus, grund = schluss_info(sym, t["zeit"])
-            trade_abschliessen(z, sym, aus if aus else float(t["stop"]), grund, now, cfg)
-            continue
-        preis = preise.get(sym, (float(ap.get("current_price") or t["einstieg"]), now))[0]
-        e, s, ziel = float(t["einstieg"]), float(t["stop"]), float(t["ziel"])
-        s_start = float(t.get("stop_start") or s)
-        risiko = e - s_start  # 1R = Abstand zum ersten Stop
-        k = inds.get((sym, t["art"]))
-        seit = [i for i, tt in enumerate(k["t"]) if tt >= zeit(t["zeit"]) - timedelta(hours=st.STUNDEN[t["art"]])] if k else []
-        hoch = max([k["h"][i] for i in seit] + [preis]) if k else preis
-        tief = min([k["l"][i] for i in seit] + [preis]) if k else preis
-        t["mfe_r"] = round(max(float(t.get("mfe_r") or 0), (hoch - e) / risiko), 2)
-        t["mae_r"] = round(min(float(t.get("mae_r") or 0), (tief - e) / risiko), 2)
-        t["menge"] = menge
-        aktie = not ist_krypto(sym)
-        kann = boerse or not aktie
-        gleicher_tag = aktie and zeit(t["zeit"]).astimezone(NY).date() == now.astimezone(NY).date()
-        ein = zeit(t["zeit"])
-        if aktie:  # fertige Handelstage nach dem Kauftag
-            kerzen_seit = sum(1 for tt in (k["t"] if k else []) if tt.astimezone(NY).date() > ein.astimezone(NY).date())
-        else:  # fertige Kerzen, die nach dem Kauf begonnen haben
-            kerzen_seit = sum(1 for tt in (k["t"] if k else []) if tt >= ein)
-        # Nachzieh-Stop (v3.2): Stop folgt dem Kurs nach oben, faellt nie. Gleiche Rechnung wie im Backtest.
-        s_alt = s
-        if t.get("ausstieg") == "nachziehen" and k:
-            s = max(s, st.nachzieh_stop(k, ein, st.STUNDEN[t["art"]], e, s_start,
-                                        {"nachzieh_atr": t.get("nachzieh_atr", 3.0)}))
-        # v3.3 Gewinn sichern: war der Kurs nach dem Kauf schon +X R im Plus -> Stop auf Einstieg + Gebuehren.
-        # (DOGE #8 war +2,25R und endete -1,19R, BTC #7 +1,29R -> -1,25R.) Nur Kerzen NACH dem Kauf zaehlen.
-        g_r = float(cfg.get("gewinn_sichern_r") or 0)
-        if g_r > 0 and t["strategie"] != "START" and risiko > 0:
-            hoch_nach = max([k["h"][i] for i, tt in enumerate(k["t"]) if tt >= ein] + [preis]) if k else preis
-            if hoch_nach >= e + g_r * risiko:
-                fee = cfg["slippage_aktie"] if aktie else cfg["gebuehr_krypto"]
-                s = max(s, e * (1 + 2 * fee))
-        grund = None
-        if t["strategie"] == "START":
-            if now - zeit(t["zeit"]) >= timedelta(hours=1):
-                grund = "Start-Test fertig"
-        elif preis >= ziel and not t.get("bracket") and not (gleicher_tag and int(konto.get("daytrade_count", 0)) >= 2):
-            grund = "Ziel"
-        elif kerzen_seit >= int(t["zeit_kerzen"]) and not gleicher_tag:
-            grund = "Zeit"
-        elif preis <= s:
-            grund = "Nachzieh-Stop (Markt)" if s > s_start else "Stop (Markt)"
-        if grund and kann:
+        try:
+            _position_verwalten(z, cfg, now, sym, t, alp_pos, offene, preise, inds, boerse, assets, konto)
+        except Exception as ex:
+            protokoll(now, "FEHLER", f"{sym}: {ex!r}"[:300])
+            warnung(z, f"position-{sym}", f"⚠️ {kurz(sym)}: Fehler, der Rest läuft weiter: {str(ex)[:100]}", now)
+
+
+def _position_verwalten(z, cfg, now, sym, t, alp_pos, offene, preise, inds, boerse, assets, konto):
+    ap = alp_pos.get(pos_sym(sym))
+    rest = max(2.0, 0.02 * float(t["einstieg"]) * float(t["menge"]))  # Krypto-Gebuehr laesst Staub uebrig
+    menge = float(ap["qty"]) if ap and abs(float(ap.get("market_value") or 0)) >= rest else 0.0
+    if menge <= 0:  # bei Alpaca weg -> Stop oder Ziel hat ausgeloest
+        aus, grund = schluss_info(sym, t["zeit"])
+        trade_abschliessen(z, sym, aus if aus else float(t["stop"]), grund, now, cfg)
+        return
+    preis = preise.get(sym, (float(ap.get("current_price") or t["einstieg"]), now))[0]
+    e, s, ziel = float(t["einstieg"]), float(t["stop"]), float(t["ziel"])
+    s_start = float(t.get("stop_start") or s)
+    risiko = e - s_start  # 1R = Abstand zum ersten Stop
+    k = inds.get((sym, t["art"]))
+    seit = [i for i, tt in enumerate(k["t"]) if tt >= zeit(t["zeit"]) - timedelta(hours=st.STUNDEN[t["art"]])] if k else []
+    hoch = max([k["h"][i] for i in seit] + [preis]) if k else preis
+    tief = min([k["l"][i] for i in seit] + [preis]) if k else preis
+    t["mfe_r"] = round(max(float(t.get("mfe_r") or 0), (hoch - e) / risiko), 2)
+    t["mae_r"] = round(min(float(t.get("mae_r") or 0), (tief - e) / risiko), 2)
+    t["menge"] = menge
+    aktie = not ist_krypto(sym)
+    kann = boerse or not aktie
+    gleicher_tag = aktie and zeit(t["zeit"]).astimezone(NY).date() == now.astimezone(NY).date()
+    ein = zeit(t["zeit"])
+    if aktie:  # fertige Handelstage nach dem Kauftag
+        kerzen_seit = sum(1 for tt in (k["t"] if k else []) if tt.astimezone(NY).date() > ein.astimezone(NY).date())
+    else:  # fertige Kerzen, die nach dem Kauf begonnen haben
+        kerzen_seit = sum(1 for tt in (k["t"] if k else []) if tt >= ein)
+    # Nachzieh-Stop (v3.2): Stop folgt dem Kurs nach oben, faellt nie. Gleiche Rechnung wie im Backtest.
+    s_alt = s
+    if t.get("ausstieg") == "nachziehen" and k:
+        s = max(s, st.nachzieh_stop(k, ein, st.STUNDEN[t["art"]], e, s_start,
+                                    {"nachzieh_atr": t.get("nachzieh_atr", 3.0)}))
+    # v3.3 Gewinn sichern: war der Kurs nach dem Kauf schon +X R im Plus -> Stop auf Einstieg + Gebuehren.
+    # (DOGE #8 war +2,25R und endete -1,19R, BTC #7 +1,29R -> -1,25R.) Nur Kerzen NACH dem Kauf zaehlen.
+    g_r = float(cfg.get("gewinn_sichern_r") or 0)
+    if g_r > 0 and t["strategie"] != "START" and risiko > 0:
+        hoch_nach = max([k["h"][i] for i, tt in enumerate(k["t"]) if tt >= ein] + [preis]) if k else preis
+        if hoch_nach >= e + g_r * risiko:
+            fee = cfg["slippage_aktie"] if aktie else cfg["gebuehr_krypto"]
+            s = max(s, e * (1 + 2 * fee))
+    grund = None
+    if t["strategie"] == "START":
+        if now - zeit(t["zeit"]) >= timedelta(hours=1):
+            grund = "Start-Test fertig"
+    elif preis >= ziel and not t.get("bracket") and not (gleicher_tag and int(konto.get("daytrade_count", 0)) >= 2):
+        grund = "Ziel"
+    elif kerzen_seit >= int(t["zeit_kerzen"]) and not gleicher_tag:
+        grund = "Zeit"
+    elif preis <= s:
+        grund = "Nachzieh-Stop (Markt)" if s > s_start else "Stop (Markt)"
+    if grund and kann:
+        t["stop"] = s
+        aus = verkaufen(sym, offene)
+        trade_abschliessen(z, sym, aus if aus else preis, grund, now, cfg)
+        return
+    # Stop pruefen: bei Krypto offene Orders mit "BTC/USD" suchen, nicht "BTCUSD"
+    stops = [o for o in offene if o["side"] == "sell" and o["symbol"] in (sym, pos_sym(sym))]
+    bracket_stops = [o for o in stops if o.get("type") == "stop"] if t.get("bracket") else []
+    # v3.4: Aktien-Stop nur bei offener Boerse tauschen. Ausserhalb bleibt das Storno bei Alpaca bis 10:00 Wien
+    # (Wochenende: bis Montag) "pending_cancel" -> neuer Stop geht nicht (Stueck gesperrt), naechster Lauf stuerzte ab.
+    haengt = any(o.get("status") in ("pending_cancel", "pending_replace") for o in stops)
+    if s > s_alt * 1.002 and stops and (haengt or (aktie and not boerse)):
+        s = s_alt  # Stop bleibt erst mal, ein spaeterer Lauf (Boerse offen, Storno fertig) zieht nach
+    elif s > s_alt * 1.002 and bracket_stops:  # v3.3: Bracket-Order -> Stop-Teil aendern (Ziel bleibt bestehen)
+        try:
+            for o in bracket_stops:
+                api("PATCH", f"{TRADING}/v2/orders/{o['id']}", {"stop_price": preis_txt(s)})
             t["stop"] = s
-            aus = verkaufen(sym, offene)
-            trade_abschliessen(z, sym, aus if aus else preis, grund, now, cfg)
-            continue
-        # Stop pruefen: bei Krypto offene Orders mit "BTC/USD" suchen, nicht "BTCUSD"
-        stops = [o for o in offene if o["side"] == "sell" and o["symbol"] in (sym, pos_sym(sym))]
-        bracket_stops = [o for o in stops if o.get("type") == "stop"] if t.get("bracket") else []
-        if s > s_alt * 1.002 and bracket_stops:  # v3.3: Bracket-Order -> Stop-Teil aendern (Ziel bleibt bestehen)
-            try:
-                for o in bracket_stops:
-                    api("PATCH", f"{TRADING}/v2/orders/{o['id']}", {"stop_price": preis_txt(s)})
-                t["stop"] = s
-                protokoll(now, "STOP", f"{sym}: Stop {zahl(s_alt)} -> {zahl(s)} (Bracket)")
-                if s > e >= s_alt:
-                    melden(f"🔒 {kurz(sym)}: Stop jetzt über dem Einstieg ({zahl(s)} $) → Gewinn gesichert")
-            except Exception as ex:
-                s = s_alt
-                warnung(z, f"nachzieh-{sym}", f"⚠️ Stop {kurz(sym)} hochziehen ging nicht: {str(ex)[:100]}", now)
-        elif s > s_alt * 1.002:  # Nachzieh-Stop ist gestiegen -> alten Stop bei Alpaca ersetzen
+            protokoll(now, "STOP", f"{sym}: Stop {zahl(s_alt)} -> {zahl(s)} (Bracket)")
+            if s > e >= s_alt:
+                melden(f"🔒 {kurz(sym)}: Stop jetzt über dem Einstieg ({zahl(s)} $) → Gewinn gesichert")
+        except Exception as ex:
+            s = s_alt
+            warnung(z, f"nachzieh-{sym}", f"⚠️ Stop {kurz(sym)} hochziehen ging nicht: {str(ex)[:100]}", now)
+    elif s > s_alt * 1.002:  # Nachzieh-Stop ist gestiegen -> alten Stop bei Alpaca ersetzen
+        try:
             for o in stops:
                 api("DELETE", f"{TRADING}/v2/orders/{o['id']}", ok404=True)
-            if stops:
-                time.sleep(2)
+            fertig = storno_abwarten(stops)
+        except Exception as ex:  # v3.4: Storno ging nicht -> alter Stop bleibt, spaeterer Lauf probiert es wieder
+            fertig = False
+            warnung(z, f"nachzieh-{sym}", f"⚠️ Stop {kurz(sym)} tauschen ging nicht, alter Stop bleibt: "
+                                          f"{str(ex)[:100]}", now)
+        if not fertig:
+            s = s_alt
+        else:
             stops = []
             try:
                 o = stop_setzen(sym, menge, s, assets, now, bruchteil=t.get("bruchteil", False))
@@ -550,24 +584,24 @@ def positionen_verwalten(z, cfg, now, alp_pos, offene, preise, inds, uhr, assets
             except Exception as ex:  # unten wird der alte Stop wieder gesetzt
                 s = s_alt
                 warnung(z, f"nachzieh-{sym}", f"⚠️ Nachzieh-Stop {kurz(sym)} ging nicht: {str(ex)[:100]}", now)
-        if not stops:
-            # Aktien ausserhalb der Boersenzeit: Stop fuer den naechsten Handelstag vormerken (Alpaca gibt ihn zur
-            # Eroeffnung frei) -> keine Luecke mehr zwischen 15:30 und dem ersten Bot-Lauf.
-            vormerken = aktie and not boerse
-            heute_ny = now.astimezone(NY).date().isoformat()
-            if not (vormerken and t.get("vormerken_fehler") == heute_ny):
-                try:
-                    o = stop_setzen(sym, menge, s, assets, now, bruchteil=t.get("bruchteil", False))
-                    t["stop_order_id"] = o["id"]
-                    if vormerken:
-                        protokoll(now, "STOP", f"{sym}: Stop fuer den naechsten Handelstag vorgemerkt ({zahl(s)})")
-                    elif not t.get("bruchteil"):
-                        protokoll(now, "STOP", f"{sym}: Stop fehlte -> neu gesetzt bei {zahl(s)}")
-                except Exception as ex:
-                    if vormerken:  # Alpaca nimmt ihn gerade nicht -> zur Eroeffnung nochmal (wie bisher)
-                        t["vormerken_fehler"] = heute_ny
-                    else:
-                        warnung(z, f"stop-{sym}", f"❌ Stop für {kurz(sym)} geht nicht: {str(ex)[:120]}", now)
+    if not stops:
+        # Aktien ausserhalb der Boersenzeit: Stop fuer den naechsten Handelstag vormerken (Alpaca gibt ihn zur
+        # Eroeffnung frei) -> keine Luecke mehr zwischen 15:30 und dem ersten Bot-Lauf.
+        vormerken = aktie and not boerse
+        heute_ny = now.astimezone(NY).date().isoformat()
+        if not (vormerken and t.get("vormerken_fehler") == heute_ny):
+            try:
+                o = stop_setzen(sym, menge, s, assets, now, bruchteil=t.get("bruchteil", False))
+                t["stop_order_id"] = o["id"]
+                if vormerken:
+                    protokoll(now, "STOP", f"{sym}: Stop fuer den naechsten Handelstag vorgemerkt ({zahl(s)})")
+                elif not t.get("bruchteil"):
+                    protokoll(now, "STOP", f"{sym}: Stop fehlte -> neu gesetzt bei {zahl(s)}")
+            except Exception as ex:
+                if vormerken:  # Alpaca nimmt ihn gerade nicht -> zur Eroeffnung nochmal (wie bisher)
+                    t["vormerken_fehler"] = heute_ny
+                else:
+                    warnung(z, f"stop-{sym}", f"❌ Stop für {kurz(sym)} geht nicht: {str(ex)[:120]}", now)
 
 
 def unbekannte_positionen(z, cfg, now, alp_pos, offene, assets):
