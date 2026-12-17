@@ -1,12 +1,12 @@
 # Bericht – Trading-Bot v3.3
 
-Stand: **17.12.2026 00:08** Wien · Paper-Konto · automatisch geschrieben
+Stand: **17.12.2026 01:03** Wien · Paper-Konto · automatisch geschrieben
 
 | | Wert |
 |---|---|
-| Konto | **490,99 $** (-1.8% seit Start 26.11.2026) |
+| Konto | **490,70 $** (-1.8% seit Start 26.11.2026) |
 | Ziel (+50 % in 1 Monat, sehr hoch) | 749,85 $ |
-| Bitcoin halten | -27.7% |
+| Bitcoin halten | -27.6% |
 | S&P 500 (SPY) halten | -2.9% |
 | Markt-Filter | Bitcoin über 200-Tage-Schnitt: False · SPY: False |
 | KI-Ampel | keine gültige |
@@ -74,8 +74,8 @@ Erwartung = Backtest (zählt wie 30 Trades) + echte Signale live. Gewicht = Fakt
 | LLY | trend_tag | JA | 0.88 | Trend +91%/Jahr, Gleichmaessig R2 0.64, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
 | MA | trend_tag | JA | 0.88 | Trend +73%/Jahr, Gleichmaessig R2 0.74, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
 | SH | breakout_tag_lauf | JA | 0.83 | Schluss 36.05 vs 55-Tage-Hoch 35.93, SMA200 33.79 |
-| BTC/USD | umkehr_4h | JA | 0.79 | ueberverkauft ja unter Tief ja zurueck ja |
 | BITI | breakout_tag | JA | 0.77 | Schluss 60.50 vs 55-Tage-Hoch 59.09, SMA200 46.02 |
 | LLY | ruecksetzer_tag | nein | 0.72 | Trend ja Ruecklauf ja RSI ja Ausloeser nein |
+| MA | ruecksetzer_tag | nein | 0.71 | Trend ja Ruecklauf ja RSI ja Ausloeser nein |
 
 _Ehrlich: Ein Urteil gibt es erst nach ca. 30 Trades. +50 % im Monat schaffen auch gute Bots praktisch nie – das Risiko wird dafür nicht erhöht._
