@@ -299,3 +299,6 @@ zeit_wien,aktion,text
 2026-12-17 11:43,LERN,"schon 2 Lern-Trades offen -> Platz bleibt fuer normale Trades"
 2026-12-17 12:39,NICHT,"Markt-Filter: 3 Signale -> Schatten (XRP breakout_1h, ETH breakout_1h, BTC breakout_1h)"
 2026-12-17 12:39,LERN,"schon 2 Lern-Trades offen -> Platz bleibt fuer normale Trades"
+2026-12-17 13:50,NICHT,"Markt-Filter: 5 Signale -> Schatten (XRP breakout_1h, AVAX breakout_1h, AVAX breakout_4h, ETH breakout_1h, BTC breakout_1h)"
+2026-12-17 13:50,LERN,"schon 2 Lern-Trades offen -> Platz bleibt fuer normale Trades"
+2026-12-17 13:50,SCHATTEN,"#181 BTC/USD umkehr_4h (Markt-Filter): Ziel +1.30R"
