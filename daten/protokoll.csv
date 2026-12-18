@@ -336,3 +336,6 @@ zeit_wien,aktion,text
 2026-12-18 16:39,KAUF,"V trend_tag (Lern-Trade, halbes Risiko): 0.143 zu 430,06, Stop 413,25, Ziel zieht nach, Punkte 0.8963, KI keine"
 2026-12-18 17:38,NICHT,"Markt-Filter: 1 Signale -> Schatten (LINK breakout_1h)"
 2026-12-18 18:37,LERN,"schon 3 Lern-Trades offen -> Platz bleibt fuer normale Trades"
+2026-12-18 22:08,STOP,"MA: Stop fuer den naechsten Handelstag vorgemerkt (627,74)"
+2026-12-18 22:08,STOP,"V: Stop fuer den naechsten Handelstag vorgemerkt (413,25)"
+2026-12-18 22:08,LERN,"schon 3 Lern-Trades offen -> Platz bleibt fuer normale Trades"
