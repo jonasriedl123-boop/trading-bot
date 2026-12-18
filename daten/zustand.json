@@ -59,6 +59,36 @@
       "signal": "ja",
       "filter": "nein",
       "ausstieg": "nachziehen",
+      "nachzieh_atr": 3.0,
+      "mfe_r": 0.15,
+      "mae_r": 0.0
+    },
+    "V": {
+      "symbol": "V",
+      "strategie": "trend_tag",
+      "lern": true,
+      "art": "tag",
+      "einstieg": 430.056,
+      "stop": 413.25479112399864,
+      "ziel": Infinity,
+      "menge": 0.143,
+      "zeit": "2026-12-18T15:39:07.446821+00:00",
+      "zeit_kerzen": 60,
+      "stop_order_id": "8e915190-68fd-4228-b79a-e7dc02d68fff",
+      "bracket": false,
+      "bruchteil": true,
+      "trend": "AB",
+      "rsi": 50.8,
+      "atr_pct": 1.95,
+      "ki": "keine",
+      "news": "Visa Expands Cardholder Benefits and Launches New Installment Credential Solution",
+      "punkte": 0.8963,
+      "info": "Trend +75%/Jahr, Gleichmaessig R2 0.78, Tempo ja Gleichm. ja Ebenen ja Abstand ja",
+      "kerze_t": "2026-12-17T05:00:00+00:00",
+      "stop_start": 413.25479112399864,
+      "signal": "ja",
+      "filter": "nein",
+      "ausstieg": "nachziehen",
       "nachzieh_atr": 3.0
     }
   },
@@ -161,10 +191,10 @@
   },
   "tag": {
     "datum": "2026-12-18",
-    "einstiege": 1,
+    "einstiege": 2,
     "lern": true,
     "start_equity": 481.16,
-    "lern_n": 1
+    "lern_n": 2
   },
   "woche": {
     "kw": "2026-W51",
@@ -774,8 +804,8 @@
     }
   },
   "letzte_preise": {
-    "btc": 45307.84,
-    "spy": 718.15
+    "btc": 44951.701,
+    "spy": 722.18
   },
   "start_trade": "fertig",
   "abend": "2026-12-17",

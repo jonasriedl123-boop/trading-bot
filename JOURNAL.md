@@ -3,6 +3,10 @@
 Der Bot schreibt hier jeden Einstieg und jeden fertigen Trade rein. Claude ergaenzt am Sonntag die Analyse.
 
 <!-- NEU -->
+## Einstieg V trend_tag (Lern-Trade, halbes Risiko) | 18.12.2026 16:39
+0.143 zu 430,06 · Stop 413,25 · Ziel zieht nach · Trend +75%/Jahr, Gleichmaessig R2 0.78, Tempo ja Gleichm. ja Ebenen ja Abstand ja · Markt-Filter AB · RSI 50.8 · ATR 1.95 % · KI keine
+
+
 ## Einstieg MA trend_tag (Lern-Trade, halbes Risiko) | 18.12.2026 15:46
 0.092 zu 653,55 · Stop 627,74 · Ziel zieht nach · Trend +72%/Jahr, Gleichmaessig R2 0.72, Tempo ja Gleichm. ja Ebenen ja Abstand ja · Markt-Filter AB · RSI 46.2 · ATR 1.98 % · KI keine
 
