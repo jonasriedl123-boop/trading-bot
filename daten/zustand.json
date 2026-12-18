@@ -35,13 +35,6 @@
     }
   },
   "gesehen": {
-    "LLY|trend_tag|2026121005": "2026-12-11T06:40:46.566202+00:00",
-    "PG|trend_tag|2026121005": "2026-12-11T06:40:46.566202+00:00",
-    "V|trend_tag|2026121005": "2026-12-11T06:40:46.566202+00:00",
-    "MA|trend_tag|2026121005": "2026-12-11T06:40:46.566202+00:00",
-    "COST|trend_tag|2026121005": "2026-12-11T06:40:46.566202+00:00",
-    "WMT|trend_tag|2026121005": "2026-12-11T06:40:46.566202+00:00",
-    "KO|trend_tag|2026121005": "2026-12-11T06:40:46.566202+00:00",
     "BTC/USD|breakout_1h|2026121201": "2026-12-12T02:20:45.500808+00:00",
     "BTC/USD|ruecksetzer_4h|2026121200": "2026-12-12T04:02:43.822844+00:00",
     "AVAX/USD|breakout_1h|2026121203": "2026-12-12T04:02:43.822844+00:00",
@@ -752,7 +745,7 @@
     }
   },
   "letzte_preise": {
-    "btc": 44750.39,
+    "btc": 44789.0,
     "spy": 719.07
   },
   "start_trade": "fertig",
@@ -772,11 +765,11 @@
       "breakout_tag": {
         "backtest_r": 0.024,
         "backtest_n": 1219,
-        "live_n": 6,
-        "live_summe_r": -2.75,
-        "erwartung_r": -0.056,
-        "gewicht": 0.77,
-        "ok": true
+        "live_n": 8,
+        "live_summe_r": -5.0,
+        "erwartung_r": -0.113,
+        "gewicht": 0.55,
+        "ok": false
       },
       "breakout_4h": {
         "backtest_r": -0.17,
@@ -835,11 +828,11 @@
       "breakout_tag_lauf": {
         "backtest_r": 0.162,
         "backtest_n": 471,
-        "live_n": 6,
-        "live_summe_r": -7.43,
-        "erwartung_r": -0.071,
-        "gewicht": 0.71,
-        "ok": true
+        "live_n": 8,
+        "live_summe_r": -9.47,
+        "erwartung_r": -0.121,
+        "gewicht": 0.51,
+        "ok": false
       },
       "trend_tag": {
         "backtest_r": 0.058,
@@ -889,16 +882,16 @@
         "gewicht": 0.977
       },
       "SETH": {
-        "n": 1,
-        "summe_r": -1.32,
-        "erwartung_r": -0.12,
-        "gewicht": 0.88
+        "n": 3,
+        "summe_r": -3.54,
+        "erwartung_r": -0.272,
+        "gewicht": 0.85
       },
       "SH": {
-        "n": 1,
-        "summe_r": -1.0,
-        "erwartung_r": -0.091,
-        "gewicht": 0.909
+        "n": 3,
+        "summe_r": -3.07,
+        "erwartung_r": -0.236,
+        "gewicht": 0.85
       },
       "TSLA": {
         "n": 7,
