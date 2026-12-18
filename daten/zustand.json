@@ -60,7 +60,7 @@
       "filter": "nein",
       "ausstieg": "nachziehen",
       "nachzieh_atr": 3.0,
-      "mfe_r": 0.15,
+      "mfe_r": 0.26,
       "mae_r": 0.0
     },
     "V": {
@@ -89,7 +89,9 @@
       "signal": "ja",
       "filter": "nein",
       "ausstieg": "nachziehen",
-      "nachzieh_atr": 3.0
+      "nachzieh_atr": 3.0,
+      "mfe_r": 0.06,
+      "mae_r": 0.0
     }
   },
   "gesehen": {
@@ -187,7 +189,8 @@
     "CVX|umkehr_tag|2026121705": "2026-12-18T05:42:36.721605+00:00",
     "XOM|umkehr_tag|2026121705": "2026-12-18T05:42:36.721605+00:00",
     "JPM|umkehr_tag|2026121705": "2026-12-18T05:42:36.721605+00:00",
-    "ADBE|umkehr_tag|2026121705": "2026-12-18T05:42:36.721605+00:00"
+    "ADBE|umkehr_tag|2026121705": "2026-12-18T05:42:36.721605+00:00",
+    "LINK/USD|breakout_1h|2026121815": "2026-12-18T16:38:18.389795+00:00"
   },
   "tag": {
     "datum": "2026-12-18",
@@ -804,8 +807,8 @@
     }
   },
   "letzte_preise": {
-    "btc": 44951.701,
-    "spy": 722.18
+    "btc": 45520.232,
+    "spy": 726.9
   },
   "start_trade": "fertig",
   "abend": "2026-12-17",

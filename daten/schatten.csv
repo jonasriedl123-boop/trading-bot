@@ -210,3 +210,4 @@ id,schluessel,symbol,strategie,zeit,kerze_t,einstieg,stop,ziel,zeit_kerzen,warum
 209,CVX|umkehr_tag|2026121705,CVX,umkehr_tag,2026-12-18T05:42:36.721605+00:00,2026-12-17T05:00:00+00:00,196.69,192.122979,203.540532,5,Markt-Filter,offen,,,,nein
 210,XOM|umkehr_tag|2026121705,XOM,umkehr_tag,2026-12-18T05:42:36.721605+00:00,2026-12-17T05:00:00+00:00,150.11,146.465916,155.576126,5,Markt-Filter,offen,,,,nein
 211,JPM|umkehr_tag|2026121705,JPM,umkehr_tag,2026-12-18T05:42:36.721605+00:00,2026-12-17T05:00:00+00:00,300.86,293.314728,312.177908,5,Markt-Filter,offen,,,,nein
+212,LINK/USD|breakout_1h|2026121815,LINK/USD,breakout_1h,2026-12-18T16:38:18.389795+00:00,2026-12-18T15:00:00+00:00,7.775,7.610053,8.104894,6,Markt-Filter,offen,,,,nein
