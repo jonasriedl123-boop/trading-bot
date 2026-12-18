@@ -3,6 +3,10 @@
 Der Bot schreibt hier jeden Einstieg und jeden fertigen Trade rein. Claude ergaenzt am Sonntag die Analyse.
 
 <!-- NEU -->
+## Einstieg MA trend_tag (Lern-Trade, halbes Risiko) | 18.12.2026 15:46
+0.092 zu 653,55 · Stop 627,74 · Ziel zieht nach · Trend +72%/Jahr, Gleichmaessig R2 0.72, Tempo ja Gleichm. ja Ebenen ja Abstand ja · Markt-Filter AB · RSI 46.2 · ATR 1.98 % · KI keine
+
+
 ## #12 SH breakout_tag_lauf (Lern-Trade) | 17.12.2026 17:42 | -1.00R (-2.45 $)
 Einstieg 36,01 · Stop 34,80 · Ziel zieht nach · Ausstieg 34,79 (Stop) · MFE 0.08R · MAE -0.94R · KI keine
 Warum rein: Schluss 36.05 vs 55-Tage-Hoch 35.93, SMA200 33.79

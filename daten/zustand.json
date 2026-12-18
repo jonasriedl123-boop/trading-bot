@@ -32,6 +32,34 @@
       "mfe_r": 2.12,
       "mae_r": -0.12,
       "vormerken_fehler": "2026-12-17"
+    },
+    "MA": {
+      "symbol": "MA",
+      "strategie": "trend_tag",
+      "lern": true,
+      "art": "tag",
+      "einstieg": 653.546,
+      "stop": 627.7384984120519,
+      "ziel": Infinity,
+      "menge": 0.092,
+      "zeit": "2026-12-18T14:46:34.286271+00:00",
+      "zeit_kerzen": 60,
+      "stop_order_id": "68af39e6-225f-4aeb-9a50-43c5ecfe4f19",
+      "bracket": false,
+      "bruchteil": true,
+      "trend": "AB",
+      "rsi": 46.2,
+      "atr_pct": 1.98,
+      "ki": "keine",
+      "news": "BMO Capital Adjusts Mastercard Price Target to $740 From $702",
+      "punkte": 0.8985,
+      "info": "Trend +72%/Jahr, Gleichmaessig R2 0.72, Tempo ja Gleichm. ja Ebenen ja Abstand ja",
+      "kerze_t": "2026-12-17T05:00:00+00:00",
+      "stop_start": 627.7384984120519,
+      "signal": "ja",
+      "filter": "nein",
+      "ausstieg": "nachziehen",
+      "nachzieh_atr": 3.0
     }
   },
   "gesehen": {
@@ -133,9 +161,10 @@
   },
   "tag": {
     "datum": "2026-12-18",
-    "einstiege": 0,
-    "lern": false,
-    "start_equity": 481.16
+    "einstiege": 1,
+    "lern": true,
+    "start_equity": 481.16,
+    "lern_n": 1
   },
   "woche": {
     "kw": "2026-W51",
@@ -745,8 +774,8 @@
     }
   },
   "letzte_preise": {
-    "btc": 44035.72,
-    "spy": 719.07
+    "btc": 45307.84,
+    "spy": 718.15
   },
   "start_trade": "fertig",
   "abend": "2026-12-17",
