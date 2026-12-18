@@ -197,11 +197,10 @@
     "SOL/USD|breakout_1h|2026121821": "2026-12-18T22:06:25.718611+00:00"
   },
   "tag": {
-    "datum": "2026-12-18",
-    "einstiege": 2,
-    "lern": true,
-    "start_equity": 481.16,
-    "lern_n": 2
+    "datum": "2026-12-19",
+    "einstiege": 0,
+    "lern": false,
+    "start_equity": 481.1
   },
   "woche": {
     "kw": "2026-W51",
@@ -811,7 +810,7 @@
     }
   },
   "letzte_preise": {
-    "btc": 45675.4,
+    "btc": 45668.71,
     "spy": 727.18
   },
   "start_trade": "fertig",
