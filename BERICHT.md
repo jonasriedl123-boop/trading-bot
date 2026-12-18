@@ -1,12 +1,12 @@
 # Bericht – Trading-Bot v3.5
 
-Stand: **18.12.2026 05:47** Wien · Paper-Konto · automatisch geschrieben
+Stand: **18.12.2026 06:42** Wien · Paper-Konto · automatisch geschrieben
 
 | | Wert |
 |---|---|
-| Konto | **482,54 $** (-3.5% seit Start 26.11.2026) |
+| Konto | **482,22 $** (-3.5% seit Start 26.11.2026) |
 | Ziel (+50 % in 1 Monat, sehr hoch) | 749,85 $ |
-| Bitcoin halten | -26.6% |
+| Bitcoin halten | -26.4% |
 | S&P 500 (SPY) halten | +0.3% |
 | Markt-Filter | Bitcoin über 200-Tage-Schnitt: False · SPY: False |
 | KI-Ampel | keine gültige |
@@ -28,7 +28,7 @@ GESAMT: 11 Trades · Treffer 18% · Schnitt -0.78R · Summe -8.6R · PF 0.20 · 
   breakout_tag_lauf: 2 Trades · Treffer 0% · Schnitt -1.16R · Summe -2.3R · PF 0.00 · -8.10 $
   ruecksetzer_4h: 5 Trades · Treffer 0% · Schnitt -1.10R · Summe -5.5R · PF 0.00 · -14.18 $
   umkehr_4h: 1 Trades · Treffer 100% · Schnitt +1.16R · Summe +1.2R · PF inf · +1.44 $
-Schatten-Trades (nicht genommen): 135 fertig, Summe -57.7R
+Schatten-Trades (nicht genommen): 139 fertig, Summe -62.0R
 ```
 
 ## Letzte Trades – Urteil
@@ -66,15 +66,15 @@ Erwartung = Backtest (zählt wie 30 Trades) + echte Signale live. Gewicht = Fakt
 
 | Wert | Strategie | Signal | Punkte | Info |
 |---|---|---|---|---|
-| MA | trend_tag | JA | 0.91 | Trend +72%/Jahr, Gleichmaessig R2 0.73, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
-| V | trend_tag | JA | 0.91 | Trend +75%/Jahr, Gleichmaessig R2 0.79, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
-| PG | trend_tag | JA | 0.91 | Trend +98%/Jahr, Gleichmaessig R2 0.91, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
-| BITI | breakout_tag | JA | 0.80 | Schluss 62.64 vs 55-Tage-Hoch 60.50, SMA200 46.06 |
-| BITI | breakout_tag_lauf | JA | 0.74 | Schluss 62.64 vs 55-Tage-Hoch 60.50, SMA200 46.06 |
-| MA | ruecksetzer_tag | nein | 0.74 | Trend ja Ruecklauf ja RSI ja Ausloeser nein |
-| LLY | trend_tag | nein | 0.74 | Trend +92%/Jahr, Gleichmaessig R2 0.64, Tempo ja Gleichm. ja Ebenen nein Abstand ja |
-| LLY | ruecksetzer_tag | nein | 0.72 | Trend ja Ruecklauf ja RSI ja Ausloeser nein |
-| KO | trend_tag | nein | 0.66 | Trend +38%/Jahr, Gleichmaessig R2 0.61, Tempo ja Gleichm. ja Ebenen nein Abstand ja |
-| AAPL | trend_tag | nein | 0.65 | Trend +42%/Jahr, Gleichmaessig R2 0.67, Tempo ja Gleichm. ja Ebenen nein Abstand ja |
+| MA | trend_tag | JA | 0.90 | Trend +72%/Jahr, Gleichmaessig R2 0.72, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
+| V | trend_tag | JA | 0.90 | Trend +75%/Jahr, Gleichmaessig R2 0.78, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
+| PG | trend_tag | JA | 0.83 | Trend +99%/Jahr, Gleichmaessig R2 0.91, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
+| AAPL | ruecksetzer_tag | JA | 0.81 | Trend ja Ruecklauf ja RSI ja Ausloeser ja |
+| MRK | ruecksetzer_tag | JA | 0.78 | Trend ja Ruecklauf ja RSI ja Ausloeser ja |
+| AMD | ruecksetzer_tag | JA | 0.76 | Trend ja Ruecklauf ja RSI ja Ausloeser ja |
+| MA | ruecksetzer_tag | nein | 0.73 | Trend ja Ruecklauf ja RSI ja Ausloeser nein |
+| V | ruecksetzer_tag | nein | 0.73 | Trend ja Ruecklauf ja RSI nein Ausloeser ja |
+| LLY | trend_tag | nein | 0.72 | Trend +92%/Jahr, Gleichmaessig R2 0.65, Tempo ja Gleichm. ja Ebenen nein Abstand ja |
+| LLY | ruecksetzer_tag | nein | 0.71 | Trend ja Ruecklauf ja RSI ja Ausloeser nein |
 
 _Ehrlich: Ein Urteil gibt es erst nach ca. 30 Trades. +50 % im Monat schaffen auch gute Bots praktisch nie – das Risiko wird dafür nicht erhöht._

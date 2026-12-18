@@ -326,3 +326,8 @@ zeit_wien,aktion,text
 2026-12-17 23:36,LERN,"kein echtes Signal mit passendem Markt-Filter -> heute lieber kein Lern-Trade"
 2026-12-18 01:55,SCHATTEN,"#199 ETH/USD breakout_1h (Pause bis 18.12. 05:42 (Verlustserie)): Stop -1.25R"
 2026-12-18 01:55,SCHATTEN,"#200 XRP/USD breakout_1h (Pause bis 18.12. 05:42 (Verlustserie)): Stop -1.29R"
+2026-12-18 06:42,NICHT,"Markt-Filter: 16 Signale -> Schatten (MA trend_tag, V trend_tag, PG trend_tag, AAPL ruecksetzer_tag, MRK ruecksetzer_tag, AVGO breakout_tag ...)"
+2026-12-18 06:42,SCHATTEN,"#178 SH breakout_tag_lauf (Strategie hat den Backtest nicht bestand): Stop -1.03R"
+2026-12-18 06:42,SCHATTEN,"#179 SH breakout_tag (Strategie hat den Backtest nicht bestand): Stop -1.04R"
+2026-12-18 06:42,SCHATTEN,"#180 SETH breakout_tag (schon drin): Stop -1.21R"
+2026-12-18 06:42,SCHATTEN,"#185 SETH breakout_tag_lauf (schon drin): Stop -1.01R"
