@@ -357,3 +357,7 @@ zeit_wien,aktion,text
 2026-12-19 07:10,NICHT,"Markt-Filter: 1 Signale -> Schatten (SOL breakout_1h)"
 2026-12-19 08:27,NICHT,"Markt-Filter: 1 Signale -> Schatten (DOGE breakout_1h)"
 2026-12-19 08:27,SCHATTEN,"#219 LINK/USD breakout_1h (Markt-Filter): Zeit -0.67R"
+2026-12-19 09:13,NICHT,"Markt-Filter: 5 Signale -> Schatten (ETH breakout_4h, SOL breakout_4h, XRP breakout_1h, XRP breakout_4h, DOGE breakout_4h)"
+2026-12-19 09:13,SCHATTEN,"#191 LINK/USD breakout_4h (Markt-Filter): Zeit +0.98R"
+2026-12-19 09:13,SCHATTEN,"#192 AVAX/USD breakout_4h (Markt-Filter): Zeit +1.21R"
+2026-12-19 09:13,SCHATTEN,"#220 XRP/USD breakout_1h (Markt-Filter): Zeit +0.19R"
