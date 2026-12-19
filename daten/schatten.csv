@@ -215,3 +215,4 @@ id,schluessel,symbol,strategie,zeit,kerze_t,einstieg,stop,ziel,zeit_kerzen,warum
 214,AVAX/USD|breakout_1h|2026121821,AVAX/USD,breakout_1h,2026-12-18T22:06:25.718611+00:00,2026-12-18T21:00:00+00:00,6.094,6.00375,6.274501,6,Markt-Filter,offen,,,,nein
 215,DOGE/USD|breakout_1h|2026121821,DOGE/USD,breakout_1h,2026-12-18T22:06:25.718611+00:00,2026-12-18T21:00:00+00:00,0.04762,0.046762,0.049337,6,Markt-Filter,offen,,,,nein
 216,SOL/USD|breakout_1h|2026121821,SOL/USD,breakout_1h,2026-12-18T22:06:25.718611+00:00,2026-12-18T21:00:00+00:00,57.5119,56.408494,59.718712,6,Markt-Filter,offen,,,,nein
+217,ETH/USD|breakout_4h|2026121820,ETH/USD,breakout_4h,2026-12-19T00:00:45.434803+00:00,2026-12-18T20:00:00+00:00,1516.06,1456.286423,1635.607155,12,Markt-Filter,offen,,,,nein
