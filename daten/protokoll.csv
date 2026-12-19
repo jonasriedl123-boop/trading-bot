@@ -349,3 +349,6 @@ zeit_wien,aktion,text
 2026-12-19 03:43,SCHATTEN,"#215 DOGE/USD breakout_1h (Markt-Filter): Ziel +1.72R"
 2026-12-19 03:43,SCHATTEN,"#216 SOL/USD breakout_1h (Markt-Filter): Ziel +1.73R"
 2026-12-19 03:43,SCHATTEN,"#218 BTC/USD breakout_1h (Markt-Filter): Stop -1.30R"
+2026-12-19 05:40,NICHT,"Markt-Filter: 5 Signale -> Schatten (AVAX breakout_4h, ETH breakout_4h, SOL breakout_4h, DOGE breakout_4h, BTC breakout_4h)"
+2026-12-19 05:40,SCHATTEN,"#213 ETH/USD breakout_1h (Markt-Filter): Zeit +0.81R"
+2026-12-19 05:40,SCHATTEN,"#214 AVAX/USD breakout_1h (Markt-Filter): Zeit +0.01R"
