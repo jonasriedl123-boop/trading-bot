@@ -352,3 +352,5 @@ zeit_wien,aktion,text
 2026-12-19 05:40,NICHT,"Markt-Filter: 5 Signale -> Schatten (AVAX breakout_4h, ETH breakout_4h, SOL breakout_4h, DOGE breakout_4h, BTC breakout_4h)"
 2026-12-19 05:40,SCHATTEN,"#213 ETH/USD breakout_1h (Markt-Filter): Zeit +0.81R"
 2026-12-19 05:40,SCHATTEN,"#214 AVAX/USD breakout_1h (Markt-Filter): Zeit +0.01R"
+2026-12-19 06:37,NICHT,"Markt-Filter: 14 Signale -> Schatten (V trend_tag, MA trend_tag, PG trend_tag, MA ruecksetzer_tag, AAPL ruecksetzer_tag, KO ruecksetzer_tag ...)"
+2026-12-19 06:37,SCHATTEN,"#189 BAC umkehr_tag (Markt-Filter): Ziel +1.46R"
