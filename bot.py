@@ -368,6 +368,15 @@ def gruppe_von(sym, cfg):
     return "aktien"
 
 
+def branche_voll(sym, positionen, cfg):
+    """v3.6: hoechstens max_pro_branche offene Positionen pro Branche (V + MA, SH + PSQ ... laufen zusammen).
+    Gibt den Namen der vollen Branche zurueck, sonst None."""
+    for name, werte in (cfg.get("branchen") or {}).items():
+        if sym in werte and sum(1 for p in positionen if p in werte) >= int(cfg.get("max_pro_branche", 1)):
+            return name
+    return None
+
+
 def filter_ok(sym, cfg, filt):
     g = gruppe_von(sym, cfg)
     return {"krypto": filt["btc"] is True, "aktien": filt["spy"] is True, "neutral": True,
@@ -1033,6 +1042,9 @@ def _lauf(z, cfg, now, nur_pruefen):
             return "max. Krypto-Positionen (Krypto faellt meist gemeinsam)"
         if sym in cfg.get("gesperrte_werte", []) or sym in ((amp or {}).get("gesperrt") or []):
             return "Wert gesperrt"
+        voll = branche_voll(sym, z["positionen"], cfg)
+        if voll:
+            return f"max. {cfg.get('max_pro_branche', 1)} pro Branche ({voll})"
         sw = z.get("sperre_wert", {}).get(sym)
         if sw and zeit(sw) > now:
             return "2 Std. Pause nach Verlust"

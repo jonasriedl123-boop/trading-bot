@@ -29,6 +29,8 @@
 | 09.12.2026 | v3.3: Schatten pro Wert + Strategie nur 1× offen; 51 alte doppelte als `doppelt` markiert (zählen nicht) | – | PG 16×, MA 11×, V 9× gleichzeitig offen → Statistik verzerrt |
 | 17.12.2026 | **v3.4 (Fehler-Fix, Strategie gleich)**: Aktien-Stop nur bei offener Börse nachziehen; Stop, der gerade storniert wird, nicht nochmal löschen; Fehler bei einem Wert stoppt nicht mehr den ganzen Lauf | Absturz → überspringen | 12.–14.12. ist jeder Lauf abgestürzt („order pending cancel“ beim BITI-Stop, Börse zu) → Bot war das ganze Wochenende aus, auch für Krypto. Am 17.12. nochmal um 07:56. |
 | 17.12.2026 | **v3.5 (Wunsch Jonas)**: Lern-Trades bis 4×/Tag (10/14/18/21 Uhr), max. 3 offen, auch gegen den Markt-Filter und während der Verlust-Pause; weiter nur volle Signale + halbes Risiko | 3×/Tag, nur mit Filter → 4×/Tag ohne Filter | Bot hat seit 09.12. kaum gehandelt, Test soll weitergehen. Achtung: Schatten gegen den Filter waren −22R → genau beobachten. |
+| 21.12.2026 | **v3.6 (Analyse + Wunsch Jonas)**: breakout_tag, breakout_tag_lauf, breakout_4h, trend_tag → `nur_schatten` | echt/Lern → nur Schatten | Schatten seit 26.11.: diese 4 = 54 Trades, 6 Treffer, −47R (breakout_tag 20 Trades Ø −0,76R → Lern-Regel „≥15 Trades, < −0,3R“; breakout_tag_lauf hat dieselbe Einstiegs-Regel; trend_tag 0 von 11). Echt: SETH, SH, TSLA, MA, V = alle Kauf-am-Hoch. Umkehr/Rücksetzer Tag: Ø −0,26R bis +1,6R. Ausnahme zur 1-pro-Woche-Regel, weil Jonas es ausdrücklich will. |
+| 21.12.2026 | v3.6: `max_pro_branche` 1 + `branchen` (neu, Code in `branche_voll`) | – → max. 1 Position pro Branche | V + MA am 18.12. gleichzeitig gekauft = gleiche Wette (beide Bezahl-Firmen). |
 
 ## Lektionen
 - 01.12.: Lern-Trades auf „fast“-Signale gegen den Trend = Rauschen handeln. Markt-Filter hat 20 schlechte Signale (−13,1R) richtig gesperrt.
@@ -37,7 +39,17 @@
 - 09.12.: Gewinne wurden wieder hergegeben (2 Trades > +1R endeten im Stop) → Gewinn sichern.
 - 09.12.: Aktien-Stops schützen nicht vor Lücken über Nacht/Wochenende (TSLA).
 - 09.12.: Sonntags-Lernen und KI-Ampel liefen seit 26.11. nicht (keine Wochen-Rückblicke, Ampel abgelaufen).
+- 21.12.: In einem Markt ohne klaren Trend (BTC −24 %, SPY seitwärts) scheitern Ausbrüche: Kauf am Hoch = Stop. Rücksetzer/Umkehr halten sich besser.
+- 21.12.: Markt-Filter allein hilft bei Aktien nicht (Schatten mit Filter Ø −1,29R, ohne Ø −0,78R) – das Problem ist die Strategie, nicht der Filter.
+- 21.12.: Stop-Ausstiege kosten im Schnitt −1,23R statt −1R (Lücken über Nacht/Wochenende, TSLA, SETH).
 _(Claude trägt jeden Sonntag ein, was die Trades gezeigt haben)_
 
 ## Wochen-Rückblicke
 _(neueste oben)_
+
+### 14.–20.12.2026 (nachgeholt am 21.12., Sonntags-Lauf hat nichts eingetragen)
+- Konto 480,92 $ (−3,8 % seit 26.11.; BTC halten −24 %, SPY +1,5 %)
+- Echte Trades: SETH −1,32R, SH −1,00R (beide Stop), neu offen: MA, V (trend_tag, Lern), BITI weiter offen (+10 %)
+- Gesamt 11 Trades, 18 % Treffer, −24 $. Schatten 154 Trades −57,8R, davon Kauf-am-Hoch-Strategien −47R
+- Letzte Tage (17.–20.12.) Schatten Ø +0,28R → Markt wird ruhiger
+- Änderung: v3.6 (siehe oben). Prüfen nächsten Sonntag: macht der Bot noch genug Lern-Trades? Wenn Ausbrüche in den Schatten wieder klar Plus machen (≥ 15 Trades Ø > +0,2R) → wieder freischalten.

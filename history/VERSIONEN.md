@@ -11,3 +11,4 @@ Wird es schlechter → `python3 lernen.py zurueck history/<datei>`.
 | 2026-12-09 | config-2026-12-09-0832.json | v3.3 vor Umbau: TSLA sperren, BITI/SETH freigeben, Gewinn sichern ab +1R, Schatten nicht doppelt (Wunsch Jonas 09.12.) |
 | 2026-12-17 | config-2026-12-17-2156.json | vor v3.4: nur Code-Fix (Stop-Absturz 'order pending cancel'), Strategie gleich |
 | 2026-12-17 | config-2026-12-17-2217.json | vor v3.5: mehr Lern-Trades (Wunsch Jonas 17.12.) |
+| 2026-12-20 | config-2026-12-20-2323.json | vor v3.6: Kauf-am-Hoch-Strategien nur Schatten, max 1 pro Branche (Analyse 21.12.) |

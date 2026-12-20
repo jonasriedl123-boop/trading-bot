@@ -374,6 +374,19 @@ def test_max_krypto_positionen():
     assert "max. Krypto-Positionen" in bot.SCHATTEN.read_text()
 
 
+def test_max_pro_branche():
+    """v3.6: V offen -> kein MA (gleiche Wette). Andere Branche oder leere Liste -> frei. Alle Branchen-Werte sind bekannt."""
+    cfg = json.loads(bot.CONFIG.read_text())
+    assert bot.branche_voll("MA", {"V": {}}, cfg) == "zahlung"
+    assert bot.branche_voll("PSQ", {"SH": {}, "BTC/USD": {}}, cfg) == "index_invers"
+    assert bot.branche_voll("JPM", {"V": {}}, cfg) is None
+    assert bot.branche_voll("MA", {}, cfg) is None
+    assert bot.branche_voll("GLD", {"V": {}, "MA": {}}, cfg) is None
+    bekannt = set(cfg["aktien"]) | set(cfg["invers_aktien"]) | set(cfg["invers_krypto"]) | set(cfg["neutral"])
+    for name, werte in cfg["branchen"].items():
+        assert set(werte) <= bekannt, (name, set(werte) - bekannt)
+
+
 def test_ganzes_stueck_ohne_bruchteile():
     """v3.3: BITI hat keine Bruchteile -> 1 ganzes Stueck, solange das Risiko unter HART risiko_max bleibt."""
     fake = FakeAlpaca()

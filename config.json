@@ -1,6 +1,6 @@
 {
-  "_info": "v3.2 (01.12.2026): ausstieg nachziehen = Stop folgt dem Kurs nach oben (nachzieh_atr x ATR unter dem Hoch seit Kauf), kein festes Ziel. wie = gleiche Einstiegs-Regel wie eine andere Strategie. Noten (noten.py): Backtest + echte Signale bestimmen Vorrang, Erwartung unter -0,10R = pausiert. lern_nur_echte_signale = Lern-Trades nur mit vollem Signal + passendem Markt-Filter. max_lern_positionen = so viele Lern-Trades gleichzeitig, Rest bleibt frei fuer normale Trades. max_krypto_positionen = Krypto faellt meist gemeinsam (29.11.: BTC, ETH, SOL gleichzeitig im Stop). nur_schatten = Strategien, die nie echt gehandelt werden, nur als Schatten-Trades (breakout_1h: Gebuehren zu hoch, Wunsch Jonas 26.11.). freigegeben = Strategien, die Claude am Sonntag trotz Backtest freischaltet (Jonas hat zugestimmt, anfangs risiko_normal 0.005). lern_zeiten_wien = bis zu 1 Lern-Trade pro Uhrzeit, solange heute kein normaler Trade war. Einstellungen v3. ntfy-Kanal steht NUR im GitHub-Secret NTFY_TOPIC (Repo ist oeffentlich). Das Sonntags-Lernen darf max. 1 Wert pro Woche aendern (vorher Kopie in history/). Harte Grenzen stehen in bot.py (HART) und gelten immer. v3.3 (09.12.2026, Wunsch Jonas): freigegeben_werte = Werte, die trotz nicht bestandenem Backtest/Note echt gehandelt werden (BITI/SETH: inverse ETFs, Schatten im Plus). gewinn_sichern_r = ab so viel R im Plus wandert der Stop auf den Einstieg (+Gebuehr). TSLA gesperrt (0 von 10 Schatten gewonnen).",
-  "version": "v3.5",
+  "_info": "v3.2 (01.12.2026): ausstieg nachziehen = Stop folgt dem Kurs nach oben (nachzieh_atr x ATR unter dem Hoch seit Kauf), kein festes Ziel. wie = gleiche Einstiegs-Regel wie eine andere Strategie. Noten (noten.py): Backtest + echte Signale bestimmen Vorrang, Erwartung unter -0,10R = pausiert. lern_nur_echte_signale = Lern-Trades nur mit vollem Signal + passendem Markt-Filter. max_lern_positionen = so viele Lern-Trades gleichzeitig, Rest bleibt frei fuer normale Trades. max_krypto_positionen = Krypto faellt meist gemeinsam (29.11.: BTC, ETH, SOL gleichzeitig im Stop). nur_schatten = Strategien, die nie echt gehandelt werden, nur als Schatten-Trades (breakout_1h: Gebuehren zu hoch, Wunsch Jonas 26.11.). freigegeben = Strategien, die Claude am Sonntag trotz Backtest freischaltet (Jonas hat zugestimmt, anfangs risiko_normal 0.005). lern_zeiten_wien = bis zu 1 Lern-Trade pro Uhrzeit, solange heute kein normaler Trade war. Einstellungen v3. ntfy-Kanal steht NUR im GitHub-Secret NTFY_TOPIC (Repo ist oeffentlich). Das Sonntags-Lernen darf max. 1 Wert pro Woche aendern (vorher Kopie in history/). Harte Grenzen stehen in bot.py (HART) und gelten immer. v3.3 (09.12.2026, Wunsch Jonas): freigegeben_werte = Werte, die trotz nicht bestandenem Backtest/Note echt gehandelt werden (BITI/SETH: inverse ETFs, Schatten im Plus). gewinn_sichern_r = ab so viel R im Plus wandert der Stop auf den Einstieg (+Gebuehr). TSLA gesperrt (0 von 10 Schatten gewonnen). v3.6 (21.12.2026, Analyse + Wunsch Jonas): Kauf-am-Hoch-Strategien (breakout_tag, breakout_tag_lauf, breakout_4h, trend_tag) nur noch Schatten - 54 Schatten seit 26.11. = -47R, 6 Treffer, Markt laeuft seitwaerts/fallend, Ausbrueche scheitern. max_pro_branche = hoechstens 1 offene Position pro Gruppe in branchen (z. B. V + MA = gleiche Wette).",
+  "version": "v3.6",
   "risiko_normal": 0.01,
   "risiko_lern": 0.005,
   "risiko_max_abstimmung": 0.015,
@@ -12,7 +12,14 @@
   "max_krypto_positionen": 2,
   "lern_zeiten_wien": [10, 14, 18, 21],
   "freigegeben": [],
-  "nur_schatten": ["breakout_1h"],
+  "nur_schatten": ["breakout_1h", "breakout_tag", "breakout_tag_lauf", "breakout_4h", "trend_tag"],
+  "max_pro_branche": 1,
+  "branchen": {
+    "zahlung": ["V", "MA"], "banken": ["JPM", "BAC"], "oel": ["XOM", "CVX"], "chips": ["NVDA", "AMD", "AVGO"],
+    "software": ["MSFT", "CRM", "ORCL", "ADBE"], "internet": ["META", "GOOGL", "AMZN", "NFLX"],
+    "pharma": ["LLY", "JNJ", "MRK", "UNH"], "getraenke": ["KO", "PEP"], "handel": ["WMT", "COST", "HD"],
+    "index": ["SPY", "QQQ", "IWM"], "index_invers": ["SH", "PSQ"], "krypto_invers": ["BITI", "SETH"]
+  },
   "max_anteil_pro_position": 0.5,
   "gebuehr_krypto": 0.0025,
   "slippage_aktie": 0.0005,

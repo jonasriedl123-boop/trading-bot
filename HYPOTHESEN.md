@@ -11,3 +11,4 @@ Max. 1 Änderung pro Woche. Stimmt es nicht → zurückdrehen (`python3 lernen.p
 | 01.12.2026 | Wenn Strategien nach Noten (Backtest + live) Vorrang bekommen, ist der Live-Schnitt aller Trades nach 30 Trades > 0R | `noten.py` neu | 30 Trades | offen |
 | 09.12.2026 | Wenn BITI/SETH bei fallendem Bitcoin echt gehandelt werden, sind sie nach 10 Trades im Schnitt > 0R | `freigegeben_werte` BITI, SETH | 10 Trades | offen |
 | 09.12.2026 | Wenn der Stop ab +1R auf den Einstieg geht, gibt es weniger Trades, die erst im Plus und dann ≤ −1R enden | `gewinn_sichern_r` 1.0 | 20 Trades | offen |
+| 21.12.2026 | Wenn Kauf-am-Hoch-Strategien (breakout_tag, breakout_tag_lauf, breakout_4h, trend_tag) nur Schatten sind, ist der Schnitt der echten Trades nach 15 Trades > −0,3R (bisher −0,78R). Zurück, wenn die Ausbruchs-Schatten nach 15 neuen Ø > +0,2R machen | `nur_schatten` + 4 Strategien, `max_pro_branche` 1 | 15 Trades | offen |
