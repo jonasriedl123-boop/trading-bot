@@ -1,12 +1,12 @@
 # Bericht – Trading-Bot v3.6
 
-Stand: **21.12.2026 23:40** Wien · Paper-Konto · automatisch geschrieben
+Stand: **22.12.2026 00:37** Wien · Paper-Konto · automatisch geschrieben
 
 | | Wert |
 |---|---|
-| Konto | **483,07 $** (-3.4% seit Start 26.11.2026) |
+| Konto | **483,45 $** (-3.3% seit Start 26.11.2026) |
 | Ziel (+50 % in 1 Monat, sehr hoch) | 749,85 $ |
-| Bitcoin halten | -25.9% |
+| Bitcoin halten | -26.2% |
 | S&P 500 (SPY) halten | +2.1% |
 | Markt-Filter | Bitcoin über 200-Tage-Schnitt: False · SPY: False |
 | KI-Ampel | keine gültige |
