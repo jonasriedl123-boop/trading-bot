@@ -382,3 +382,6 @@ zeit_wien,aktion,text
 2026-12-21 05:33,SCHATTEN,"#222 DOGE/USD breakout_4h (Markt-Filter): Zeit -0.79R"
 2026-12-21 05:33,SCHATTEN,"#223 BTC/USD breakout_4h (Markt-Filter): Zeit -0.98R"
 2026-12-21 10:57,LERN,"schon 3 Lern-Trades offen -> Platz bleibt fuer normale Trades"
+2026-12-21 22:40,STOP,"MA: Stop fuer den naechsten Handelstag vorgemerkt (627,74)"
+2026-12-21 22:40,STOP,"V: Stop fuer den naechsten Handelstag vorgemerkt (413,25)"
+2026-12-21 22:40,LERN,"schon 3 Lern-Trades offen -> Platz bleibt fuer normale Trades"
