@@ -386,3 +386,4 @@ zeit_wien,aktion,text
 2026-12-21 22:40,STOP,"V: Stop fuer den naechsten Handelstag vorgemerkt (413,25)"
 2026-12-21 22:40,LERN,"schon 3 Lern-Trades offen -> Platz bleibt fuer normale Trades"
 2026-12-22 01:10,NICHT,"Markt-Filter: 1 Signale -> Schatten (SOL ruecksetzer_4h)"
+2026-12-22 05:51,NICHT,"Markt-Filter: 2 Signale -> Schatten (BTC ruecksetzer_4h, ETH ruecksetzer_4h)"
