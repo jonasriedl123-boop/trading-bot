@@ -397,3 +397,8 @@ zeit_wien,aktion,text
 2026-12-22 10:50,LERN,"schon 3 Lern-Trades offen -> Platz bleibt fuer normale Trades"
 2026-12-22 21:43,NICHT,"Markt-Filter: 3 Signale -> Schatten (ETH ruecksetzer_4h, SOL ruecksetzer_4h, DOGE breakout_1h)"
 2026-12-22 21:43,LERN,"schon 3 Lern-Trades offen -> Platz bleibt fuer normale Trades"
+2026-12-22 22:37,STOP,"MA: Stop fuer den naechsten Handelstag vorgemerkt (627,74)"
+2026-12-22 22:37,STOP,"V: Stop fuer den naechsten Handelstag vorgemerkt (413,25)"
+2026-12-22 22:37,NICHT,"Markt-Filter: 6 Signale -> Schatten (BTC breakout_1h, DOGE breakout_1h, SOL breakout_1h, LINK breakout_1h, XRP breakout_1h, ETH breakout_1h)"
+2026-12-22 22:37,LERN,"schon 3 Lern-Trades offen -> Platz bleibt fuer normale Trades"
+2026-12-22 22:37,SCHATTEN,"#242 DOGE/USD breakout_1h (Markt-Filter): Stop -1.99R"
