@@ -395,3 +395,5 @@ zeit_wien,aktion,text
 2026-12-22 09:06,SCHATTEN,"#237 SOL/USD ruecksetzer_4h (Markt-Filter): Stop -1.20R"
 2026-12-22 09:06,SCHATTEN,"#239 ETH/USD ruecksetzer_4h (Markt-Filter): Stop -1.18R"
 2026-12-22 10:50,LERN,"schon 3 Lern-Trades offen -> Platz bleibt fuer normale Trades"
+2026-12-22 21:43,NICHT,"Markt-Filter: 3 Signale -> Schatten (ETH ruecksetzer_4h, SOL ruecksetzer_4h, DOGE breakout_1h)"
+2026-12-22 21:43,LERN,"schon 3 Lern-Trades offen -> Platz bleibt fuer normale Trades"
