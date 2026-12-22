@@ -1,12 +1,12 @@
 # Bericht – Trading-Bot v3.6
 
-Stand: **22.12.2026 12:43** Wien · Paper-Konto · automatisch geschrieben
+Stand: **22.12.2026 13:55** Wien · Paper-Konto · automatisch geschrieben
 
 | | Wert |
 |---|---|
-| Konto | **483,25 $** (-3.3% seit Start 26.11.2026) |
+| Konto | **484,00 $** (-3.2% seit Start 26.11.2026) |
 | Ziel (+50 % in 1 Monat, sehr hoch) | 749,85 $ |
-| Bitcoin halten | -25.2% |
+| Bitcoin halten | -25.7% |
 | S&P 500 (SPY) halten | +2.1% |
 | Markt-Filter | Bitcoin über 200-Tage-Schnitt: False · SPY: False |
 | KI-Ampel | keine gültige |
@@ -76,7 +76,7 @@ Erwartung = Backtest (zählt wie 30 Trades) + echte Signale live. Gewicht = Fakt
 | LLY | trend_tag | nein | 0.71 | Trend +92%/Jahr, Gleichmaessig R2 0.64, Tempo ja Gleichm. ja Ebenen nein Abstand ja |
 | CVX | ruecksetzer_tag | JA | 0.71 | Trend ja Ruecklauf ja RSI ja Ausloeser ja |
 | LLY | ruecksetzer_tag | nein | 0.70 | Trend ja Ruecklauf ja RSI ja Ausloeser nein |
+| AVAX/USD | umkehr_4h | nein | 0.65 | ueberverkauft ja unter Tief ja zurueck nein |
 | AMZN | ruecksetzer_tag | nein | 0.63 | Trend ja Ruecklauf ja RSI nein Ausloeser ja |
-| KO | ruecksetzer_tag | nein | 0.62 | Trend ja Ruecklauf ja RSI ja Ausloeser nein |
 
 _Ehrlich: Ein Urteil gibt es erst nach ca. 30 Trades. +50 % im Monat schaffen auch gute Bots praktisch nie – das Risiko wird dafür nicht erhöht._
