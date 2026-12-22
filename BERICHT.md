@@ -1,12 +1,12 @@
 # Bericht – Trading-Bot v3.6
 
-Stand: **22.12.2026 05:51** Wien · Paper-Konto · automatisch geschrieben
+Stand: **22.12.2026 06:49** Wien · Paper-Konto · automatisch geschrieben
 
 | | Wert |
 |---|---|
-| Konto | **481,91 $** (-3.6% seit Start 26.11.2026) |
+| Konto | **483,32 $** (-3.3% seit Start 26.11.2026) |
 | Ziel (+50 % in 1 Monat, sehr hoch) | 749,85 $ |
-| Bitcoin halten | -25.0% |
+| Bitcoin halten | -26.2% |
 | S&P 500 (SPY) halten | +2.1% |
 | Markt-Filter | Bitcoin über 200-Tage-Schnitt: False · SPY: False |
 | KI-Ampel | keine gültige |
@@ -30,7 +30,7 @@ GESAMT: 11 Trades · Treffer 18% · Schnitt -0.78R · Summe -8.6R · PF 0.20 · 
   breakout_tag_lauf: 2 Trades · Treffer 0% · Schnitt -1.16R · Summe -2.3R · PF 0.00 · -8.10 $
   ruecksetzer_4h: 5 Trades · Treffer 0% · Schnitt -1.10R · Summe -5.5R · PF 0.00 · -14.18 $
   umkehr_4h: 1 Trades · Treffer 100% · Schnitt +1.16R · Summe +1.2R · PF inf · +1.44 $
-Schatten-Trades (nicht genommen): 159 fertig, Summe -60.9R
+Schatten-Trades (nicht genommen): 163 fertig, Summe -56.0R
 ```
 
 ## Letzte Trades – Urteil
@@ -68,15 +68,15 @@ Erwartung = Backtest (zählt wie 30 Trades) + echte Signale live. Gewicht = Fakt
 
 | Wert | Strategie | Signal | Punkte | Info |
 |---|---|---|---|---|
-| V | trend_tag | JA | 1.02 | Trend +74%/Jahr, Gleichmaessig R2 0.78, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
-| MA | trend_tag | JA | 1.00 | Trend +71%/Jahr, Gleichmaessig R2 0.72, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
-| MA | ruecksetzer_tag | JA | 0.98 | Trend ja Ruecklauf ja RSI ja Ausloeser ja |
-| PG | trend_tag | JA | 0.96 | Trend +100%/Jahr, Gleichmaessig R2 0.91, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
-| AAPL | ruecksetzer_tag | JA | 0.90 | Trend ja Ruecklauf ja RSI ja Ausloeser ja |
-| KO | ruecksetzer_tag | JA | 0.89 | Trend ja Ruecklauf ja RSI ja Ausloeser ja |
-| COST | ruecksetzer_tag | JA | 0.86 | Trend ja Ruecklauf ja RSI ja Ausloeser ja |
-| V | ruecksetzer_tag | nein | 0.85 | Trend ja Ruecklauf ja RSI nein Ausloeser ja |
-| WMT | ruecksetzer_tag | JA | 0.83 | Trend ja Ruecklauf ja RSI ja Ausloeser ja |
-| CVX | ruecksetzer_tag | JA | 0.82 | Trend ja Ruecklauf ja RSI ja Ausloeser ja |
+| MA | trend_tag | JA | 0.91 | Trend +71%/Jahr, Gleichmaessig R2 0.72, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
+| V | trend_tag | JA | 0.90 | Trend +75%/Jahr, Gleichmaessig R2 0.78, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
+| PG | trend_tag | JA | 0.82 | Trend +100%/Jahr, Gleichmaessig R2 0.91, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
+| AAPL | ruecksetzer_tag | JA | 0.79 | Trend ja Ruecklauf ja RSI ja Ausloeser ja |
+| V | ruecksetzer_tag | nein | 0.73 | Trend ja Ruecklauf ja RSI nein Ausloeser ja |
+| LLY | trend_tag | nein | 0.71 | Trend +92%/Jahr, Gleichmaessig R2 0.64, Tempo ja Gleichm. ja Ebenen nein Abstand ja |
+| CVX | ruecksetzer_tag | JA | 0.71 | Trend ja Ruecklauf ja RSI ja Ausloeser ja |
+| LLY | ruecksetzer_tag | nein | 0.70 | Trend ja Ruecklauf ja RSI ja Ausloeser nein |
+| AMZN | ruecksetzer_tag | nein | 0.63 | Trend ja Ruecklauf ja RSI nein Ausloeser ja |
+| KO | ruecksetzer_tag | nein | 0.62 | Trend ja Ruecklauf ja RSI ja Ausloeser nein |
 
 _Ehrlich: Ein Urteil gibt es erst nach ca. 30 Trades. +50 % im Monat schaffen auch gute Bots praktisch nie – das Risiko wird dafür nicht erhöht._
