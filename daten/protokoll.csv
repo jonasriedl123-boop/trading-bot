@@ -410,3 +410,6 @@ zeit_wien,aktion,text
 2026-12-23 00:37,NICHT,"Markt-Filter: 7 Signale -> Schatten (BTC breakout_1h, DOGE breakout_1h, ETH breakout_1h, LINK breakout_1h, SOL breakout_1h, XRP breakout_1h ...)"
 2026-12-23 00:37,SCHATTEN,"#248 DOGE/USD breakout_1h (Markt-Filter): Stop -1.26R"
 2026-12-23 00:37,SCHATTEN,"#249 AVAX/USD breakout_1h (Markt-Filter): Ziel +1.68R"
+2026-12-23 01:59,NICHT,"Markt-Filter: 4 Signale -> Schatten (DOGE breakout_4h, LINK ruecksetzer_4h, XRP ruecksetzer_4h, BTC breakout_4h)"
+2026-12-23 01:59,SCHATTEN,"#238 BTC/USD ruecksetzer_4h (Markt-Filter): Ziel +1.78R"
+2026-12-23 01:59,SCHATTEN,"#241 SOL/USD ruecksetzer_4h (Markt-Filter): Stop -1.33R"
