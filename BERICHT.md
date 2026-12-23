@@ -1,12 +1,12 @@
 # Bericht – Trading-Bot v3.6
 
-Stand: **23.12.2026 15:29** Wien · Paper-Konto · automatisch geschrieben
+Stand: **23.12.2026 16:23** Wien · Paper-Konto · automatisch geschrieben
 
 | | Wert |
 |---|---|
-| Konto | **481,09 $** (-3.8% seit Start 26.11.2026) |
+| Konto | **481,11 $** (-3.8% seit Start 26.11.2026) |
 | Ziel (+50 % in 1 Monat, sehr hoch) | 749,85 $ |
-| Bitcoin halten | -23.2% |
+| Bitcoin halten | -24.1% |
 | S&P 500 (SPY) halten | +1.7% |
 | Markt-Filter | Bitcoin über 200-Tage-Schnitt: False · SPY: False |
 | KI-Ampel | keine gültige |
@@ -16,18 +16,18 @@ Stand: **23.12.2026 15:29** Wien · Paper-Konto · automatisch geschrieben
 
 | Wert | Strategie | Einstieg | Stop | Ziel | seit |
 |---|---|---|---|---|---|
-| BITI | breakout_tag_lauf (Lern) | 54,39 | 56,69 | zieht nach | 09.12. 15:57 |
-| MA | trend_tag (Lern) | 653,55 | 627,74 | zieht nach | 18.12. 15:46 |
-| V | trend_tag (Lern) | 430,06 | 413,25 | zieht nach | 18.12. 16:39 |
+| MA | trend_tag (Lern) | 653,55 | 632,83 | zieht nach | 18.12. 15:46 |
+| V | trend_tag (Lern) | 430,06 | 415,07 | zieht nach | 18.12. 16:39 |
+| COST | ruecksetzer_tag (Lern) | 1.049 | 1.026 | 1.096 | 23.12. 16:23 |
 
 ## Trades
 ```
-GESAMT: 11 Trades · Treffer 18% · Schnitt -0.78R · Summe -8.6R · PF 0.20 · -24.08 $
+GESAMT: 12 Trades · Treffer 25% · Schnitt -0.67R · Summe -8.1R · PF 0.24 · -21.86 $
   normal: 1 Trades · Treffer 0% · Schnitt -1.32R · Summe -1.3R · PF 0.00 · -5.65 $
-  Lern-Trades: 10 Trades · Treffer 20% · Schnitt -0.72R · Summe -7.2R · PF 0.23 · -18.43 $
+  Lern-Trades: 11 Trades · Treffer 27% · Schnitt -0.62R · Summe -6.8R · PF 0.28 · -16.21 $
   breakout_1h: 1 Trades · Treffer 0% · Schnitt -1.23R · Summe -1.2R · PF 0.00 · -1.64 $
   breakout_tag: 2 Trades · Treffer 50% · Schnitt -0.35R · Summe -0.7R · PF 0.58 · -1.60 $
-  breakout_tag_lauf: 2 Trades · Treffer 0% · Schnitt -1.16R · Summe -2.3R · PF 0.00 · -8.10 $
+  breakout_tag_lauf: 3 Trades · Treffer 33% · Schnitt -0.62R · Summe -1.9R · PF 0.20 · -5.88 $
   ruecksetzer_4h: 5 Trades · Treffer 0% · Schnitt -1.10R · Summe -5.5R · PF 0.00 · -14.18 $
   umkehr_4h: 1 Trades · Treffer 100% · Schnitt +1.16R · Summe +1.2R · PF inf · +1.44 $
 Schatten-Trades (nicht genommen): 182 fertig, Summe -62.6R
@@ -37,6 +37,7 @@ Schatten-Trades (nicht genommen): 182 fertig, Summe -62.6R
 
 | # | Wert | Strategie | R | Ausstieg | Urteil |
 |---|---|---|---|---|---|
+| 13 | BITI | breakout_tag_lauf (Lern) | +0.47 | Nachzieh-Stop | Können: Plan ging auf |
 | 12 | SH | breakout_tag_lauf (Lern) | -1.00 | Stop | Pech: normaler Verlust nach Regeln |
 | 11 | SETH | breakout_tag_lauf | -1.32 | Stop | Pech: normaler Verlust nach Regeln |
 | 10 | TSLA | breakout_tag (Lern) | -1.65 | Stop | Fehler: gegen den Markt-Trend gekauft |
@@ -44,7 +45,6 @@ Schatten-Trades (nicht genommen): 182 fertig, Summe -62.6R
 | 8 | DOGE | ruecksetzer_4h (Lern) | -1.19 | Stop | Fehler: kein volles Signal |
 | 7 | BTC | ruecksetzer_4h (Lern) | -1.25 | Stop | Fehler: kein volles Signal |
 | 6 | LINK | ruecksetzer_4h (Lern) | -0.66 | Zeit | Fehler: kein volles Signal |
-| 5 | SOL | ruecksetzer_4h (Lern) | -1.25 | Stop | Fehler: kein volles Signal |
 
 ## Strategie-Noten (wer hat Vorrang?)
 

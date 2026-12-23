@@ -425,3 +425,7 @@ zeit_wien,aktion,text
 2026-12-23 06:50,SCHATTEN,"#208 COST umkehr_tag (Markt-Filter): Ziel +1.45R"
 2026-12-23 09:07,SCHATTEN,"#253 DOGE/USD breakout_4h (Markt-Filter): Ziel +1.87R"
 2026-12-23 10:21,LERN,"schon 3 Lern-Trades offen -> Platz bleibt fuer normale Trades"
+2026-12-23 16:23,VERKAUF,"BITI Nachzieh-Stop 56,61 -> +2.22 $ (+0.47R)"
+2026-12-23 16:23,STOP,"MA: Nachzieh-Stop 627,74 -> 632,83"
+2026-12-23 16:23,STOP,"V: Nachzieh-Stop 413,25 -> 415,07"
+2026-12-23 16:23,KAUF,"COST ruecksetzer_tag (Lern-Trade, halbes Risiko): 0.103 zu 1.049, Stop 1.026, Ziel 1.096, Punkte 0.5636, KI keine"

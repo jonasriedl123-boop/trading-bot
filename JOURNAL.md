@@ -3,6 +3,15 @@
 Der Bot schreibt hier jeden Einstieg und jeden fertigen Trade rein. Claude ergaenzt am Sonntag die Analyse.
 
 <!-- NEU -->
+## Einstieg COST ruecksetzer_tag (Lern-Trade, halbes Risiko) | 23.12.2026 16:23
+0.103 zu 1.049 · Stop 1.026 · Ziel 1.096 · Trend ja Ruecklauf ja RSI ja Ausloeser ja · Markt-Filter AB · RSI 47.9 · ATR 1.85 % · KI keine
+
+
+## #13 BITI breakout_tag_lauf (Lern-Trade) | 23.12.2026 16:23 | +0.47R (+2.22 $)
+Einstieg 54,39 · Stop 49,69 · Ziel zieht nach · Ausstieg 56,61 (Nachzieh-Stop) · MFE 2.12R · MAE -0.12R · KI keine
+Warum rein: Schluss 58.16 vs 55-Tage-Hoch 57.84, SMA200 45.96
+
+
 ## Einstieg V trend_tag (Lern-Trade, halbes Risiko) | 18.12.2026 16:39
 0.143 zu 430,06 · Stop 413,25 · Ziel zieht nach · Trend +75%/Jahr, Gleichmaessig R2 0.78, Tempo ja Gleichm. ja Ebenen ja Abstand ja · Markt-Filter AB · RSI 50.8 · ATR 1.95 % · KI keine
 
