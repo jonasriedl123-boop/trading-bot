@@ -94,7 +94,6 @@
     }
   },
   "gesehen": {
-    "AVAX/USD|breakout_1h|2026121622": "2026-12-16T23:08:43.910525+00:00",
     "ETH/USD|umkehr_4h|2026121620": "2026-12-17T00:03:18.936141+00:00",
     "BTC/USD|umkehr_4h|2026121620": "2026-12-17T00:03:18.936141+00:00",
     "AVAX/USD|breakout_1h|2026121700": "2026-12-17T01:53:02.864829+00:00",
@@ -247,11 +246,10 @@
     "AMZN|breakout_tag_lauf|2026122205": "2026-12-23T05:50:05.792535+00:00"
   },
   "tag": {
-    "datum": "2026-12-23",
-    "einstiege": 1,
-    "lern": true,
-    "start_equity": 480.52,
-    "lern_n": 1
+    "datum": "2026-12-24",
+    "einstiege": 0,
+    "lern": false,
+    "start_equity": 480.94
   },
   "woche": {
     "kw": "2026-W52",
@@ -861,7 +859,7 @@
     }
   },
   "letzte_preise": {
-    "btc": 47163.12,
+    "btc": 46971.958,
     "spy": 734.48
   },
   "start_trade": "fertig",
