@@ -29,7 +29,7 @@
       "filter": "nein",
       "ausstieg": "nachziehen",
       "nachzieh_atr": 3.0,
-      "mfe_r": 0.75,
+      "mfe_r": 0.77,
       "mae_r": -0.21
     },
     "V": {
@@ -59,7 +59,7 @@
       "filter": "nein",
       "ausstieg": "nachziehen",
       "nachzieh_atr": 3.0,
-      "mfe_r": 0.63,
+      "mfe_r": 0.65,
       "mae_r": -0.33
     },
     "COST": {
@@ -90,7 +90,7 @@
       "ausstieg": "fest",
       "nachzieh_atr": 3.0,
       "mfe_r": 0.0,
-      "mae_r": -0.04
+      "mae_r": -0.05
     }
   },
   "gesehen": {
@@ -864,8 +864,8 @@
     }
   },
   "letzte_preise": {
-    "btc": 46729.547,
-    "spy": 729.625
+    "btc": 46839.7,
+    "spy": 730.28
   },
   "start_trade": "fertig",
   "abend": "2026-12-22",
