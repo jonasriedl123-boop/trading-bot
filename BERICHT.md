@@ -1,13 +1,13 @@
 # Bericht – Trading-Bot v3.6
 
-Stand: **23.12.2026 16:23** Wien · Paper-Konto · automatisch geschrieben
+Stand: **23.12.2026 17:23** Wien · Paper-Konto · automatisch geschrieben
 
 | | Wert |
 |---|---|
-| Konto | **481,11 $** (-3.8% seit Start 26.11.2026) |
+| Konto | **480,97 $** (-3.8% seit Start 26.11.2026) |
 | Ziel (+50 % in 1 Monat, sehr hoch) | 749,85 $ |
-| Bitcoin halten | -24.1% |
-| S&P 500 (SPY) halten | +1.7% |
+| Bitcoin halten | -23.2% |
+| S&P 500 (SPY) halten | +1.8% |
 | Markt-Filter | Bitcoin über 200-Tage-Schnitt: False · SPY: False |
 | KI-Ampel | keine gültige |
 | Bot | an |
@@ -57,7 +57,7 @@ Erwartung = Backtest (zählt wie 30 Trades) + echte Signale live. Gewicht = Fakt
 | trend_tag | +0.06 (398) | 1 | -1.5 | +0.007 | 1.03 | nur Schatten |
 | ruecksetzer_tag | +0.03 (705) | 1 | -0.9 | +0.003 | 1.01 | 🧪 nur Lern-Trades |
 | breakout_tag | +0.02 (1219) | 9 | -4.4 | -0.095 | 0.62 | nur Schatten |
-| breakout_tag_lauf | +0.16 (471) | 8 | -9.5 | -0.121 | 0.51 | nur Schatten |
+| breakout_tag_lauf | +0.16 (471) | 9 | -9.0 | -0.106 | 0.58 | nur Schatten |
 | umkehr_tag | -0.12 (181) | 0 | +0.0 | -0.124 | 0.50 | ⏸️ pausiert |
 | ruecksetzer_4h | -0.13 (76) | 0 | +0.0 | -0.127 | 0.49 | ⏸️ pausiert |
 | breakout_4h | -0.17 (384) | 0 | +0.0 | -0.170 | 0.32 | nur Schatten |

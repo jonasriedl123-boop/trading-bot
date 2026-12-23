@@ -429,3 +429,4 @@ zeit_wien,aktion,text
 2026-12-23 16:23,STOP,"MA: Nachzieh-Stop 627,74 -> 632,83"
 2026-12-23 16:23,STOP,"V: Nachzieh-Stop 413,25 -> 415,07"
 2026-12-23 16:23,KAUF,"COST ruecksetzer_tag (Lern-Trade, halbes Risiko): 0.103 zu 1.049, Stop 1.026, Ziel 1.096, Punkte 0.5636, KI keine"
+2026-12-23 17:23,LERN,"schon 3 Lern-Trades offen -> Platz bleibt fuer normale Trades"
