@@ -419,3 +419,7 @@ zeit_wien,aktion,text
 2026-12-23 03:50,SCHATTEN,"#250 BTC/USD breakout_1h (Markt-Filter): Stop -1.26R"
 2026-12-23 04:50,SCHATTEN,"#247 ETH/USD breakout_1h (Markt-Filter): Stop -1.27R"
 2026-12-23 05:52,SCHATTEN,"#254 LINK/USD ruecksetzer_4h (Markt-Filter): Stop -1.17R"
+2026-12-23 06:50,NICHT,"Markt-Filter: 7 Signale -> Schatten (MA trend_tag, V trend_tag, PG trend_tag, COST ruecksetzer_tag, CVX ruecksetzer_tag, AMZN breakout_tag ...)"
+2026-12-23 06:50,NICHT,"Strategie hat den Backtest nicht bestanden: 1 Signale -> Schatten (PSQ ruecksetzer_tag)"
+2026-12-23 06:50,SCHATTEN,"#202 AAPL ruecksetzer_tag (Markt-Filter): Ziel +1.96R"
+2026-12-23 06:50,SCHATTEN,"#208 COST umkehr_tag (Markt-Filter): Ziel +1.45R"
