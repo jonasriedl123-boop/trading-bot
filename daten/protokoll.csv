@@ -440,3 +440,4 @@ zeit_wien,aktion,text
 2026-12-24 06:50,SCHATTEN,"#50 BITI breakout_tag_lauf (Strategie hat den Backtest nicht bestand): Nachzieh-Stop +2.83R"
 2026-12-24 06:50,SCHATTEN,"#188 AMD ruecksetzer_tag (Markt-Filter): Zeit +0.76R"
 2026-12-24 06:50,SCHATTEN,"#190 ADBE umkehr_tag (Markt-Filter): Zeit +0.41R"
+2026-12-24 09:07,NICHT,"Markt-Filter: 3 Signale -> Schatten (ETH breakout_1h, LINK breakout_1h, AVAX breakout_1h)"
