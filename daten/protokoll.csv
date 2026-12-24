@@ -436,3 +436,7 @@ zeit_wien,aktion,text
 2026-12-23 22:13,LERN,"schon 3 Lern-Trades offen -> Platz bleibt fuer normale Trades"
 2026-12-24 04:51,NICHT,"Markt-Filter: 1 Signale -> Schatten (LINK breakout_1h)"
 2026-12-24 05:53,NICHT,"Markt-Filter: 1 Signale -> Schatten (XRP breakout_1h)"
+2026-12-24 06:50,NICHT,"Markt-Filter: 8 Signale -> Schatten (V trend_tag, MA trend_tag, PG trend_tag, V breakout_tag, V breakout_tag_lauf, AMZN breakout_tag ...)"
+2026-12-24 06:50,SCHATTEN,"#50 BITI breakout_tag_lauf (Strategie hat den Backtest nicht bestand): Nachzieh-Stop +2.83R"
+2026-12-24 06:50,SCHATTEN,"#188 AMD ruecksetzer_tag (Markt-Filter): Zeit +0.76R"
+2026-12-24 06:50,SCHATTEN,"#190 ADBE umkehr_tag (Markt-Filter): Zeit +0.41R"
