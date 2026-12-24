@@ -441,3 +441,6 @@ zeit_wien,aktion,text
 2026-12-24 06:50,SCHATTEN,"#188 AMD ruecksetzer_tag (Markt-Filter): Zeit +0.76R"
 2026-12-24 06:50,SCHATTEN,"#190 ADBE umkehr_tag (Markt-Filter): Zeit +0.41R"
 2026-12-24 09:07,NICHT,"Markt-Filter: 3 Signale -> Schatten (ETH breakout_1h, LINK breakout_1h, AVAX breakout_1h)"
+2026-12-24 10:21,NICHT,"Markt-Filter: 6 Signale -> Schatten (ETH breakout_1h, DOGE breakout_1h, SOL breakout_1h, BTC breakout_1h, AVAX breakout_1h, LINK breakout_1h)"
+2026-12-24 10:21,LERN,"schon 3 Lern-Trades offen -> Platz bleibt fuer normale Trades"
+2026-12-24 10:21,SCHATTEN,"#260 LINK/USD breakout_1h (Markt-Filter): Zeit +0.54R"
