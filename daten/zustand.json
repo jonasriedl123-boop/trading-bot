@@ -8,12 +8,12 @@
       "lern": true,
       "art": "tag",
       "einstieg": 653.546,
-      "stop": 632.8308069648995,
+      "stop": 654.1995459999999,
       "ziel": Infinity,
       "menge": 0.092,
       "zeit": "2026-12-18T14:46:34.286271+00:00",
       "zeit_kerzen": 60,
-      "stop_order_id": "101fe2e4-a068-444b-b891-0dab837cba31",
+      "stop_order_id": "b268f900-0ac0-4768-88c8-78ea491282b2",
       "bracket": false,
       "bruchteil": true,
       "trend": "AB",
@@ -29,7 +29,7 @@
       "filter": "nein",
       "ausstieg": "nachziehen",
       "nachzieh_atr": 3.0,
-      "mfe_r": 0.83,
+      "mfe_r": 1.14,
       "mae_r": -0.21
     },
     "V": {
@@ -38,12 +38,12 @@
       "lern": true,
       "art": "tag",
       "einstieg": 430.056,
-      "stop": 415.071245101498,
+      "stop": 430.48605599999996,
       "ziel": Infinity,
       "menge": 0.143,
       "zeit": "2026-12-18T15:39:07.446821+00:00",
       "zeit_kerzen": 60,
-      "stop_order_id": "c17636d5-b5b4-41da-8b2c-2f3a2bb8f991",
+      "stop_order_id": "a9420887-9517-45f4-a0a1-3991c7e5cb2a",
       "bracket": false,
       "bruchteil": true,
       "trend": "AB",
@@ -59,7 +59,7 @@
       "filter": "nein",
       "ausstieg": "nachziehen",
       "nachzieh_atr": 3.0,
-      "mfe_r": 0.7,
+      "mfe_r": 1.01,
       "mae_r": -0.33
     },
     "COST": {
@@ -94,7 +94,6 @@
     }
   },
   "gesehen": {
-    "ETH/USD|breakout_1h|2026121713": "2026-12-17T14:48:28.823586+00:00",
     "ETH/USD|breakout_1h|2026121714": "2026-12-17T15:40:04.447961+00:00",
     "BTC/USD|breakout_1h|2026121714": "2026-12-17T15:40:04.447961+00:00",
     "AVAX/USD|breakout_1h|2026121714": "2026-12-17T15:40:04.447961+00:00",
@@ -239,7 +238,12 @@
     "LINK/USD|breakout_1h|2026122409": "2026-12-24T10:21:45.763509+00:00",
     "SOL/USD|breakout_1h|2026122412": "2026-12-24T13:36:31.509143+00:00",
     "BTC/USD|breakout_1h|2026122412": "2026-12-24T13:36:31.509143+00:00",
-    "BTC/USD|breakout_1h|2026122413": "2026-12-24T14:26:20.552144+00:00"
+    "BTC/USD|breakout_1h|2026122413": "2026-12-24T14:26:20.552144+00:00",
+    "XRP/USD|breakout_1h|2026122414": "2026-12-24T15:22:13.108095+00:00",
+    "BTC/USD|breakout_1h|2026122414": "2026-12-24T15:22:13.108095+00:00",
+    "AVAX/USD|breakout_1h|2026122414": "2026-12-24T15:22:13.108095+00:00",
+    "SOL/USD|breakout_1h|2026122414": "2026-12-24T15:22:13.108095+00:00",
+    "DOGE/USD|breakout_1h|2026122414": "2026-12-24T15:22:13.108095+00:00"
   },
   "tag": {
     "datum": "2026-12-24",
@@ -855,8 +859,8 @@
     }
   },
   "letzte_preise": {
-    "btc": 48393.091,
-    "spy": 734.48
+    "btc": 49307.7,
+    "spy": 739.215
   },
   "start_trade": "fertig",
   "abend": "2026-12-23",
