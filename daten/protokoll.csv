@@ -468,3 +468,7 @@ zeit_wien,aktion,text
 2026-12-24 17:20,SCHATTEN,"#269 LINK/USD breakout_1h (Markt-Filter): Ziel +1.60R"
 2026-12-24 17:20,SCHATTEN,"#271 AVAX/USD breakout_1h (Markt-Filter): Stop -1.43R"
 2026-12-24 18:16,LERN,"schon 3 Lern-Trades offen -> Platz bleibt fuer normale Trades"
+2026-12-24 19:11,STOP,"MA: Stop fuer den naechsten Handelstag vorgemerkt (654,20)"
+2026-12-24 19:11,STOP,"V: Stop fuer den naechsten Handelstag vorgemerkt (430,49)"
+2026-12-24 19:11,STOP,"COST: Stop fuer den naechsten Handelstag vorgemerkt (1.026)"
+2026-12-24 19:11,LERN,"schon 3 Lern-Trades offen -> Platz bleibt fuer normale Trades"
