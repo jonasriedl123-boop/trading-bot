@@ -851,7 +851,7 @@
     }
   },
   "letzte_preise": {
-    "btc": 49661.09,
+    "btc": 49686.0,
     "spy": 740.08
   },
   "start_trade": "fertig",
@@ -898,10 +898,10 @@
       "ruecksetzer_tag": {
         "backtest_r": 0.032,
         "backtest_n": 705,
-        "live_n": 1,
-        "live_summe_r": -0.88,
-        "erwartung_r": 0.003,
-        "gewicht": 1.01,
+        "live_n": 2,
+        "live_summe_r": -1.91,
+        "erwartung_r": -0.03,
+        "gewicht": 0.88,
         "ok": true
       },
       "ruecksetzer_4h": {
@@ -986,6 +986,12 @@
         "summe_r": -0.28,
         "erwartung_r": -0.023,
         "gewicht": 0.977
+      },
+      "PSQ": {
+        "n": 1,
+        "summe_r": -1.03,
+        "erwartung_r": -0.094,
+        "gewicht": 0.906
       },
       "SETH": {
         "n": 3,
