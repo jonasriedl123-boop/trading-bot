@@ -1,6 +1,6 @@
 # Bericht – Trading-Bot v3.6
 
-Stand: **25.12.2026 00:16** Wien · Paper-Konto · automatisch geschrieben
+Stand: **25.12.2026 01:07** Wien · Paper-Konto · automatisch geschrieben
 
 | | Wert |
 |---|---|
@@ -30,7 +30,7 @@ GESAMT: 12 Trades · Treffer 25% · Schnitt -0.67R · Summe -8.1R · PF 0.24 · 
   breakout_tag_lauf: 3 Trades · Treffer 33% · Schnitt -0.62R · Summe -1.9R · PF 0.20 · -5.88 $
   ruecksetzer_4h: 5 Trades · Treffer 0% · Schnitt -1.10R · Summe -5.5R · PF 0.00 · -14.18 $
   umkehr_4h: 1 Trades · Treffer 100% · Schnitt +1.16R · Summe +1.2R · PF inf · +1.44 $
-Schatten-Trades (nicht genommen): 200 fertig, Summe -57.4R
+Schatten-Trades (nicht genommen): 203 fertig, Summe -58.8R
 ```
 
 ## Letzte Trades – Urteil
