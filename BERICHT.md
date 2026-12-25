@@ -1,14 +1,14 @@
 # Bericht – Trading-Bot v3.6
 
-Stand: **25.12.2026 05:55** Wien · Paper-Konto · automatisch geschrieben
+Stand: **25.12.2026 06:53** Wien · Paper-Konto · automatisch geschrieben
 
 | | Wert |
 |---|---|
 | Konto | **483,47 $** (-3.3% seit Start 26.11.2026) |
 | Ziel (+50 % in 1 Monat, sehr hoch) | 749,85 $ |
-| Bitcoin halten | -18.9% |
+| Bitcoin halten | -18.4% |
 | S&P 500 (SPY) halten | +3.3% |
-| Markt-Filter | Bitcoin über 200-Tage-Schnitt: False · SPY: False |
+| Markt-Filter | Bitcoin über 200-Tage-Schnitt: False · SPY: True |
 | KI-Ampel | keine gültige |
 | Bot | an |
 
@@ -30,7 +30,7 @@ GESAMT: 12 Trades · Treffer 25% · Schnitt -0.67R · Summe -8.1R · PF 0.24 · 
   breakout_tag_lauf: 3 Trades · Treffer 33% · Schnitt -0.62R · Summe -1.9R · PF 0.20 · -5.88 $
   ruecksetzer_4h: 5 Trades · Treffer 0% · Schnitt -1.10R · Summe -5.5R · PF 0.00 · -14.18 $
   umkehr_4h: 1 Trades · Treffer 100% · Schnitt +1.16R · Summe +1.2R · PF inf · +1.44 $
-Schatten-Trades (nicht genommen): 203 fertig, Summe -58.8R
+Schatten-Trades (nicht genommen): 208 fertig, Summe -57.5R
 ```
 
 ## Letzte Trades – Urteil
@@ -68,15 +68,15 @@ Erwartung = Backtest (zählt wie 30 Trades) + echte Signale live. Gewicht = Fakt
 
 | Wert | Strategie | Signal | Punkte | Info |
 |---|---|---|---|---|
-| V | trend_tag | JA | 0.88 | Trend +75%/Jahr, Gleichmaessig R2 0.79, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
-| MA | trend_tag | JA | 0.87 | Trend +72%/Jahr, Gleichmaessig R2 0.73, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
-| PG | trend_tag | JA | 0.83 | Trend +101%/Jahr, Gleichmaessig R2 0.92, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
-| V | breakout_tag_lauf | JA | 0.75 | Schluss 440.76 vs 55-Tage-Hoch 439.72, SMA200 361.17 |
-| V | ruecksetzer_tag | nein | 0.72 | Trend ja Ruecklauf ja RSI nein Ausloeser ja |
-| MA | ruecksetzer_tag | nein | 0.71 | Trend ja Ruecklauf ja RSI nein Ausloeser ja |
-| LLY | trend_tag | nein | 0.68 | Trend +90%/Jahr, Gleichmaessig R2 0.63, Tempo ja Gleichm. ja Ebenen nein Abstand ja |
-| PG | ruecksetzer_tag | nein | 0.67 | Trend ja Ruecklauf ja RSI nein Ausloeser ja |
-| LLY | ruecksetzer_tag | nein | 0.67 | Trend ja Ruecklauf ja RSI ja Ausloeser nein |
-| MA | breakout_tag_lauf | nein | 0.65 | Schluss 673.37 vs 55-Tage-Hoch 677.43, SMA200 559.56 |
+| LLY | ruecksetzer_tag | JA | 0.80 | Trend ja Ruecklauf ja RSI ja Ausloeser ja |
+| PG | trend_tag | JA | 0.79 | Trend +101%/Jahr, Gleichmaessig R2 0.92, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
+| BITI | trend_tag | nein | 0.79 | Trend +280%/Jahr, Gleichmaessig R2 0.57, Tempo ja Gleichm. nein Ebenen ja Abstand ja |
+| KO | ruecksetzer_tag | JA | 0.74 | Trend ja Ruecklauf ja RSI ja Ausloeser ja |
+| WMT | trend_tag | JA | 0.73 | Trend +95%/Jahr, Gleichmaessig R2 0.75, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
+| MA | breakout_tag_lauf | JA | 0.73 | Schluss 685.49 vs 55-Tage-Hoch 677.43, SMA200 560.47 |
+| V | breakout_tag_lauf | JA | 0.72 | Schluss 447.41 vs 55-Tage-Hoch 440.76, SMA200 361.86 |
+| MA | trend_tag | nein | 0.70 | Trend +73%/Jahr, Gleichmaessig R2 0.73, Tempo ja Gleichm. ja Ebenen ja Abstand nein |
+| V | trend_tag | nein | 0.70 | Trend +76%/Jahr, Gleichmaessig R2 0.79, Tempo ja Gleichm. ja Ebenen ja Abstand nein |
+| MRK | ruecksetzer_tag | JA | 0.69 | Trend ja Ruecklauf ja RSI ja Ausloeser ja |
 
 _Ehrlich: Ein Urteil gibt es erst nach ca. 30 Trades. +50 % im Monat schaffen auch gute Bots praktisch nie – das Risiko wird dafür nicht erhöht._
