@@ -279,3 +279,4 @@ id,schluessel,symbol,strategie,zeit,kerze_t,einstieg,stop,ziel,zeit_kerzen,warum
 278,MA|breakout_tag_lauf|2026122405,MA,breakout_tag_lauf,2026-12-25T05:53:29.994781+00:00,2026-12-24T05:00:00+00:00,684.94,660.648729,inf,60,nur Schatten (Einstellung),offen,,,,ja
 279,LLY|ruecksetzer_tag|2026122405,LLY,ruecksetzer_tag,2026-12-25T05:53:29.994781+00:00,2026-12-24T05:00:00+00:00,1349.45,1310.60279,1427.144421,5,Strategie hat den Backtest nicht bestanden,offen,,,,ja
 280,MA|breakout_tag|2026122405,MA,breakout_tag,2026-12-25T05:53:29.994781+00:00,2026-12-24T05:00:00+00:00,684.94,666.721547,721.376906,5,nur Schatten (Einstellung),offen,,,,ja
+281,BTC/USD|breakout_1h|2026122509,BTC/USD,breakout_1h,2026-12-25T10:20:11.701667+00:00,2026-12-25T09:00:00+00:00,50395.782,49711.159541,51765.026918,6,Markt-Filter,offen,,,,nein
