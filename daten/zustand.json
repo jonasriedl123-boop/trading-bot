@@ -198,10 +198,10 @@
     "XRP/USD|breakout_4h|2026122508": "2026-12-25T12:10:46.402085+00:00"
   },
   "tag": {
-    "datum": "2026-12-26",
+    "datum": "2026-12-27",
     "einstiege": 0,
     "lern": false,
-    "start_equity": 483.47
+    "start_equity": 483.46
   },
   "woche": {
     "kw": "2026-W52",
@@ -811,7 +811,7 @@
     }
   },
   "letzte_preise": {
-    "btc": 49488.455,
+    "btc": 49275.85,
     "spy": 740.08
   },
   "start_trade": "fertig",
