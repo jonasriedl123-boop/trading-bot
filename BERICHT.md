@@ -1,12 +1,12 @@
 # Bericht – Trading-Bot v3.6
 
-Stand: **28.12.2026 02:36** Wien · Paper-Konto · automatisch geschrieben
+Stand: **28.12.2026 09:49** Wien · Paper-Konto · automatisch geschrieben
 
 | | Wert |
 |---|---|
-| Konto | **483,71 $** (-3.2% seit Start 26.11.2026) |
+| Konto | **484,57 $** (-3.1% seit Start 26.11.2026) |
 | Ziel (+50 % in 1 Monat, sehr hoch) | 749,85 $ |
-| Bitcoin halten | -19.6% |
+| Bitcoin halten | -20.8% |
 | S&P 500 (SPY) halten | +3.3% |
 | Markt-Filter | Bitcoin über 200-Tage-Schnitt: False · SPY: True |
 | KI-Ampel | keine gültige |
@@ -77,6 +77,6 @@ Erwartung = Backtest (zählt wie 30 Trades) + echte Signale live. Gewicht = Fakt
 | V | trend_tag | nein | 0.70 | Trend +76%/Jahr, Gleichmaessig R2 0.79, Tempo ja Gleichm. ja Ebenen ja Abstand nein |
 | LLY | ruecksetzer_tag | JA | 0.70 | Trend ja Ruecklauf ja RSI ja Ausloeser ja |
 | LLY | trend_tag | nein | 0.67 | Trend +91%/Jahr, Gleichmaessig R2 0.63, Tempo ja Gleichm. ja Ebenen nein Abstand ja |
-| KO | ruecksetzer_tag | JA | 0.65 | Trend ja Ruecklauf ja RSI ja Ausloeser ja |
+| XRP/USD | umkehr_4h | nein | 0.65 | ueberverkauft ja unter Tief ja zurueck nein |
 
 _Ehrlich: Ein Urteil gibt es erst nach ca. 30 Trades. +50 % im Monat schaffen auch gute Bots praktisch nie – das Risiko wird dafür nicht erhöht._
