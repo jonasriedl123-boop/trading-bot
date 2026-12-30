@@ -13,7 +13,7 @@
       "menge": 0.092,
       "zeit": "2026-12-18T14:46:34.286271+00:00",
       "zeit_kerzen": 60,
-      "stop_order_id": "405c64d4-7143-432c-b869-83db549d8cdb",
+      "stop_order_id": "b89747a4-a7dc-46cf-b132-e53ee730cfe6",
       "bracket": false,
       "bruchteil": true,
       "trend": "AB",
@@ -43,7 +43,7 @@
       "menge": 0.143,
       "zeit": "2026-12-18T15:39:07.446821+00:00",
       "zeit_kerzen": 60,
-      "stop_order_id": "95647c09-6f6e-4412-87ec-e19a4d5c14cf",
+      "stop_order_id": "5bbb47bd-7e34-4758-be75-3e5d21c92504",
       "bracket": false,
       "bruchteil": true,
       "trend": "AB",
@@ -73,7 +73,7 @@
       "menge": 0.103,
       "zeit": "2026-12-23T15:23:16.171692+00:00",
       "zeit_kerzen": 5,
-      "stop_order_id": "bdf3f262-52d3-47be-88cd-428a6f0865e6",
+      "stop_order_id": "167ffdbe-97ce-445a-af19-ddd4c291d04f",
       "bracket": false,
       "bruchteil": true,
       "trend": "AB",
@@ -786,11 +786,11 @@
     }
   },
   "letzte_preise": {
-    "btc": 48847.89,
-    "spy": 735.18
+    "btc": 48867.764,
+    "spy": 729.86
   },
   "start_trade": "fertig",
-  "abend": "2026-12-27",
+  "abend": "2026-12-30",
   "sperre_wert": {
     "LINK/USD": "2026-11-30T14:02:17.595856+00:00",
     "SOL/USD": "2026-11-28T21:54:18.482332+00:00",
