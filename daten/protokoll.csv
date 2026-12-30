@@ -528,3 +528,5 @@ zeit_wien,aktion,text
 2026-12-30 01:24,SCHATTEN,"#289 SOL/USD ruecksetzer_4h (Markt-Filter): Stop -1.24R"
 2026-12-30 08:08,NICHT,"nur Schatten (Einstellung): 2 Signale -> Schatten (BITI trend_tag, SETH trend_tag)"
 2026-12-30 08:08,NICHT,"Markt-Filter: 6 Signale -> Schatten (MA trend_tag, V trend_tag, PG trend_tag, COST trend_tag, MCD breakout_tag_lauf, MCD breakout_tag)"
+2026-12-30 16:30,NICHT,"Markt-Filter: 1 Signale -> Schatten (BTC breakout_1h)"
+2026-12-30 16:30,LERN,"schon 3 Lern-Trades offen -> Platz bleibt fuer normale Trades"
