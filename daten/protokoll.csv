@@ -522,3 +522,7 @@ zeit_wien,aktion,text
 2026-12-29 11:44,SCHATTEN,"#231 TSLA ruecksetzer_tag (Markt-Filter): Zeit -0.36R"
 2026-12-29 19:43,LERN,"schon 3 Lern-Trades offen -> Platz bleibt fuer normale Trades"
 2026-12-29 19:43,SCHATTEN,"#288 ETH/USD ruecksetzer_4h (Markt-Filter): Stop -1.25R"
+2026-12-30 01:24,STOP,"MA: Stop fuer den naechsten Handelstag vorgemerkt (654,20)"
+2026-12-30 01:24,STOP,"V: Stop fuer den naechsten Handelstag vorgemerkt (430,49)"
+2026-12-30 01:24,STOP,"COST: Stop fuer den naechsten Handelstag vorgemerkt (1.026)"
+2026-12-30 01:24,SCHATTEN,"#289 SOL/USD ruecksetzer_4h (Markt-Filter): Stop -1.24R"
