@@ -1,3 +1,18 @@
+# v5.1 (31.12.2026): kleine Tages-Trades (Wunsch Jonas: 1–3 am Tag)
+
+`rsi2_tag` handelt wieder, aber winzig: höchstens 2,5 % vom Konto pro Trade, max. 6 gleichzeitig (die 15 %, die das Kern-Depot frei lässt),
+max. 3 Käufe am Tag, ohne Markt-Filter. Gedacht zum **Lernen**, ein Vorteil gegenüber Zufall ist nicht bewiesen (siehe v5).
+| Test nur für diesen Teil (Wirkung aufs ganze Konto) | Trades pro Tag | pro Jahr | Absturz |
+|---|---|---|---|
+| 400 MidCaps, nie benutzt, 2008–2026, 0,05 % Kosten | 1,4 | +1,4 % | 7,8 % |
+| gleich, 0,15 % Kosten | 1,4 | −0,4 % | 14,5 % |
+| S&P 500, 2019–2026, 0,05 % Kosten (eher zu gut) | 1,5 | +4,0 % | 5,3 % |
+
+An rund 97 von 100 Tagen gibt es ein Signal. Sind alle 6 Plätze voll oder ist Verlust-Pause, kommt an dem Tag kein Trade. Kern-Depot und
+Tages-Trades zusammen sind nicht getestet: der Absturz kann dadurch über 15 % gehen.
+
+---
+
 # Forschung für v5 (31.12.2026): Gegentest und neue Kern-Strategie
 
 **Kurz:** `rsi2_tag` (v4) ist bei Firmen, die beim Bauen nicht benutzt wurden, **nicht besser als Zufall**. Darum bekommt sie kein

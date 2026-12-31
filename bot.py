@@ -1104,7 +1104,7 @@ def _lauf(z, cfg, now, nur_pruefen):
             continue
         art = st.ART[name]
         werte = werte_fuer(dict(s, _gruppe=st.GRUPPE[art]), cfg, krypto, set(aktien))
-        veto = backtest_veto(bt.get(name)) if name in cfg.get("freigegeben", []) else None
+        veto = backtest_veto(bt.get(name)) if name in cfg.get("freigegeben", []) and not s.get("trotz_veto") else None
         if veto:
             warnung(z, f"veto-{name}", f"⚠️ {name}: Backtest mit Alpaca-Daten ist dagegen ({veto}) → nur Schatten.",
                     now, stunden=24)
@@ -1125,6 +1125,8 @@ def _lauf(z, cfg, now, nur_pruefen):
             f_ok = filter_ok(sym, cfg, filt)
             if s.get("markt_20t") and gruppe_von(sym, cfg) == "aktien" and filt.get("spy20") is not True:
                 f_ok = False  # v4: Ruecksetzer nur kaufen, wenn der Markt auch kurzfristig steigt
+            if s.get("ohne_markt_filter") and gruppe_von(sym, cfg) == "aktien":
+                f_ok = True  # v5.1 (Wunsch Jonas): kleine Tages-Trades auch bei fallendem Markt
             kandidaten.append({
                 "symbol": sym, "strategie": name, "art": art, "signal": sg["signal"], "info": sg["info"],
                 "preis": preis, "stop": stop, "ziel": ziel, "zeit_kerzen": s["zeit_kerzen"],
@@ -1222,6 +1224,8 @@ def _lauf(z, cfg, now, nur_pruefen):
         sym = k["symbol"]
         if sym in z["positionen"]:
             return "schon drin"
+        if sym in kern.werte(cfg):
+            return "gehoert dem Kern-Depot"  # v5.1: sonst wuerden sich zwei Positionen im gleichen ETF vermischen
         if len(z["positionen"]) >= HART["max_positionen"]:
             return f"max. {HART['max_positionen']} Positionen"
         if ist_krypto(sym) and sum(1 for p in z["positionen"] if ist_krypto(p)) >= int(cfg.get("max_krypto_positionen", 2)):

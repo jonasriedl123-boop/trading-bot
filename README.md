@@ -1,4 +1,4 @@
-> **v5 (31.12.2026):** Geld handelt nur noch das Kern-Depot (`kern.py`): SPY, EFA, IEF, GLD, VNQ, je 17 %, nur über dem 200-Tage-Schnitt, 1x im Monat. Alles andere sind Schatten-Trades. Warum: `FORSCHUNG.md`. Nur Spielgeld.
+> **v5 (31.12.2026):** Das meiste Geld hat das Kern-Depot (`kern.py`): SPY, EFA, IEF, GLD, VNQ, je 17 %, nur über dem 200-Tage-Schnitt, 1x im Monat. v5.1: dazu 1–3 winzige Tages-Trades (`rsi2_tag`, je max. 2,5 %) zum Lernen. Alles andere sind Schatten-Trades. Warum: `FORSCHUNG.md`. Nur Spielgeld.
 
 # Trading-Bot v4 „Profi-Modus“ (Alpaca Paper)
 

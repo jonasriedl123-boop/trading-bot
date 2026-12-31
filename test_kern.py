@@ -38,7 +38,12 @@ class Fake(FakeAlpaca):
 def kern_config():
     c = tb.ECHT_CONFIG()
     c["sp500"] = c["sp500"][:5]
+    if not TAGES_TRADES[0]:
+        c["nur_schatten"].append("rsi2_tag")
     return c
+
+
+TAGES_TRADES = [False]
 
 
 def start(jetzt, hoch, equity=480.0):
@@ -135,6 +140,29 @@ def test_haengende_order_nicht_doppelt():
         o["status"] = "expired"
     bot.lauf()
     assert set(f.pos) == set(KERN)
+
+
+def test_tages_trades_klein_und_getrennt():
+    """v5.1: max. 3 pro Tag, je max. 2,5 %, auch bei fallendem Markt, nie in den Kern-ETFs, am naechsten Tag weiter."""
+    TAGES_TRADES[0] = True
+    try:
+        f = start(datetime(2027, 1, 4, 15, 0, tzinfo=U), {"GLD"})
+        c = tb.ECHT_CONFIG()
+        f.trend = 0.004
+        f.dips = set(c["sp500"][:5]) | {"GLD"}
+        bot.lauf()
+        einzel = {s: p for s, p in f.pos.items() if s not in KERN}
+        assert set(f.pos) & set(KERN) == {"GLD"}, f.pos
+        assert len(einzel) == 3, (einzel, bot.PROTOKOLL.read_text()[-800:])
+        for s, p in einzel.items():
+            assert p["qty"] * f.preis(s) <= 0.0251 * 480
+            assert any(o["symbol"] == s and o["side"] == "sell" and o["type"] == "stop" for o in f.orders.values()), "Stop fehlt"
+        JETZT[0] += timedelta(hours=1)
+        bot.lauf()
+        assert len([s for s in f.pos if s not in KERN]) == 3, "max. 3 am Tag"
+        assert abs(f.pos["GLD"]["qty"] * f.preis("GLD") - 0.17 * 480) < 1
+    finally:
+        TAGES_TRADES[0] = False
 
 
 def test_alter_asset_cache_ohne_kern_etfs():

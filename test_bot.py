@@ -203,6 +203,8 @@ def klein_config():
     # v5: rsi2_tag laeuft echt nur noch als Schatten. Diese Tests pruefen weiter die Technik fuer einzelne Trades
     # (Stops, Kauf, Ausstieg), darum hier wie in v4. Das Kern-Depot testet test_kern.py.
     c["kern"]["aktiv"] = False
+    c["max_einstiege_tag"], c["max_anteil_pro_position"] = 6, 0.5
+    c["strategien"]["rsi2_tag"].update(markt_20t=True, ohne_markt_filter=False, trotz_veto=False)
     c["freigegeben"] = ["rsi2_tag"]
     c["nur_schatten"] = [x for x in c["nur_schatten"] if x != "rsi2_tag"]
     return c

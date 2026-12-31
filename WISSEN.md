@@ -12,7 +12,7 @@
 
 ## 2b. Seit v5 (31.12.2026)
 - Geld nur im Kern-Depot (`kern.py`, Einstellung `kern` in config.json). Kein Stop, kein Eintrag in `positionen`, die 6-Positionen-Regel zählt dort nicht. Notbremse (425 $) sperrt Käufe, Verkäufe gehen immer.
-- `rsi2_tag` ist nur noch Schatten. Neue Strategien erst mit Werten testen, die beim Bauen nicht benutzt wurden.
+- `rsi2_tag` macht seit v5.1 winzige Tages-Trades (max. 2,5 % pro Trade, max. 3 am Tag, ohne Markt-Filter, `trotz_veto`), nie in den Kern-ETFs. Neue Strategien erst mit Werten testen, die beim Bauen nicht benutzt wurden.
 
 ## 2a. Seit v4 (28.12.2026) – das gilt jetzt (Details: `FORSCHUNG.md`)
 - **Mit Geld nur `rsi2_tag`** (in `freigegeben`): Schluss über SMA200 + RSI(2) < 15, Markt: SPY über SMA200 **und**

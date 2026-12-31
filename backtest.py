@@ -167,7 +167,8 @@ def teste(name, s, serien, inds, cfg, f_btc, f_spy, gruppe, ueberlappend=False, 
     for sym, k in serien.items():
         if sym not in inds or len(k) < 260:
             continue
-        tr = st.simuliere(k, inds[sym], name, s, erlaubt=erlaubt_fn(sym, cfg, f_btc, f_spy, st.STUNDEN[art], f20),
+        ohne = s.get("ohne_markt_filter") and gruppe == "aktien"  # v5.1, wie im Bot
+        tr = st.simuliere(k, inds[sym], name, s, erlaubt=None if ohne else erlaubt_fn(sym, cfg, f_btc, f_spy, st.STUNDEN[art], f20),
                           gebuehr=GEBUEHR[gruppe], ueberlappend=ueberlappend)
         for t in tr:
             t["symbol"] = sym
