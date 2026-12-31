@@ -336,3 +336,17 @@ id,schluessel,symbol,strategie,zeit,kerze_t,einstieg,stop,ziel,zeit_kerzen,warum
 335,SWKS|rsi2_tag|2026123005,SWKS,rsi2_tag,2026-12-31T14:36:13.406898+00:00,2026-12-30T05:00:00+00:00,77.09,67.44109,inf,10,max. Einstiege heute,offen,,,,ja
 336,UDR|rsi2_tag|2026123005,UDR,rsi2_tag,2026-12-31T14:36:13.406898+00:00,2026-12-30T05:00:00+00:00,37.455,35.708651,inf,10,max. Einstiege heute,offen,,,,ja
 337,VMRK|rsi2_tag|2026123005,VMRK,rsi2_tag,2026-12-31T14:36:13.406898+00:00,2026-12-30T05:00:00+00:00,66.6,63.435808,inf,10,max. Einstiege heute,offen,,,,ja
+338,RVTY|rsi2_tag|2026123005,RVTY,rsi2_tag,2026-12-31T15:05:57.752671+00:00,2026-12-30T05:00:00+00:00,155.13,141.986296,inf,10,max. Einstiege heute,offen,,,,ja
+339,CVNA|rsi2_tag|2026123005,CVNA,rsi2_tag,2026-12-31T15:05:57.752671+00:00,2026-12-30T05:00:00+00:00,76.79,68.664522,inf,10,max. Einstiege heute,offen,,,,ja
+340,EL|rsi2_tag|2026123005,EL,rsi2_tag,2026-12-31T15:05:57.752671+00:00,2026-12-30T05:00:00+00:00,100.43,91.075534,inf,10,max. Einstiege heute,offen,,,,ja
+341,GPN|rsi2_tag|2026123005,GPN,rsi2_tag,2026-12-31T15:05:57.752671+00:00,2026-12-30T05:00:00+00:00,86.425,78.606401,inf,10,max. Einstiege heute,offen,,,,ja
+342,TDY|rsi2_tag|2026123005,TDY,rsi2_tag,2026-12-31T15:05:57.752671+00:00,2026-12-30T05:00:00+00:00,657.59,612.768462,inf,10,max. Einstiege heute,offen,,,,ja
+343,STE|rsi2_tag|2026123005,STE,rsi2_tag,2026-12-31T15:05:57.752671+00:00,2026-12-30T05:00:00+00:00,246.28,230.959191,inf,10,max. Einstiege heute,offen,,,,ja
+344,RMD|rsi2_tag|2026123005,RMD,rsi2_tag,2026-12-31T15:05:57.752671+00:00,2026-12-30T05:00:00+00:00,236.28,219.834376,inf,10,max. Einstiege heute,offen,,,,ja
+345,DE|rsi2_tag|2026123005,DE,rsi2_tag,2026-12-31T15:05:57.752671+00:00,2026-12-30T05:00:00+00:00,620.58,574.556012,inf,10,max. Einstiege heute,offen,,,,ja
+346,AOS|rsi2_tag|2026123005,AOS,rsi2_tag,2026-12-31T15:05:57.752671+00:00,2026-12-30T05:00:00+00:00,59.7,55.571224,inf,10,max. Einstiege heute,offen,,,,ja
+347,ESS|rsi2_tag|2026123005,ESS,rsi2_tag,2026-12-31T15:05:57.752671+00:00,2026-12-30T05:00:00+00:00,273.915,260.982422,inf,10,max. Einstiege heute,offen,,,,ja
+348,FERG|rsi2_tag|2026123005,FERG,rsi2_tag,2026-12-31T15:05:57.752671+00:00,2026-12-30T05:00:00+00:00,236.2,218.578798,inf,10,max. Einstiege heute,offen,,,,ja
+349,ITW|rsi2_tag|2026123005,ITW,rsi2_tag,2026-12-31T15:05:57.752671+00:00,2026-12-30T05:00:00+00:00,272.94,257.678267,inf,10,max. Einstiege heute,offen,,,,ja
+350,LOW|rsi2_tag|2026123005,LOW,rsi2_tag,2026-12-31T15:05:57.752671+00:00,2026-12-30T05:00:00+00:00,211.87,197.851203,inf,10,max. Einstiege heute,offen,,,,ja
+351,PPG|rsi2_tag|2026123005,PPG,rsi2_tag,2026-12-31T15:05:57.752671+00:00,2026-12-30T05:00:00+00:00,113.58,105.359367,inf,10,max. Einstiege heute,offen,,,,ja
