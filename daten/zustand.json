@@ -34,7 +34,7 @@
       "version": "v5.1",
       "eroeffnung_ein": 104.055,
       "mfe_r": 0.0,
-      "mae_r": -0.09
+      "mae_r": -0.14
     },
     "VTRS": {
       "symbol": "VTRS",
@@ -68,7 +68,7 @@
       "version": "v5.1",
       "eroeffnung_ein": 19.03,
       "mfe_r": 0.04,
-      "mae_r": 0.0
+      "mae_r": -0.0
     },
     "META": {
       "symbol": "META",
@@ -102,7 +102,7 @@
       "version": "v5.1",
       "eroeffnung_ein": 703.24,
       "mfe_r": 0.0,
-      "mae_r": -0.03
+      "mae_r": -0.06
     }
   },
   "gesehen": {
@@ -2726,8 +2726,8 @@
     }
   },
   "letzte_preise": {
-    "btc": 50200.0,
-    "spy": 723.85
+    "btc": 49541.03,
+    "spy": 722.68
   },
   "start_trade": "fertig",
   "abend": "2026-12-30",
