@@ -2,103 +2,104 @@
   "version": 3,
   "alt_v2": {},
   "positionen": {
-    "MA": {
-      "symbol": "MA",
-      "strategie": "trend_tag",
-      "lern": true,
+    "EW": {
+      "symbol": "EW",
+      "strategie": "rsi2_tag",
+      "lern": false,
       "art": "tag",
-      "einstieg": 653.546,
-      "stop": 654.1995459999999,
+      "einstieg": 104.18,
+      "stop": 98.35710055008596,
       "ziel": Infinity,
-      "menge": 0.092,
-      "zeit": "2026-12-18T14:46:34.286271+00:00",
-      "zeit_kerzen": 60,
-      "stop_order_id": "b89747a4-a7dc-46cf-b132-e53ee730cfe6",
+      "menge": 0.115,
+      "zeit": "2026-12-31T14:36:13.406898+00:00",
+      "zeit_kerzen": 10,
+      "stop_order_id": "26e56788-0930-4caa-9f53-ee0a41c29aff",
       "bracket": false,
       "bruchteil": true,
-      "trend": "AB",
-      "rsi": 46.2,
-      "atr_pct": 1.98,
-      "ki": "keine",
-      "news": "BMO Capital Adjusts Mastercard Price Target to $740 From $702",
-      "punkte": 0.8985,
-      "info": "Trend +72%/Jahr, Gleichmaessig R2 0.72, Tempo ja Gleichm. ja Ebenen ja Abstand ja",
-      "kerze_t": "2026-12-17T05:00:00+00:00",
-      "stop_start": 627.7384984120519,
-      "signal": "ja",
-      "filter": "nein",
-      "ausstieg": "nachziehen",
-      "nachzieh_atr": 3.0,
-      "mfe_r": 1.26,
-      "mae_r": -0.21
-    },
-    "V": {
-      "symbol": "V",
-      "strategie": "trend_tag",
-      "lern": true,
-      "art": "tag",
-      "einstieg": 430.056,
-      "stop": 430.48605599999996,
-      "ziel": Infinity,
-      "menge": 0.143,
-      "zeit": "2026-12-18T15:39:07.446821+00:00",
-      "zeit_kerzen": 60,
-      "stop_order_id": "5bbb47bd-7e34-4758-be75-3e5d21c92504",
-      "bracket": false,
-      "bruchteil": true,
-      "trend": "AB",
-      "rsi": 50.8,
-      "atr_pct": 1.95,
-      "ki": "keine",
-      "news": "Visa Expands Cardholder Benefits and Launches New Installment Credential Solution",
-      "punkte": 0.8963,
-      "info": "Trend +75%/Jahr, Gleichmaessig R2 0.78, Tempo ja Gleichm. ja Ebenen ja Abstand ja",
-      "kerze_t": "2026-12-17T05:00:00+00:00",
-      "stop_start": 413.25479112399864,
-      "signal": "ja",
-      "filter": "nein",
-      "ausstieg": "nachziehen",
-      "nachzieh_atr": 3.0,
-      "mfe_r": 1.11,
-      "mae_r": -0.33
-    },
-    "COST": {
-      "symbol": "COST",
-      "strategie": "ruecksetzer_tag",
-      "lern": true,
-      "art": "tag",
-      "einstieg": 1049.162,
-      "stop": 1026.23466879722,
-      "ziel": 1096.1206624055603,
-      "menge": 0.103,
-      "zeit": "2026-12-23T15:23:16.171692+00:00",
-      "zeit_kerzen": 5,
-      "stop_order_id": "167ffdbe-97ce-445a-af19-ddd4c291d04f",
-      "bracket": false,
-      "bruchteil": true,
-      "trend": "AB",
+      "trend": "AUF",
       "rsi": 47.9,
-      "atr_pct": 1.85,
+      "atr_pct": 1.88,
       "ki": "keine",
-      "news": "Deutsche Bank Adjusts Price Target on Costco Wholesale to $1,155 From $1,082",
-      "punkte": 0.5636,
-      "info": "Trend ja Ruecklauf ja RSI ja Ausloeser ja",
-      "kerze_t": "2026-12-22T05:00:00+00:00",
-      "stop_start": 1026.23466879722,
+      "news": "",
+      "punkte": 0.571,
+      "info": "RSI2 3.6 (unter 15: ja), +16% ueber SMA200 (ja)",
+      "kerze_t": "2026-12-30T05:00:00+00:00",
+      "stop_start": 98.35710055008596,
       "signal": "ja",
-      "filter": "nein",
-      "ausstieg": "fest",
+      "filter": "ja",
+      "ausstieg": "regel",
       "nachzieh_atr": 3.0,
-      "mfe_r": 0.46,
-      "mae_r": -0.17
+      "regel": "schluss_ueber_sma",
+      "regel_sma": 5,
+      "version": "v5.1",
+      "eroeffnung_ein": 104.055
+    },
+    "VTRS": {
+      "symbol": "VTRS",
+      "strategie": "rsi2_tag",
+      "lern": false,
+      "art": "tag",
+      "einstieg": 19.036,
+      "stop": 17.501410341116806,
+      "ziel": Infinity,
+      "menge": 0.632,
+      "zeit": "2026-12-31T14:36:13.406898+00:00",
+      "zeit_kerzen": 10,
+      "stop_order_id": "f706249e-51d2-4648-a48e-20186752634a",
+      "bracket": false,
+      "bruchteil": true,
+      "trend": "AUF",
+      "rsi": 43.1,
+      "atr_pct": 2.69,
+      "ki": "keine",
+      "news": "",
+      "punkte": 0.4898,
+      "info": "RSI2 4.6 (unter 15: ja), +14% ueber SMA200 (ja)",
+      "kerze_t": "2026-12-30T05:00:00+00:00",
+      "stop_start": 17.501410341116806,
+      "signal": "ja",
+      "filter": "ja",
+      "ausstieg": "regel",
+      "nachzieh_atr": 3.0,
+      "regel": "schluss_ueber_sma",
+      "regel_sma": 5,
+      "version": "v5.1",
+      "eroeffnung_ein": 19.03
+    },
+    "META": {
+      "symbol": "META",
+      "strategie": "rsi2_tag",
+      "lern": false,
+      "art": "tag",
+      "einstieg": 701.214,
+      "stop": 635.6045236057585,
+      "ziel": Infinity,
+      "menge": 0.017,
+      "zeit": "2026-12-31T14:36:13.406898+00:00",
+      "zeit_kerzen": 10,
+      "stop_order_id": "5494e3fd-9725-4066-a1ae-f8a2e4bf2706",
+      "bracket": false,
+      "bruchteil": true,
+      "trend": "AUF",
+      "rsi": 57.0,
+      "atr_pct": 3.1,
+      "ki": "keine",
+      "news": "Meta Platforms Reaches Settlement with Michigan Attorney General Regarding Child-Safety Reforms",
+      "punkte": 0.3869,
+      "info": "RSI2 6.3 (unter 15: ja), +12% ueber SMA200 (ja)",
+      "kerze_t": "2026-12-30T05:00:00+00:00",
+      "stop_start": 635.6045236057585,
+      "signal": "ja",
+      "filter": "ja",
+      "ausstieg": "regel",
+      "nachzieh_atr": 3.0,
+      "regel": "schluss_ueber_sma",
+      "regel_sma": 5,
+      "version": "v5.1",
+      "eroeffnung_ein": 703.24
     }
   },
   "gesehen": {
-    "ETH/USD|breakout_1h|2026122409": "2026-12-24T10:21:45.763509+00:00",
-    "LINK/USD|breakout_1h|2026122409": "2026-12-24T10:21:45.763509+00:00",
-    "SOL/USD|breakout_1h|2026122412": "2026-12-24T13:36:31.509143+00:00",
-    "BTC/USD|breakout_1h|2026122412": "2026-12-24T13:36:31.509143+00:00",
-    "BTC/USD|breakout_1h|2026122413": "2026-12-24T14:26:20.552144+00:00",
     "XRP/USD|breakout_1h|2026122414": "2026-12-24T15:22:13.108095+00:00",
     "BTC/USD|breakout_1h|2026122414": "2026-12-24T15:22:13.108095+00:00",
     "AVAX/USD|breakout_1h|2026122414": "2026-12-24T15:22:13.108095+00:00",
@@ -158,11 +159,55 @@
     "V|trend_tag|2026123005": "2026-12-31T09:48:00.962573+00:00",
     "PG|trend_tag|2026123005": "2026-12-31T09:48:00.962573+00:00",
     "SETH|trend_tag|2026123005": "2026-12-31T09:48:00.962573+00:00",
-    "SH|ruecksetzer_tag|2026123005": "2026-12-31T09:48:00.962573+00:00"
+    "SH|ruecksetzer_tag|2026123005": "2026-12-31T09:48:00.962573+00:00",
+    "COST|trend_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "EW|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "VTRS|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "PSQ|ruecksetzer_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "META|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "BAX|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "WAT|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "HAS|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "CCI|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "AMT|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "HD|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "SWK|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "ABNB|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "MAS|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "VRTX|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "IR|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "ARES|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "FTV|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "PG|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "TXN|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "SHW|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "CL|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "ULTA|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "PSA|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "EXR|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "J|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "SKYD|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "AAPL|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "HSIC|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "MNST|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "BF.B|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "AEE|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "AME|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "BLK|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "BXP|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "CHD|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "ES|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "EVRG|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "ISRG|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "MPWR|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "RL|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "SWKS|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "UDR|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00",
+    "VMRK|rsi2_tag|2026123005": "2026-12-31T14:36:13.406898+00:00"
   },
   "tag": {
     "datum": "2026-12-31",
-    "einstiege": 0,
+    "einstiege": 3,
     "lern": false,
     "start_equity": 481.93
   },
@@ -178,21 +223,51 @@
   },
   "assets": {
     "_datum": "2026-12-31",
-    "SHIB/USD": {
+    "ETH/USDC": {
       "ok": true,
-      "min_qty": 328947.368421052,
+      "min_qty": 0.000713297,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
-    "USDG/USD": {
+    "BONK/USD": {
       "ok": true,
-      "min_qty": 1.00001,
+      "min_qty": 515463.917525773,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
-    "LTC/BTC": {
+    "LINK/BTC": {
       "ok": true,
-      "min_qty": 1408.807866783,
+      "min_qty": 6668.00026672,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "BTC/USDC": {
+      "ok": true,
+      "min_qty": 2.2145e-05,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "DOT/USDC": {
+      "ok": true,
+      "min_qty": 1.188354129,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "UNI/BTC": {
+      "ok": true,
+      "min_qty": 8820.675663755,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "BAT/USDC": {
+      "ok": true,
+      "min_qty": 14.654161781,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "DOT/USD": {
+      "ok": true,
+      "min_qty": 1.816939692,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
@@ -202,21 +277,27 @@
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
-    "BCH/USDT": {
+    "CRV/USDC": {
       "ok": true,
-      "min_qty": 0.003811411,
+      "min_qty": 2.737363645,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
-    "DOGE/USDT": {
+    "PEPE/USD": {
       "ok": true,
-      "min_qty": 11.606313834,
+      "min_qty": 246305.418719211,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
-    "ETH/USD": {
+    "LTC/BTC": {
       "ok": true,
-      "min_qty": 0.000651423,
+      "min_qty": 1408.807866783,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "SHIB/USDT": {
+      "ok": true,
+      "min_qty": 86880.973066898,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
@@ -226,9 +307,117 @@
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
-    "AVAX/USDT": {
+    "DOGE/USDC": {
       "ok": true,
-      "min_qty": 0.040273862,
+      "min_qty": 12.421789309,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "BCH/USD": {
+      "ok": true,
+      "min_qty": 0.005291845,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "LINK/USDC": {
+      "ok": true,
+      "min_qty": 0.134084204,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "LDO/USD": {
+      "ok": true,
+      "min_qty": 4.358407086,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "ARB/USD": {
+      "ok": true,
+      "min_qty": 9.97008973,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "TRUMP/USD": {
+      "ok": true,
+      "min_qty": 1.315611173,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "PAXG/USD": {
+      "ok": true,
+      "min_qty": 0.000282947,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "UNI/USDT": {
+      "ok": true,
+      "min_qty": 0.145866153,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "USDC/USD": {
+      "ok": true,
+      "min_qty": 1.00050025,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "BTC/USD": {
+      "ok": true,
+      "min_qty": 1.9608e-05,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "BTC/USDT": {
+      "ok": true,
+      "min_qty": 1.9757e-05,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "POL/USD": {
+      "ok": true,
+      "min_qty": 17.93754148,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "DOGE/USDT": {
+      "ok": true,
+      "min_qty": 11.606313834,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "XTZ/USD": {
+      "ok": true,
+      "min_qty": 5.58347292,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "AVAX/USDC": {
+      "ok": true,
+      "min_qty": 0.141043723,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "BAT/USD": {
+      "ok": true,
+      "min_qty": 14.469686007,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "LTC/USDT": {
+      "ok": true,
+      "min_qty": 0.017903019,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "UNI/USDC": {
+      "ok": true,
+      "min_qty": 0.167254846,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "AAVE/USD": {
+      "ok": true,
+      "min_qty": 0.010217051,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
@@ -244,33 +433,9 @@
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
-    "UNI/BTC": {
+    "ETH/USD": {
       "ok": true,
-      "min_qty": 8820.675663755,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "XTZ/USD": {
-      "ok": true,
-      "min_qty": 5.58347292,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "YFI/USD": {
-      "ok": true,
-      "min_qty": 0.000693188,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "DOGE/USDC": {
-      "ok": true,
-      "min_qty": 12.421789309,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "SKY/USD": {
-      "ok": true,
-      "min_qty": 23.126199671,
+      "min_qty": 0.000606153,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
@@ -280,39 +445,111 @@
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
-    "DOT/USD": {
+    "BCH/USDC": {
       "ok": true,
-      "min_qty": 1.936295866,
+      "min_qty": 0.004109358,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
-    "LDO/USD": {
+    "HYPE/USD": {
       "ok": true,
-      "min_qty": 4.79519713,
+      "min_qty": 0.015344954,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
-    "ARB/USD": {
+    "AAVE/USDC": {
       "ok": true,
-      "min_qty": 10.638162066,
+      "min_qty": 0.007944704,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
-    "CRV/USD": {
+    "LINK/USDT": {
       "ok": true,
-      "min_qty": 7.378984651,
+      "min_qty": 0.078907914,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
-    "CRV/USDC": {
+    "LTC/USDC": {
       "ok": true,
-      "min_qty": 2.737363645,
+      "min_qty": 0.020605386,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "ONDO/USD": {
+      "ok": true,
+      "min_qty": 7.147887366,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "USDG/USD": {
+      "ok": true,
+      "min_qty": 1.00001,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "FIL/USD": {
+      "ok": true,
+      "min_qty": 2.306964726,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "XTZ/USDC": {
+      "ok": true,
+      "min_qty": 4.08830744,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "SKY/USD": {
+      "ok": true,
+      "min_qty": 23.126199671,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "LTC/USD": {
+      "ok": true,
+      "min_qty": 0.024238839,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "BCH/BTC": {
+      "ok": true,
+      "min_qty": 235.21663452,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "YFI/USD": {
+      "ok": true,
+      "min_qty": 0.000693188,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
     "SOL/USD": {
       "ok": true,
-      "min_qty": 0.016899113,
+      "min_qty": 0.01625884,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "RENDER/USD": {
+      "ok": true,
+      "min_qty": 0.990099009,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "SHIB/USD": {
+      "ok": true,
+      "min_qty": 331125.827814569,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "USDT/USDC": {
+      "ok": true,
+      "min_qty": 1.003009027,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "UNI/USD": {
+      "ok": true,
+      "min_qty": 0.199123855,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
@@ -328,51 +565,9 @@
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
-    "FIL/USD": {
+    "CRV/USD": {
       "ok": true,
-      "min_qty": 2.306964726,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "BTC/USD": {
-      "ok": true,
-      "min_qty": 2.0819e-05,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "BONK/USD": {
-      "ok": true,
-      "min_qty": 531914.893617021,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "AAVE/USDC": {
-      "ok": true,
-      "min_qty": 0.007944704,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "XTZ/USDC": {
-      "ok": true,
-      "min_qty": 4.08830744,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "USDC/USD": {
-      "ok": true,
-      "min_qty": 1.0,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "ETH/USDT": {
-      "ok": true,
-      "min_qty": 0.00064,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "LINK/USD": {
-      "ok": true,
-      "min_qty": 0.135424284,
+      "min_qty": 7.378984651,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
@@ -382,81 +577,63 @@
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
+    "SUSHI/USD": {
+      "ok": true,
+      "min_qty": 7.501875468,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "BCH/USDT": {
+      "ok": true,
+      "min_qty": 0.003811411,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "AVAX/USD": {
+      "ok": true,
+      "min_qty": 0.17314818,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "GRT/USD": {
+      "ok": true,
+      "min_qty": 74.76635514,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "AVAX/USDT": {
+      "ok": true,
+      "min_qty": 0.040273862,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "DOGE/USD": {
+      "ok": true,
+      "min_qty": 20.876826722,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "LINK/USD": {
+      "ok": true,
+      "min_qty": 0.12733987,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "ADA/USD": {
+      "ok": true,
+      "min_qty": 7.766025192,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
     "SOL/USDT": {
       "ok": true,
       "min_qty": 0.016131113,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
-    "POL/USD": {
+    "XRP/USD": {
       "ok": true,
-      "min_qty": 17.93754148,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "BTC/USDT": {
-      "ok": true,
-      "min_qty": 1.9757e-05,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "LTC/USDC": {
-      "ok": true,
-      "min_qty": 0.020605386,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "BTC/USDC": {
-      "ok": true,
-      "min_qty": 2.2145e-05,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "UNI/USDT": {
-      "ok": true,
-      "min_qty": 0.145866153,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "TRUMP/USD": {
-      "ok": true,
-      "min_qty": 1.311613021,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "BCH/USD": {
-      "ok": true,
-      "min_qty": 0.005577804,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "ETH/USDC": {
-      "ok": true,
-      "min_qty": 0.000713297,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "RENDER/USD": {
-      "ok": true,
-      "min_qty": 1.00726439,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "UNI/USDC": {
-      "ok": true,
-      "min_qty": 0.167254846,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "BAT/USD": {
-      "ok": true,
-      "min_qty": 15.832235051,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "ADA/USD": {
-      "ok": true,
-      "min_qty": 8.143322475,
+      "min_qty": 1.306506401,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
@@ -466,51 +643,9 @@
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
-    "AVAX/USD": {
-      "ok": true,
-      "min_qty": 0.182315405,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "DOGE/USD": {
-      "ok": true,
-      "min_qty": 21.781509676,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "BCH/BTC": {
-      "ok": true,
-      "min_qty": 235.21663452,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
     "WIF/USD": {
       "ok": true,
-      "min_qty": 8.683570684,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "PAXG/USD": {
-      "ok": true,
-      "min_qty": 0.000283644,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "AAVE/USD": {
-      "ok": true,
-      "min_qty": 0.010916196,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "LINK/BTC": {
-      "ok": true,
-      "min_qty": 6668.00026672,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "UNI/USD": {
-      "ok": true,
-      "min_qty": 0.219968764,
+      "min_qty": 8.278145695,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
@@ -520,99 +655,9 @@
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
-    "SHIB/USDT": {
+    "ETH/USDT": {
       "ok": true,
-      "min_qty": 86880.973066898,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "XRP/USD": {
-      "ok": true,
-      "min_qty": 1.333955846,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "USDT/USDC": {
-      "ok": true,
-      "min_qty": 1.003009027,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "LTC/USDT": {
-      "ok": true,
-      "min_qty": 0.017903019,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "AVAX/USDC": {
-      "ok": true,
-      "min_qty": 0.141043723,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "GRT/USD": {
-      "ok": true,
-      "min_qty": 76.394194041,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "SUSHI/USD": {
-      "ok": true,
-      "min_qty": 7.838219156,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "PEPE/USD": {
-      "ok": true,
-      "min_qty": 265957.44680851,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "BAT/USDC": {
-      "ok": true,
-      "min_qty": 14.654161781,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "DOT/USDC": {
-      "ok": true,
-      "min_qty": 1.188354129,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "HYPE/USD": {
-      "ok": true,
-      "min_qty": 0.015430122,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "LINK/USDT": {
-      "ok": true,
-      "min_qty": 0.078907914,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "ONDO/USD": {
-      "ok": true,
-      "min_qty": 6.861534239,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "BCH/USDC": {
-      "ok": true,
-      "min_qty": 0.004109358,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "LINK/USDC": {
-      "ok": true,
-      "min_qty": 0.134084204,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "LTC/USD": {
-      "ok": true,
-      "min_qty": 0.02534276,
+      "min_qty": 0.00064,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
@@ -771,11 +816,1903 @@
     "SETH": {
       "ok": true,
       "bruchteil": false
+    },
+    "A": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ABBV": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ABNB": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ABT": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ACGL": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ACN": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ADI": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ADM": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ADP": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ADSK": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "AEE": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "AEP": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "AES": {
+      "ok": false,
+      "bruchteil": false
+    },
+    "AFL": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "AIG": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "AIZ": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "AJG": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "AKAM": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ALB": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ALGN": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ALL": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ALLE": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "AMAT": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "AMCR": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "AME": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "AMGN": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "AMP": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "AMT": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ANET": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "AON": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "AOS": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "APA": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "APD": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "APH": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "APO": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "APP": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "APTV": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ARE": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ARES": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ATO": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "AVY": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "AWK": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "AXON": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "AXP": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "AZO": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "BA": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "BALL": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "BAX": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "BBY": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "BDX": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "BE": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "BEN": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "BF.B": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "BG": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "BIIB": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "BKNG": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "BKR": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "BLK": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "BMY": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "BNY": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "BR": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "BRK.B": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "BRO": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "BSX": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "BX": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "BXP": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "C": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CAH": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CARR": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CASY": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CAT": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CB": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CBOE": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CBRE": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CCI": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CCL": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CDNS": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CDW": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CEG": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CF": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CFG": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CHD": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CHRW": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CHTR": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CI": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CIEN": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CINF": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CL": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CLX": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CMCSA": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CME": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CMG": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CMI": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CMS": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CNC": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CNP": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "COF": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "COHR": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "COIN": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "COO": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "COP": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "COR": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CPAY": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CPRT": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CPT": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CRH": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CRL": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CRWD": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CSCO": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CSGP": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CSX": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CTAS": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CTSH": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CVNA": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "CVS": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "D": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "DAL": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "DASH": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "DD": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "DDOG": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "DE": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "DECK": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "DELL": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "DG": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "DGX": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "DHI": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "DHR": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "DIS": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "DLR": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "DLTR": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "DOC": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "DOV": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "DOW": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "DPZ": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "DRI": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "DTE": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "DUK": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "DVA": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "DVN": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "DXCM": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "EBAY": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ECHO": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ECL": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ED": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "EFX": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "EG": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "EIX": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "EL": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ELV": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "EME": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "EMR": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "EOG": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "EQIX": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "EQT": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ERIE": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ES": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ESS": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ETN": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ETR": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "EVRG": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "EW": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "EXC": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "EXE": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "EXPD": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "EXPE": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "EXR": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "F": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "FANG": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "FAST": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "FCX": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "FDS": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "FDX": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "FE": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "FERG": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "FFIV": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "FICO": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "FIS": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "FISV": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "FITB": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "FIX": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "FLEX": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "FOX": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "FOXA": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "FRT": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "FSLR": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "FTNT": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "FTV": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "GD": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "GDDY": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "GE": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "GEHC": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "GEN": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "GEV": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "GILD": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "GIS": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "GL": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "GLW": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "GM": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "GNRC": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "GOOG": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "GPC": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "GPN": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "GRMN": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "GS": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "GWW": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "HAL": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "HAS": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "HBAN": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "HCA": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "HIG": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "HII": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "HLT": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "HON": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "HOOD": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "HPE": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "HPQ": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "HRL": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "HSIC": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "HST": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "HSY": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "HUBB": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "HUM": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "HWM": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "IBKR": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "IBM": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ICE": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "IDXX": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "IEX": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "IFF": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ILMN": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "INCY": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "INTC": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "INTU": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "INVH": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "IP": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "IQV": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "IR": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "IRM": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ISRG": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "IT": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ITW": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "IVZ": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "J": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "JBHT": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "JBL": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "JCI": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "JKHY": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "KDP": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "KEY": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "KEYS": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "KHC": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "KIM": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "KKR": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "KLAC": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "KMB": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "KMI": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "KR": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "KVUE": {
+      "ok": false,
+      "bruchteil": false
+    },
+    "L": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "LDOS": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "LEN": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "LH": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "LHX": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "LII": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "LIN": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "LITE": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "LMT": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "LNT": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "LOW": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "LRCX": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "LULU": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "LUV": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "LVS": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "LYB": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "LYV": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "MAA": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "MAR": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "MAS": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "MCHP": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "MCK": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "MCO": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "MDLZ": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "MDT": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "MET": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "MGM": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "MKC": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "MLM": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "MMM": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "MNST": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "MO": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "MOS": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "MPC": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "MPWR": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "MRNA": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "MRSH": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "MRVL": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "MS": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "MSCI": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "MSI": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "MTB": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "MTD": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "MU": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "NCLH": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "NDAQ": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "NDSN": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "NEE": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "NEM": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "NI": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "NKE": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "NOC": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "NOW": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "NRG": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "NSC": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "NTAP": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "NTRS": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "NUE": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "NVR": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "NWS": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "NWSA": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "NXPI": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "O": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ODFL": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "OKE": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "OMC": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ON": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ORLY": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "OTIS": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "OXY": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "P": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "PANW": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "PAYX": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "PCAR": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "PCG": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "PEG": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "PFE": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "PFG": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "PGR": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "PH": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "PHM": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "PKG": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "PLD": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "PLTR": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "PM": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "PNC": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "PNR": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "PNW": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "PODD": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "PPG": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "PPL": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "PRU": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "PSA": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "PSX": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "PTC": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "PWR": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "PYPL": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "QCOM": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "RCL": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "RDDT": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "REG": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "REGN": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "RF": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "RJF": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "RL": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "RMD": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ROK": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ROL": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ROP": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ROST": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "RSG": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "RTX": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "RVTY": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "SBAC": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "SBUX": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "SCHW": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "SHW": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "SJM": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "SKYD": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "SLB": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "SMCI": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "SNA": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "SNDK": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "SNPS": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "SO": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "SOLV": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "SPG": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "SPGI": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "SRE": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "STE": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "STLD": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "STT": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "STX": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "STZ": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "SW": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "SWK": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "SWKS": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "SYF": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "SYK": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "SYY": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "T": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "TDG": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "TDY": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "TECH": {
+      "ok": false,
+      "bruchteil": false
+    },
+    "TEL": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "TER": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "TFC": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "TGT": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "TJX": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "TKO": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "TMO": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "TMUS": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "TPL": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "TPR": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "TRGP": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "TRMB": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "TROW": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "TRV": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "TSCO": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "TSN": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "TT": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "TTWO": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "TWLO": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "TXN": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "TXT": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "TYL": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "UAL": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "UBER": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "UDR": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "UHS": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ULTA": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "UNP": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "UPS": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "URI": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "USB": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "VEEV": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "VICI": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "VLO": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "VLTO": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "VMC": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "VMRK": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "VRSK": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "VRSN": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "VRT": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "VRTX": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "VST": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "VTR": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "VTRS": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "VZ": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "WAB": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "WAT": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "WDAY": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "WDC": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "WEC": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "WELL": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "WFC": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "WM": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "WMB": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "WRB": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "WSM": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "WST": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "WTW": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "WY": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "WYNN": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "XEL": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "XYL": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "XYZ": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "YUM": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ZBH": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ZBRA": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "ZTS": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "DIA": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "EFA": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "IEF": {
+      "ok": true,
+      "bruchteil": true
+    },
+    "VNQ": {
+      "ok": true,
+      "bruchteil": true
     }
   },
   "letzte_preise": {
-    "btc": 50827.3,
-    "spy": 729.65
+    "btc": 50860.5,
+    "spy": 726.18
   },
   "start_trade": "fertig",
   "abend": "2026-12-30",
@@ -792,84 +2729,84 @@
   "noten": {
     "strategien": {
       "breakout_tag": {
-        "backtest_r": 0.024,
-        "backtest_n": 1219,
+        "backtest_r": 0.043,
+        "backtest_n": 1268,
         "live_n": 9,
         "live_summe_r": -4.42,
-        "erwartung_r": -0.095,
-        "gewicht": 0.62,
+        "erwartung_r": -0.08,
+        "gewicht": 0.68,
         "ok": true
       },
       "breakout_4h": {
-        "backtest_r": -0.17,
-        "backtest_n": 384,
+        "backtest_r": -0.156,
+        "backtest_n": 372,
         "live_n": 0,
         "live_summe_r": 0,
-        "erwartung_r": -0.17,
-        "gewicht": 0.32,
+        "erwartung_r": -0.156,
+        "gewicht": 0.38,
         "ok": false
       },
       "breakout_1h": {
-        "backtest_r": -0.361,
-        "backtest_n": 1426,
+        "backtest_r": -0.355,
+        "backtest_n": 1377,
         "live_n": 0,
         "live_summe_r": 0,
-        "erwartung_r": -0.361,
+        "erwartung_r": -0.355,
         "gewicht": 0.25,
         "ok": false
       },
       "ruecksetzer_tag": {
-        "backtest_r": 0.032,
-        "backtest_n": 705,
+        "backtest_r": 0.028,
+        "backtest_n": 719,
         "live_n": 2,
         "live_summe_r": -1.91,
-        "erwartung_r": -0.03,
-        "gewicht": 0.88,
-        "ok": true
-      },
-      "ruecksetzer_4h": {
-        "backtest_r": -0.127,
-        "backtest_n": 76,
-        "live_n": 0,
-        "live_summe_r": 0,
-        "erwartung_r": -0.127,
-        "gewicht": 0.49,
-        "ok": false
-      },
-      "umkehr_tag": {
-        "backtest_r": -0.124,
-        "backtest_n": 181,
-        "live_n": 0,
-        "live_summe_r": 0,
-        "erwartung_r": -0.124,
-        "gewicht": 0.5,
-        "ok": false
-      },
-      "umkehr_4h": {
-        "backtest_r": 0.022,
-        "backtest_n": 96,
-        "live_n": 0,
-        "live_summe_r": 0,
-        "erwartung_r": 0.022,
-        "gewicht": 1.09,
-        "ok": true
-      },
-      "breakout_tag_lauf": {
-        "backtest_r": 0.162,
-        "backtest_n": 471,
-        "live_n": 10,
-        "live_summe_r": -6.17,
         "erwartung_r": -0.033,
         "gewicht": 0.87,
         "ok": true
       },
+      "ruecksetzer_4h": {
+        "backtest_r": -0.104,
+        "backtest_n": 74,
+        "live_n": 0,
+        "live_summe_r": 0,
+        "erwartung_r": -0.104,
+        "gewicht": 0.58,
+        "ok": false
+      },
+      "umkehr_tag": {
+        "backtest_r": -0.126,
+        "backtest_n": 176,
+        "live_n": 0,
+        "live_summe_r": 0,
+        "erwartung_r": -0.126,
+        "gewicht": 0.5,
+        "ok": false
+      },
+      "umkehr_4h": {
+        "backtest_r": 0.002,
+        "backtest_n": 80,
+        "live_n": 0,
+        "live_summe_r": 0,
+        "erwartung_r": 0.002,
+        "gewicht": 1.01,
+        "ok": true
+      },
+      "breakout_tag_lauf": {
+        "backtest_r": 0.202,
+        "backtest_n": 487,
+        "live_n": 10,
+        "live_summe_r": -6.17,
+        "erwartung_r": -0.003,
+        "gewicht": 0.99,
+        "ok": true
+      },
       "trend_tag": {
-        "backtest_r": 0.058,
-        "backtest_n": 398,
+        "backtest_r": 0.071,
+        "backtest_n": 423,
         "live_n": 1,
         "live_summe_r": -1.52,
-        "erwartung_r": 0.007,
-        "gewicht": 1.03,
+        "erwartung_r": 0.02,
+        "gewicht": 1.08,
         "ok": true
       },
       "breakout_ktag": {
@@ -889,6 +2826,15 @@
         "erwartung_r": -0.211,
         "gewicht": 0.25,
         "ok": false
+      },
+      "rsi2_tag": {
+        "backtest_r": 0.031,
+        "backtest_n": 11488,
+        "live_n": 0,
+        "live_summe_r": 0,
+        "erwartung_r": 0.031,
+        "gewicht": 1.12,
+        "ok": true
       }
     },
     "werte": {
@@ -945,12 +2891,24 @@
       "umkehr_4h": false,
       "breakout_tag_lauf": false,
       "trend_tag": false,
-      "breakout_ktag": true,
-      "trend_ktag": false
+      "breakout_ktag": false,
+      "trend_ktag": false,
+      "rsi2_tag": false
     }
   },
   "warnungen": {
     "nachzieh-BITI": "2026-12-17T05:43:34.865695+00:00",
     "absturz": "2026-12-17T06:56:01.863823+00:00"
+  },
+  "kern": {
+    "monat": "2026-11",
+    "ziel": {
+      "SPY": 0.17,
+      "EFA": 0.0,
+      "IEF": 0.0,
+      "GLD": 0.0,
+      "VNQ": 0.17
+    },
+    "fertig": true
   }
 }

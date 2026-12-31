@@ -3,6 +3,33 @@
 Der Bot schreibt hier jeden Einstieg und jeden fertigen Trade rein. Claude ergaenzt am Sonntag die Analyse.
 
 <!-- NEU -->
+## Einstieg META rsi2_tag | 31.12.2026 15:36
+0.017 zu 701,21 · Stop 635,60 · Ziel Erholung (max. 10 Tage) · RSI2 6.3 (unter 15: ja), +12% ueber SMA200 (ja) · Markt-Filter AUF · RSI 57.0 · ATR 3.1 % · KI keine
+
+
+## Einstieg VTRS rsi2_tag | 31.12.2026 15:36
+0.632 zu 19,04 · Stop 17,50 · Ziel Erholung (max. 10 Tage) · RSI2 4.6 (unter 15: ja), +14% ueber SMA200 (ja) · Markt-Filter AUF · RSI 43.1 · ATR 2.69 % · KI keine
+
+
+## Einstieg EW rsi2_tag | 31.12.2026 15:36
+0.115 zu 104,18 · Stop 98,36 · Ziel Erholung (max. 10 Tage) · RSI2 3.6 (unter 15: ja), +16% ueber SMA200 (ja) · Markt-Filter AUF · RSI 47.9 · ATR 1.88 % · KI keine
+
+
+## #16 COST ruecksetzer_tag (Lern-Trade) | 31.12.2026 15:36 | +0.18R (+0.42 $)
+Einstieg 1.049 · Stop 1.026 · Ziel 1.096 · Ausstieg 1.053 (Experiment beendet (v4)) · MFE 0.46R · MAE -0.17R · KI keine
+Warum rein: Trend ja Ruecklauf ja RSI ja Ausloeser ja
+
+
+## #15 V trend_tag (Lern-Trade) | 31.12.2026 15:36 | +0.60R (+1.44 $)
+Einstieg 430,06 · Stop 413,25 · Ziel zieht nach · Ausstieg 440,14 (Experiment beendet (v4)) · MFE 1.11R · MAE -0.33R · KI keine
+Warum rein: Trend +75%/Jahr, Gleichmaessig R2 0.78, Tempo ja Gleichm. ja Ebenen ja Abstand ja
+
+
+## #14 MA trend_tag (Lern-Trade) | 31.12.2026 15:36 | +0.74R (+1.76 $)
+Einstieg 653,55 · Stop 627,74 · Ziel zieht nach · Ausstieg 672,66 (Experiment beendet (v4)) · MFE 1.26R · MAE -0.21R · KI keine
+Warum rein: Trend +72%/Jahr, Gleichmaessig R2 0.72, Tempo ja Gleichm. ja Ebenen ja Abstand ja
+
+
 ## Einstieg COST ruecksetzer_tag (Lern-Trade, halbes Risiko) | 23.12.2026 16:23
 0.103 zu 1.049 · Stop 1.026 · Ziel 1.096 · Trend ja Ruecklauf ja RSI ja Ausloeser ja · Markt-Filter AB · RSI 47.9 · ATR 1.85 % · KI keine
 
