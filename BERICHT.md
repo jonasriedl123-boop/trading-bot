@@ -1,13 +1,13 @@
 # Bericht – Trading-Bot v5.1
 
-Stand: **31.12.2026 17:35** Wien · Paper-Konto · automatisch geschrieben
+Stand: **31.12.2026 18:06** Wien · Paper-Konto · automatisch geschrieben
 
 | | Wert |
 |---|---|
-| Konto | **480,23 $** (-3.9% seit Start 26.11.2026) |
+| Konto | **480,27 $** (-3.9% seit Start 26.11.2026) |
 | Ziel (+50 % in 1 Monat, sehr hoch) | 749,85 $ |
 | Echtgeld-Regel | 0/30 Trades seit v4, Summe +0.00 $ → noch nicht |
-| Bitcoin halten | -18.9% |
+| Bitcoin halten | -19.4% |
 | S&P 500 (SPY) halten | +0.6% |
 | Markt-Filter | Bitcoin über 200-Tage-Schnitt: False · SPY: False · SPY höher als vor 20 Tagen: False |
 | KI-Ampel | keine gültige |
@@ -25,11 +25,11 @@ Stand: **31.12.2026 17:35** Wien · Paper-Konto · automatisch geschrieben
 
 | ETF | Regel sagt | Wert jetzt | Plus/Minus |
 |---|---|---|---|
-| SPY | halten | 81.29 $ | -0.57 $ |
+| SPY | halten | 81.32 $ | -0.54 $ |
 | EFA | Bargeld | – | – |
 | IEF | Bargeld | – | – |
 | GLD | Bargeld | – | – |
-| VNQ | halten | 81.52 $ | -0.34 $ |
+| VNQ | halten | 81.49 $ | -0.37 $ |
 
 ## Trades
 ```

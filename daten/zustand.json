@@ -102,7 +102,7 @@
       "version": "v5.1",
       "eroeffnung_ein": 703.24,
       "mfe_r": 0.0,
-      "mae_r": -0.08
+      "mae_r": -0.09
     }
   },
   "gesehen": {
@@ -2718,8 +2718,8 @@
     }
   },
   "letzte_preise": {
-    "btc": 49345.1,
-    "spy": 721.0
+    "btc": 49041.872,
+    "spy": 721.235
   },
   "start_trade": "fertig",
   "abend": "2026-12-30",
