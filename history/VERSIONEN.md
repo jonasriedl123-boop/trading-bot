@@ -12,3 +12,4 @@ Wird es schlechter → `python3 lernen.py zurueck history/<datei>`.
 | 2026-12-17 | config-2026-12-17-2156.json | vor v3.4: nur Code-Fix (Stop-Absturz 'order pending cancel'), Strategie gleich |
 | 2026-12-17 | config-2026-12-17-2217.json | vor v3.5: mehr Lern-Trades (Wunsch Jonas 17.12.) |
 | 2026-12-20 | config-2026-12-20-2323.json | vor v3.6: Kauf-am-Hoch-Strategien nur Schatten, max 1 pro Branche (Analyse 21.12.) |
+| 2026-12-28 | config-2026-12-28-1655.json | vor v4 (Profi-Modus): Kopie der letzten v3.6-Einstellungen |

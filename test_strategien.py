@@ -194,6 +194,127 @@ def test_noten_bevorzugen_gute_strategien():
                       "filter": "ja"}).startswith("Pech: war schon")
 
 
+def _tag_reihe(schluesse, t0=datetime(2020, 1, 1, tzinfo=timezone.utc)):
+    out = []
+    for i, c in enumerate(schluesse):
+        o = schluesse[i - 1] if i else c
+        out.append({"t": t0 + timedelta(days=i), "o": o, "h": max(o, c) * 1.003, "l": min(o, c) * 0.997, "c": c, "v": 1})
+    return out
+
+
+def test_rsi2_signal():
+    """v4 rsi2_tag: Kauf nur bei Ruecksetzer (RSI2 unter rsi_max) UND Schluss ueber dem 200-Tage-Schnitt."""
+    s = CFG["strategien"]["rsi2_tag"]
+    auf = [100 * 1.002 ** i for i in range(260)]
+    k = _tag_reihe(auf + [auf[-1] * 0.98, auf[-1] * 0.96])  # Aufwaertstrend, 2 Tage runter
+    sg = st.signal("rsi2_tag", st.vorberechnen(k), len(k) - 1, s)
+    assert sg["signal"], sg
+    assert 0 < sg["staerke"] <= 1 and "RSI2" in sg["info"], sg
+    k2 = _tag_reihe(auf + [auf[-1] * 1.01, auf[-1] * 1.02])  # kein Ruecksetzer
+    assert not st.signal("rsi2_tag", st.vorberechnen(k2), len(k2) - 1, s)["signal"]
+    ab = [100 * 0.998 ** i for i in range(260)]
+    k3 = _tag_reihe(ab + [ab[-1] * 0.98, ab[-1] * 0.96])  # Ruecksetzer, aber Abwaertstrend (unter SMA200)
+    assert not st.signal("rsi2_tag", st.vorberechnen(k3), len(k3) - 1, s)["signal"]
+    # Rangliste: tieferer Ruecksetzer + staerkerer Trend = mehr Staerke
+    k4 = _tag_reihe([100 * 1.004 ** i for i in range(260)] + [100 * 1.004 ** 259 * 0.97, 100 * 1.004 ** 259 * 0.93])
+    assert st.signal("rsi2_tag", st.vorberechnen(k4), len(k4) - 1, s)["staerke"] > sg["staerke"]
+    assert st.punkte(sg, None, 0, nur_staerke=True, gewicht=2.0) == round(sg["staerke"] * 2, 4)
+
+
+def test_regel_ausstieg_backtest():
+    """v4: Regel 'Schluss ueber 5-Tage-Schnitt' -> Verkauf zur Eroeffnung DANACH. Stop wird vorher geprueft,
+    Zeitstop nach zeit_kerzen Kerzen (ab der Kauf-Kerze), kein Blick in die Zukunft."""
+    s = {"ausstieg": "regel", "regel": "schluss_ueber_sma", "regel_sma": 5, "stop_atr": 3.0}
+    auf = [100 * 1.002 ** i for i in range(260)]
+    basis = auf + [auf[-1] * 0.97, auf[-1] * 0.95]  # Signal am Ende
+    k = _tag_reihe(basis + [auf[-1] * 0.955, auf[-1] * 1.0, auf[-1] * 1.01, auf[-1] * 1.02])
+    ind = st.vorberechnen(k)
+    j0 = len(basis)  # Kauf-Kerze (Eroeffnung)
+    assert st.ausstieg_preise(100, 2, s) == (94.0, float("inf"))
+    v = st.ausstieg_verlauf(ind, j0, k[j0]["o"], k[j0]["o"] - 10, float("inf"), 10, s)
+    regel_kerze = next(j for j in range(j0, len(k)) if st.regel_erfuellt(ind, j, s))
+    assert v[1] == "Regel" and v[2] == regel_kerze + 1 and v[0] == k[regel_kerze + 1]["o"], (v, regel_kerze)
+    # Stop zuerst: Kerze faellt durch den Stop, bevor die Regel greift
+    k2 = [dict(x) for x in k]
+    k2[j0] = dict(k2[j0], l=k2[j0]["o"] * 0.5)
+    v2 = st.ausstieg_verlauf(st.vorberechnen(k2), j0, k[j0]["o"], k[j0]["o"] * 0.9, float("inf"), 10, s)
+    assert v2[1] == "Stop" and v2[2] == j0, v2
+    # Zeitstop: Kurs faellt langsam weiter (nie ueber dem 5-Tage-Schnitt) -> nach 3 Kerzen raus zur Eroeffnung
+    k3 = _tag_reihe(basis + [auf[-1] * 0.95 * 0.997 ** (i + 1) for i in range(6)])
+    v3 = st.ausstieg_verlauf(st.vorberechnen(k3), j0, k3[j0]["o"], k3[j0]["o"] * 0.5, float("inf"), 3, s)
+    assert v3[1] == "Zeit" and v3[2] == j0 + 3, v3
+    # Regel an der letzten Kerze -> Verkauf erst morgen -> "noch offen"
+    k4 = _tag_reihe(basis + [auf[-1] * 1.05])
+    assert st.ausstieg_verlauf(st.vorberechnen(k4), j0, k4[j0]["o"], k4[j0]["o"] * 0.5, float("inf"), 10, s) is None
+
+
+def test_simuliere_ueberlappend_und_markt_20():
+    """v4: ueberlappend = jedes Signal ein Trade (fuers Depot); normal max. 1 Trade pro Wert gleichzeitig."""
+    k = fake_kerzen(1500, seed=11, drift=0.0008, vola=0.02)
+    ind = st.vorberechnen(k)
+    s = CFG["strategien"]["rsi2_tag"]
+    a = st.simuliere(k, ind, "rsi2_tag", s)
+    b = st.simuliere(k, ind, "rsi2_tag", s, ueberlappend=True)
+    assert a and len(b) >= len(a) and a[0] == b[0]
+    assert all(t["aus_wann"] in ("open", "spaeter") and 0 <= t["staerke"] <= 1 for t in b)
+    for x, y in zip(a, a[1:]):
+        assert y["ein_t"] > x["aus_t"] or (y["ein_t"] >= x["aus_t"] and x["aus_wann"] == "open")
+    kk = _tag_reihe([100 + i for i in range(30)])
+    assert st.plus_20(st.vorberechnen(kk)) is True
+    assert st.plus_20(st.vorberechnen(_tag_reihe([130 - i for i in range(30)]))) is False
+    assert st.plus_20(st.vorberechnen(_tag_reihe([100] * 10))) is None
+
+
+def test_depot_und_zwillinge():
+    """v4 backtest.depot: nie mehr als max. Positionen, nie mehr Geld als da ist, 1 Position pro Wert.
+    Zwillinge sind genau so lange im Markt wie die echten Trades (fair)."""
+    import backtest as bt
+    t0 = datetime(2021, 1, 4, tzinfo=timezone.utc)
+    serien = {}
+    for n in range(10):
+        serien[f"W{n}"] = [{"t": t0 + timedelta(days=i), "o": 100.0, "h": 101.0, "l": 99.0, "c": 100.0, "v": 1}
+                           for i in range(400)]
+    trades = []
+    for n in range(10):
+        for d in range(1, 300, 7):
+            trades.append({"symbol": f"W{n}", "ein_t": t0 + timedelta(days=d), "aus_t": t0 + timedelta(days=d + 3),
+                           "ein": 100.0, "aus": 101.0, "stop": 94.0, "r": 1 / 6, "kerzen": 4, "grund": "Regel",
+                           "aus_wann": "open", "staerke": n / 10, "sig_t": t0 + timedelta(days=d - 1)})
+    d = bt.depot(trades, serien, "aktien")
+    assert d["n"] > 0 and d["ertrag"] > 0 and d["absturz"] < 0.001, d  # nur die Gebuehr beim Kauf
+    # pro Tag max. 6 neue (10 Signale gleichzeitig) -> genau 6 genommen, die staerksten zuerst
+    erster_tag = [t for t in trades if t["ein_t"] == t0 + timedelta(days=1)]
+    assert len(erster_tag) == 10
+    d1 = bt.depot(erster_tag, serien, "aktien")
+    assert d1["n"] == 6, d1
+    # Zwillinge (fair): gleicher Signal-Tag, gleich lange im Markt. Flacher Kurs -> genau 0 % minus Gebuehr
+    zw = bt.zwillinge(trades[:20], serien, "aktien", anzahl=2)
+    assert len(zw) == 2 and all(abs(x - (-20 * 2 * bt.GEBUEHR["aktien"])) < 1e-9 for x in zw), zw
+    # Zwilling bleibt GENAU so lange drin: Kurs steigt jeden Tag um 1 -> Zwilling gewinnt dauer Tage (nicht mehr)
+    steigend = {"S": [{"t": t0 + timedelta(days=i), "o": 100.0 + i, "h": 101.0 + i, "l": 99.0 + i, "c": 100.0 + i,
+                       "v": 1} for i in range(50)]}
+    tr = [{"symbol": "S", "ein_t": t0 + timedelta(days=11), "aus_t": t0 + timedelta(days=14), "kerzen": 4,
+           "aus_wann": "open", "sig_t": t0 + timedelta(days=10)}]
+    zw2 = bt.zwillinge(tr, steigend, "aktien", anzahl=1)
+    assert abs(zw2[0] - ((114 - 111) / 111 - 2 * bt.GEBUEHR["aktien"])) < 1e-9, zw2
+    # trend=True: nur Werte ueber dem 200-Tage-Schnitt am Signal-Tag (hier: keiner) -> kein Zwilling
+    assert bt.zwillinge(tr, steigend, "aktien", anzahl=1, inds={"S": st.vorberechnen(steigend["S"])},
+                        trend=True) == [0.0]
+    # HART-Pause: 3 Verluste in Folge beim Verkauf zur Eroeffnung -> an dem Tag keine Kaeufe
+    tag = t0 + timedelta(days=20)
+    verluste = [{"symbol": f"V{n}", "ein_t": t0 + timedelta(days=10 + n), "aus_t": tag, "ein": 100.0, "aus": 95.0,
+                 "stop": 94.0, "r": -5 / 6, "kerzen": 5, "grund": "Regel", "aus_wann": "open", "staerke": 0.5}
+                for n in range(3)]
+    neu = {"symbol": "N", "ein_t": tag, "aus_t": tag + timedelta(days=2), "ein": 100.0, "aus": 101.0, "stop": 94.0,
+           "r": 1 / 6, "kerzen": 3, "grund": "Regel", "aus_wann": "open", "staerke": 0.9}
+    ser = dict({f"V{n}": serien["W0"] for n in range(3)}, N=serien["W0"])
+    d3 = bt.depot(verluste + [neu], ser, "aktien")
+    assert d3["n"] == 3 and d3["pause_tage"] == 1, d3  # "N" wurde wegen der Pause nicht gekauft
+    gewinn = [dict(verluste[0], aus=110.0)] + verluste[1:]
+    d4 = bt.depot(gewinn + [neu], ser, "aktien")
+    assert d4["n"] == 4 and d4["pause_tage"] == 0, d4
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

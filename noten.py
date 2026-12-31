@@ -114,7 +114,7 @@ def urteil(t):
         return "Glück: Gewinn ohne volles Signal" if r > 0 else "Fehler: kein volles Signal"
     if gegen_filter:
         return "Glück: Gewinn gegen den Markt-Trend" if r > 0 else "Fehler: gegen den Markt-Trend gekauft"
-    if r > 0 and (grund.startswith("Ziel") or grund.startswith("Nachzieh")):
+    if r > 0 and (grund.startswith("Ziel") or grund.startswith("Nachzieh") or grund == "Regel"):
         return "Können: Plan ging auf"
     if r > 0:
         return "Glück: im Plus über Zeit-Ausstieg"

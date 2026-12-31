@@ -31,6 +31,14 @@
 | 17.12.2026 | **v3.5 (Wunsch Jonas)**: Lern-Trades bis 4×/Tag (10/14/18/21 Uhr), max. 3 offen, auch gegen den Markt-Filter und während der Verlust-Pause; weiter nur volle Signale + halbes Risiko | 3×/Tag, nur mit Filter → 4×/Tag ohne Filter | Bot hat seit 09.12. kaum gehandelt, Test soll weitergehen. Achtung: Schatten gegen den Filter waren −22R → genau beobachten. |
 | 21.12.2026 | **v3.6 (Analyse + Wunsch Jonas)**: breakout_tag, breakout_tag_lauf, breakout_4h, trend_tag → `nur_schatten` | echt/Lern → nur Schatten | Schatten seit 26.11.: diese 4 = 54 Trades, 6 Treffer, −47R (breakout_tag 20 Trades Ø −0,76R → Lern-Regel „≥15 Trades, < −0,3R“; breakout_tag_lauf hat dieselbe Einstiegs-Regel; trend_tag 0 von 11). Echt: SETH, SH, TSLA, MA, V = alle Kauf-am-Hoch. Umkehr/Rücksetzer Tag: Ø −0,26R bis +1,6R. Ausnahme zur 1-pro-Woche-Regel, weil Jonas es ausdrücklich will. |
 | 21.12.2026 | v3.6: `max_pro_branche` 1 + `branchen` (neu, Code in `branche_voll`) | – → max. 1 Position pro Branche | V + MA am 18.12. gleichzeitig gekauft = gleiche Wette (beide Bezahl-Firmen). |
+| 28.12.2026 | **v4 „Profi-Modus“ (Wunsch Jonas: Experiment beendet, nur noch Bewährtes)** – großer Umbau, ab hier neu messen (`v4_start`) | siehe unten | Forschung mit 26 Jahren Kursdaten → `FORSCHUNG.md` |
+| 28.12.2026 | v4: neue Strategie `rsi2_tag` (Rücksetzer im Aufwärtstrend, ca. 500 S&P-500-Aktien + Index-ETFs), in `freigegeben` | – → einzige Strategie mit Geld | 2001–2026: schlägt Zufall 10/10 in jedem Zeitraum, ca. +7 %/Jahr, max. Absturz ca. 7–10 % (Depot, 0,5 % Risiko). Ehrlich: 2025/26 ca. ±0 %. |
+| 28.12.2026 | v4: alle alten Strategien + Krypto → `nur_schatten`, `max_krypto_positionen` 0, `freigegeben_werte` [] | echt → nur Schatten | Jonas: nur Aktien + ETFs mit Geld. Alte Strategien bestehen den Backtest nicht, Krypto 1 von 7 im Plus (−14 $). |
+| 28.12.2026 | v4: Lern-Trades aus (`lern_zeiten_wien` [], `max_lern_positionen` 0), alte Lern-Positionen werden verkauft (`lern_positionen_schliessen`), kein Start-Trade | 4/Tag → 0 | Jonas: Experiment beendet. Lern-Trades: 11 Trades, −16 $. |
+| 28.12.2026 | v4: **HART `max_positionen` 3 → 6**, `risiko_normal` 0,01 → 0,005 | Gesamtrisiko gleich (6 × 0,5 % = 3 × 1 %) | Jonas hat zugestimmt (mehr Trades zum Lernen, mehr Streuung). |
+| 28.12.2026 | v4: Backtest rechnet Ertrag/Absturz als Depot (wie der Bot), Zufalls-Zwillinge gleich lange im Markt, läuft automatisch bei Änderungen | Fehler behoben | Alte Rechnung war bei 500 Werten sinnlos bzw. gab dem Zufall 1–2 Tage Vorsprung. |
+| 28.12.2026 | v4: `goal.yaml` Echtgeld frühestens nach **30 Trades seit v4, unterm Strich im Plus** (statt 100) | 100 → 30 | Jonas (28.12.): „Ab 30 Trades im Plus“. Und nur, wenn er es ausdrücklich sagt. Zweite Meinung: zu schwach (Glück schafft das in ~50 %) → Empfehlung 100 Trades / 3 Monate, Jonas entscheidet. |
+| 28.12.2026 | v4: 12 Fixes nach der **zweiten Meinung** (unabhängiger Claude), u. a. Signale vor Börsenstart nicht mehr wegwerfen, Verkäufe nie stornieren, faire Zufalls-Zwillinge, 3-Verluste-Pause im Backtest | Details `FORSCHUNG.md` | Review 28.12.2026 |
 
 ## Lektionen
 - 01.12.: Lern-Trades auf „fast“-Signale gegen den Trend = Rauschen handeln. Markt-Filter hat 20 schlechte Signale (−13,1R) richtig gesperrt.
@@ -42,10 +50,24 @@
 - 21.12.: In einem Markt ohne klaren Trend (BTC −24 %, SPY seitwärts) scheitern Ausbrüche: Kauf am Hoch = Stop. Rücksetzer/Umkehr halten sich besser.
 - 21.12.: Markt-Filter allein hilft bei Aktien nicht (Schatten mit Filter Ø −1,29R, ohne Ø −0,78R) – das Problem ist die Strategie, nicht der Filter.
 - 21.12.: Stop-Ausstiege kosten im Schnitt −1,23R statt −1R (Lücken über Nacht/Wochenende, TSLA, SETH).
+- 28.12.: Bis v3.6 hat keine Strategie im Backtest den Zufall sicher geschlagen. Live: 12 Trades, 25 % Treffer, −22 $.
+  Krypto (Gebühren 0,5 % pro Trade) und Kauf-am-Hoch waren die größten Verlierer.
+- 28.12.: Rücksetzer im Aufwärtstrend kaufen hat in 26 Jahren in jedem Zeitraum besser als Zufall funktioniert – aber
+  nur mit vielen Werten (Auswahl) und nicht als Rettung in jedem Jahr (2025/26 ca. ±0 %).
+- 28.12.: „Lern-Trades“ gegen den Filter = bezahltes Rauschen. Lernen geht auch ohne Geld: Schatten-Trades.
 _(Claude trägt jeden Sonntag ein, was die Trades gezeigt haben)_
 
 ## Wochen-Rückblicke
 _(neueste oben)_
+
+### 21.–27.12.2026 (Sonntags-Lauf am 28.12., danach v4)
+- Konto 484,57 $ (−3,1 % seit 26.11.; BTC halten −20,8 %, SPY +3,3 %)
+- Echt: BITI +0,47R (Nachzieh-Stop). Offen: MA, V (Stop über Einstieg), COST
+- Schatten 58: Krypto-Breakouts 1h/4h −20,6R (Filter richtig), umkehr_tag 7/7 +8R (gesamt 10/10, aber Backtest 10 Jahre
+  −0,12R → Glück der Phase)
+- v3.5: nur 3 Lern-Trades, alle offen → Plätze blockiert, kein Urteil
+- Bot-Läufe seit 26.12. nur 4–5×/Tag (GitHub-Zeitplan), keine Fehler
+- Änderung: v4 (siehe oben, Wunsch Jonas)
 
 ### 14.–20.12.2026 (nachgeholt am 21.12., Sonntags-Lauf hat nichts eingetragen)
 - Konto 480,92 $ (−3,8 % seit 26.11.; BTC halten −24 %, SPY +1,5 %)

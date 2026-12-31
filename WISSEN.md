@@ -10,7 +10,35 @@
 - Ziel als Messlatte: +50 % in einem Monat (`goal.yaml`). Ehrlich: sehr hoch. Risiko wird dafür **nie** erhöht.
 - Das Repo ist **öffentlich** → nie Schlüssel, Kanal-Namen oder Persönliches in Dateien schreiben.
 
-## 2. Wie der Bot handelt (Details in `strategien.py`, Einstellungen in `config.json`)
+## 2b. Seit v5 (31.12.2026)
+- Geld nur im Kern-Depot (`kern.py`, Einstellung `kern` in config.json). Kein Stop, kein Eintrag in `positionen`, die 6-Positionen-Regel zählt dort nicht. Notbremse (425 $) sperrt Käufe, Verkäufe gehen immer.
+- `rsi2_tag` ist nur noch Schatten. Neue Strategien erst mit Werten testen, die beim Bauen nicht benutzt wurden.
+
+## 2a. Seit v4 (28.12.2026) – das gilt jetzt (Details: `FORSCHUNG.md`)
+- **Mit Geld nur `rsi2_tag`** (in `freigegeben`): Schluss über SMA200 + RSI(2) < 15, Markt: SPY über SMA200 **und**
+  höher als vor 20 Tagen (`markt_20t`). Verkauf, sobald eine fertige Tageskerze ab dem Kauftag **über dem 5-Tage-Schnitt**
+  schließt (`ausstieg: regel`, Verkauf beim nächsten Lauf mit offener Börse = Eröffnung), Stop 3 ATR, Zeitstop 10 Kerzen.
+  Rangliste nur nach Stärke (`rang: staerke` = tiefer Rücksetzer + starker Trend). Werte: `sp500` + `index_etfs`.
+- **Alle anderen Strategien und Krypto: `nur_schatten`.** Keine Lern-Trades, kein Start-Trade. Alte Lern-Positionen
+  werden verkauft (`lern_positionen_schliessen`).
+- **Max. 6 Positionen** (HART), **0,5 % Risiko** pro Trade, max. 6 Käufe pro Tag.
+- **Sicherung:** `rsi2_tag` handelt ohne bestandenen Backtest (freigegeben), aber **nicht mehr**, wenn der GitHub-Backtest
+  mit Alpaca-Daten klar dagegen ist (`bot.backtest_veto`: versteckt Schnitt ≤ 0R oder < 6/10 faire Zufalls-Zwillinge).
+  Freigegebene Strategien pausieren **nicht** über die Noten (hunderte Schatten pro Woche würden die Note fluten);
+  Rangliste bei `rang: staerke` ohne Noten-/KI-Faktoren (genau wie getestet).
+- **Ausführung:** Vor Börsenstart entscheidet der Bot nichts über Aktien-Signale (erst nach den Verkäufen zur Eröffnung).
+  Kauf-Limit = letzter Kurs + max(0,3 %, 0,1 ATR); nicht ausgeführt → nächster Lauf probiert es wieder. Verkäufe werden
+  nie storniert (läuft er nicht sofort, bleibt die Position, nächster Lauf prüft). Tageskerzen mit `adjustment=all`.
+  Abgelehnte Order (z. B. 403) → nur dieses Signal fällt weg (Schatten „Order abgelehnt“), der Lauf geht weiter.
+  Asset-Liste: 1 Anfrage für alle US-Werte, Cache nur, wenn er ≥ 90 % der Werte kennt.
+- **Bekannt (nur Statistik):** Schatten-Trades speichern Einstieg/Stop roh, die Kerzen sind dividendenbereinigt →
+  nach einem Dividenden-Tag kann ein Schatten-Stop zu früh auslösen. Echte Stops (Orders bei Alpaca) sind nicht betroffen.
+- **Echtgeld-Regel** (`goal.yaml`, Jonas): frühestens nach 30 Trades seit v4 (`v4_start`), unterm Strich im Plus, und nur,
+  wenn Jonas es ausdrücklich sagt. Stand steht im `BERICHT.md` und abends auf dem Handy.
+- Der Backtest rechnet seit v4 als **Depot** (wie der Bot) und läuft automatisch, wenn `strategien.py`, `backtest.py`
+  oder `config.json` auf GitHub geändert werden.
+
+## 2. Wie der Bot handelt bis v3.6 (Details in `strategien.py`, Einstellungen in `config.json`)
 | Strategie | Werte | Wann kaufen | Stop / Ziel / Zeitstop |
 |---|---|---|---|
 | `breakout_tag` | Aktien/ETFs | Tagesschluss über höchstem Schluss der letzten 55 Tage **und** über SMA200 | 1,5 ATR / 2R / 5 Tage |
@@ -56,6 +84,9 @@
   wie früher beim ersten Lauf nach Börsenstart. Nachzieh-Strategien kaufen ohne Bracket (kein festes Ziel), Stop danach.
 - **Shorten** geht bei Alpaca erst ab **2.000 $** Konto (Margin). Darum fallende Kurse nur über inverse ETFs.
 - **PDT-Regel** (< 25.000 $): max. 3 Daytrades in 5 Tagen → Aktien mind. über Nacht halten. Bot kauft keine Aktien mehr ab 3 Daytrades.
+  Update 28.12.2026: FINRA hat die PDT-Regel abgeschafft (gilt ab 04.06.2026, Broker dürfen bis 20.10.2027 umstellen).
+  Ob Alpaca schon umgestellt hat, ist nicht geprüft → der Bot achtet weiter auf `daytrade_count`. `rsi2_tag` verkauft
+  sowieso frühestens am Tag nach dem Kauf.
 - Kursdaten: Krypto gratis; Aktien-Tageskerzen SIP (15 Min. verzögert gratis), Live-Kurse IEX.
 - US-Börse Mo–Fr 15:30–22:00 Wien (Sommerzeit-Wechsel: USA 08.03.2027, EU 28.03.2027 → 3 Wochen 14:30–21:00).
 - Inverse ETFs ohne Hebel: **SH** (S&P fällt), **PSQ** (Nasdaq fällt), **BITI** (Bitcoin fällt). Verlieren langfristig Wert → nur kurz halten.
@@ -150,7 +181,11 @@ Termin in den nächsten 24 Std. Die Ampel bewertet **Nachrichten und Termine**, 
 - `aktien` ROT z. B.: Crash-Tag mit klarer Ursache (Krieg, Bankenpleite), Schock bei US-Daten.
 - `fallend` ROT z. B.: sehr gute News (Zinssenkung, riesige Zuflüsse), Short-Squeeze-Gefahr.
 
-## 8. Lernen am Sonntag – Regeln (BOT-PLAN Teil B 9)
+## 8. Lernen am Sonntag – Regeln (BOT-PLAN Teil B 9, angepasst für v4)
+**v4:** Zuerst „seit v4“ anschauen (`LERNEN.md` → Echtgeld-Regel, `BERICHT.md`). Bewertet wird `rsi2_tag` erst ab 20 Trades
+(vorher Zufall). Alte Strategien/Krypto nur über die Schatten-Trades beobachten. Lern-Trades gibt es nicht mehr.
+Schatten von `rsi2_tag` mit Grund „max. 6 Positionen“ = gute Signale, die keinen Platz hatten → zeigen, ob die Rangliste stimmt.
+
 1. `python3 lernen.py analyse` → `LERNEN.md` (nach Wert, Strategie, Uhrzeit, Wochentag, Trend, KI, Lern vs. normal,
    Schatten-Trades, Zufalls-Zwillinge, Kurz-Urteil pro Trade).
 2. Jeden fertigen Trade in `ANALYSEN.md` erklären (News zur Trade-Zeit suchen): **Können / Pech / Glück / Fehler**.

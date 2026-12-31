@@ -2,6 +2,9 @@ name: Backtest
 
 on:
   workflow_dispatch:
+  push:  # v4: laeuft automatisch, wenn sich Strategien oder Einstellungen aendern (Ergebnis kommt in BACKTEST.md)
+    branches: [main]
+    paths: ["strategien.py", "backtest.py", "config.json"]
 
 permissions:
   contents: write
@@ -9,7 +12,7 @@ permissions:
 jobs:
   backtest:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - name: Tests mit Fake-Kursen (keine Zukunfts-Daten, Rechnung stimmt)

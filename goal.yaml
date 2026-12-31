@@ -5,10 +5,12 @@ realistisch:
   besser_als_halten: true    # mehr Ertrag pro Absturz als Bitcoin bzw. S&P 500 halten
   besser_als_zufall: true    # schlägt mind. 8 von 10 Zufalls-Zwillingen
   max_absturz: 0.15          # max. 15 % vom Höchststand
-  trades_pro_tag_min: 1      # mind. 1 Trade pro Tag (sonst Lern-Trade ab 20:00 Wien)
-  trades_pro_tag_ziel: 3
+  trades_pro_tag_min: 0      # v4 (28.12.2026): keine Lern-Trades mehr, lieber kein Trade als ein schlechter
+  trades_pro_woche_ziel: 5   # v4: Backtest ca. 6 pro Woche (rsi2_tag auf ~500 Werten)
 urteil_ab:
   trades: 30                 # vorher ist alles Zufall
 echtes_geld:
-  frühestens_nach_trades: 100   # und nur wenn besser als Zufall UND Halten, und nur wenn Jonas es ausdrücklich sagt
+  frühestens_nach_trades: 30    # Jonas 28.12.2026: "Ab 30 Trades im Plus" – Trades seit v4 (ohne Lern/Start), Summe > 0 $
+  nur_wenn: "unterm Strich im Plus, besser als Zufall, und nur wenn Jonas es ausdrücklich sagt"
+  # Claude-Empfehlung (zweite Meinung 28.12.): 30 Trades trennen Können nicht von Glück -> besser 100 Trades bzw. 3 Monate
 risiko_nie_erhöhen_für_ziel: true
