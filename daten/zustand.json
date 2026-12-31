@@ -213,10 +213,10 @@
     "PPG|rsi2_tag|2026123005": "2026-12-31T15:05:57.752671+00:00"
   },
   "tag": {
-    "datum": "2026-12-31",
-    "einstiege": 3,
+    "datum": "2027-01-01",
+    "einstiege": 0,
     "lern": false,
-    "start_equity": 481.93
+    "start_equity": 480.34
   },
   "woche": {
     "kw": "2026-W53",
@@ -2718,7 +2718,7 @@
     }
   },
   "letzte_preise": {
-    "btc": 49486.3,
+    "btc": 49400.0,
     "spy": 722.28
   },
   "start_trade": "fertig",
