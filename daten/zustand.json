@@ -13,7 +13,7 @@
       "menge": 0.115,
       "zeit": "2026-12-31T14:36:13.406898+00:00",
       "zeit_kerzen": 10,
-      "stop_order_id": "26e56788-0930-4caa-9f53-ee0a41c29aff",
+      "stop_order_id": "29a6e8e9-5d52-4f1a-b98c-cf866de4155c",
       "bracket": false,
       "bruchteil": true,
       "trend": "AUF",
@@ -47,7 +47,7 @@
       "menge": 0.632,
       "zeit": "2026-12-31T14:36:13.406898+00:00",
       "zeit_kerzen": 10,
-      "stop_order_id": "f706249e-51d2-4648-a48e-20186752634a",
+      "stop_order_id": "968d385a-7ab1-4725-9f5f-95116af7b4d6",
       "bracket": false,
       "bruchteil": true,
       "trend": "AUF",
@@ -81,7 +81,7 @@
       "menge": 0.017,
       "zeit": "2026-12-31T14:36:13.406898+00:00",
       "zeit_kerzen": 10,
-      "stop_order_id": "5494e3fd-9725-4066-a1ae-f8a2e4bf2706",
+      "stop_order_id": "1579604b-c0a1-410c-98d9-b0edfc011023",
       "bracket": false,
       "bruchteil": true,
       "trend": "AUF",
@@ -101,7 +101,7 @@
       "regel_sma": 5,
       "version": "v5.1",
       "eroeffnung_ein": 703.24,
-      "mfe_r": 0.0,
+      "mfe_r": 0.04,
       "mae_r": -0.1
     }
   },
@@ -2718,8 +2718,8 @@
     }
   },
   "letzte_preise": {
-    "btc": 49247.253,
-    "spy": 722.94
+    "btc": 49235.7,
+    "spy": 723.07
   },
   "start_trade": "fertig",
   "abend": "2026-12-31",

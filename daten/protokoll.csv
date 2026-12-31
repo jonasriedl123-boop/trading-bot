@@ -557,3 +557,6 @@ zeit_wien,aktion,text
 2026-12-31 15:36,NICHT,"nur Schatten (Einstellung): 1 Signale -> Schatten (PSQ ruecksetzer_tag)"
 2026-12-31 15:36,NICHT,"max. Einstiege heute: 39 Signale -> Schatten (BAX rsi2_tag, WAT rsi2_tag, HAS rsi2_tag, CCI rsi2_tag, AMT rsi2_tag, HD rsi2_tag ...)"
 2026-12-31 16:05,NICHT,"max. Einstiege heute: 14 Signale -> Schatten (RVTY rsi2_tag, CVNA rsi2_tag, EL rsi2_tag, GPN rsi2_tag, TDY rsi2_tag, STE rsi2_tag ...)"
+2026-12-31 22:05,STOP,"EW: Stop fuer den naechsten Handelstag vorgemerkt (98,36)"
+2026-12-31 22:05,STOP,"VTRS: Stop fuer den naechsten Handelstag vorgemerkt (17,50)"
+2026-12-31 22:05,STOP,"META: Stop fuer den naechsten Handelstag vorgemerkt (635,60)"
