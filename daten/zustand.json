@@ -34,7 +34,7 @@
       "version": "v5.1",
       "eroeffnung_ein": 104.055,
       "mfe_r": 0.0,
-      "mae_r": -0.19
+      "mae_r": -0.21
     },
     "VTRS": {
       "symbol": "VTRS",
@@ -2718,8 +2718,8 @@
     }
   },
   "letzte_preise": {
-    "btc": 49086.495,
-    "spy": 721.235
+    "btc": 49201.271,
+    "spy": 721.205
   },
   "start_trade": "fertig",
   "abend": "2026-12-30",
