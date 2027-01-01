@@ -1,10 +1,10 @@
 # Bericht – Trading-Bot v5.1
 
-Stand: **01.01.2027 09:05** Wien · Paper-Konto · automatisch geschrieben
+Stand: **01.01.2027 09:35** Wien · Paper-Konto · automatisch geschrieben
 
 | | Wert |
 |---|---|
-| Konto | **480,50 $** (-3.9% seit Start 26.11.2026) |
+| Konto | **480,48 $** (-3.9% seit Start 26.11.2026) |
 | Ziel (+50 % in 1 Monat, sehr hoch) | 749,85 $ |
 | Echtgeld-Regel | 0/30 Trades seit v4, Summe +0.00 $ → noch nicht |
 | Bitcoin halten | -18.9% |
