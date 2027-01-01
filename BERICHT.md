@@ -1,13 +1,13 @@
 # Bericht – Trading-Bot v5.1
 
-Stand: **01.01.2027 05:36** Wien · Paper-Konto · automatisch geschrieben
+Stand: **01.01.2027 06:06** Wien · Paper-Konto · automatisch geschrieben
 
 | | Wert |
 |---|---|
 | Konto | **480,50 $** (-3.9% seit Start 26.11.2026) |
 | Ziel (+50 % in 1 Monat, sehr hoch) | 749,85 $ |
 | Echtgeld-Regel | 0/30 Trades seit v4, Summe +0.00 $ → noch nicht |
-| Bitcoin halten | -19.2% |
+| Bitcoin halten | -19.3% |
 | S&P 500 (SPY) halten | +0.8% |
 | Markt-Filter | Bitcoin über 200-Tage-Schnitt: False · SPY: False · SPY höher als vor 20 Tagen: False |
 | KI-Ampel | keine gültige |
@@ -44,7 +44,7 @@ GESAMT: 15 Trades · Treffer 40% · Schnitt -0.44R · Summe -6.6R · PF 0.38 · 
   ruecksetzer_tag: 1 Trades · Treffer 100% · Schnitt +0.18R · Summe +0.2R · PF inf · +0.42 $
   trend_tag: 2 Trades · Treffer 100% · Schnitt +0.67R · Summe +1.3R · PF inf · +3.20 $
   umkehr_4h: 1 Trades · Treffer 100% · Schnitt +1.16R · Summe +1.2R · PF inf · +1.44 $
-Schatten-Trades (nicht genommen): 228 fertig, Summe -62.8R
+Schatten-Trades (nicht genommen): 230 fertig, Summe -64.4R
 ```
 
 ## Letzte Trades – Urteil
@@ -83,15 +83,15 @@ Erwartung = Backtest (zählt wie 30 Trades) + echte Signale live. Gewicht = Fakt
 
 | Wert | Strategie | Signal | Punkte | Info |
 |---|---|---|---|---|
-| BITI | trend_tag | JA | 1.03 | Trend +412%/Jahr, Gleichmaessig R2 0.69, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
-| AAPL | rsi2_tag | JA | 1.00 | RSI2 12.9 (unter 15: ja), +9% ueber SMA200 (ja) |
-| ABNB | rsi2_tag | JA | 1.00 | RSI2 11.9 (unter 15: ja), +15% ueber SMA200 (ja) |
-| AEE | rsi2_tag | JA | 1.00 | RSI2 13.5 (unter 15: ja), +0% ueber SMA200 (ja) |
-| AME | rsi2_tag | JA | 1.00 | RSI2 14.4 (unter 15: ja), +1% ueber SMA200 (ja) |
-| AMT | rsi2_tag | JA | 1.00 | RSI2 9.5 (unter 15: ja), +12% ueber SMA200 (ja) |
-| AOS | rsi2_tag | JA | 1.00 | RSI2 11.2 (unter 15: ja), +0% ueber SMA200 (ja) |
-| ARES | rsi2_tag | JA | 1.00 | RSI2 7.3 (unter 15: ja), +4% ueber SMA200 (ja) |
-| BAX | rsi2_tag | JA | 1.00 | RSI2 8.4 (unter 15: ja), +14% ueber SMA200 (ja) |
-| BF.B | rsi2_tag | JA | 1.00 | RSI2 10.1 (unter 15: ja), +0% ueber SMA200 (ja) |
+| BITI | trend_tag | JA | 1.09 | Trend +429%/Jahr, Gleichmaessig R2 0.71, Tempo ja Gleichm. ja Ebenen ja Abstand ja |
+| A | rsi2_tag | JA | 1.00 | RSI2 8.2 (unter 15: ja), +24% ueber SMA200 (ja) |
+| AAPL | rsi2_tag | JA | 1.00 | RSI2 6.1 (unter 15: ja), +8% ueber SMA200 (ja) |
+| ABNB | rsi2_tag | JA | 1.00 | RSI2 1.9 (unter 15: ja), +13% ueber SMA200 (ja) |
+| AIZ | rsi2_tag | JA | 1.00 | RSI2 12.4 (unter 15: ja), +12% ueber SMA200 (ja) |
+| AJG | rsi2_tag | JA | 1.00 | RSI2 14.0 (unter 15: ja), +17% ueber SMA200 (ja) |
+| ALLE | rsi2_tag | JA | 1.00 | RSI2 14.6 (unter 15: ja), +16% ueber SMA200 (ja) |
+| AMD | rsi2_tag | JA | 1.00 | RSI2 7.5 (unter 15: ja), +1% ueber SMA200 (ja) |
+| AMT | rsi2_tag | JA | 1.00 | RSI2 7.1 (unter 15: ja), +12% ueber SMA200 (ja) |
+| AMZN | rsi2_tag | JA | 1.00 | RSI2 6.5 (unter 15: ja), +7% ueber SMA200 (ja) |
 
 _Ehrlich: Ein Urteil gibt es erst nach ca. 30 Trades. +50 % im Monat schaffen auch gute Bots praktisch nie – das Risiko wird dafür nicht erhöht._

@@ -560,3 +560,5 @@ zeit_wien,aktion,text
 2026-12-31 22:05,STOP,"EW: Stop fuer den naechsten Handelstag vorgemerkt (98,36)"
 2026-12-31 22:05,STOP,"VTRS: Stop fuer den naechsten Handelstag vorgemerkt (17,50)"
 2026-12-31 22:05,STOP,"META: Stop fuer den naechsten Handelstag vorgemerkt (635,60)"
+2027-01-01 06:06,SCHATTEN,"#262 V breakout_tag (Markt-Filter): Zeit -0.57R"
+2027-01-01 06:06,SCHATTEN,"#280 MA breakout_tag (nur Schatten (Einstellung)): Stop -1.04R"
