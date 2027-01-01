@@ -1,6 +1,6 @@
 # Bericht – Trading-Bot v5.1
 
-Stand: **01.01.2027 06:06** Wien · Paper-Konto · automatisch geschrieben
+Stand: **01.01.2027 06:35** Wien · Paper-Konto · automatisch geschrieben
 
 | | Wert |
 |---|---|
@@ -72,7 +72,7 @@ Erwartung = Backtest (zählt wie 30 Trades) + echte Signale live. Gewicht = Fakt
 | umkehr_4h | +0.00 (80) | 0 | +0.0 | +0.002 | 1.01 | nur Schatten |
 | breakout_tag_lauf | +0.20 (487) | 10 | -6.2 | -0.003 | 0.99 | nur Schatten |
 | ruecksetzer_tag | +0.03 (719) | 2 | -1.9 | -0.033 | 0.87 | nur Schatten |
-| breakout_tag | +0.04 (1268) | 9 | -4.4 | -0.080 | 0.68 | nur Schatten |
+| breakout_tag | +0.04 (1268) | 10 | -5.5 | -0.104 | 0.58 | nur Schatten |
 | ruecksetzer_4h | -0.10 (74) | 0 | +0.0 | -0.104 | 0.58 | nur Schatten |
 | umkehr_tag | -0.13 (176) | 0 | +0.0 | -0.126 | 0.50 | nur Schatten |
 | breakout_4h | -0.16 (372) | 0 | +0.0 | -0.156 | 0.38 | nur Schatten |
