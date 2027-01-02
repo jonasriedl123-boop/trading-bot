@@ -211,10 +211,124 @@
     "spy": 716.67
   },
   "assets": {
-    "_datum": "2027-01-01",
+    "_datum": "2027-01-02",
+    "LDO/USD": {
+      "ok": true,
+      "min_qty": 4.436188815,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "LTC/USD": {
+      "ok": true,
+      "min_qty": 0.025102732,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "PAXG/USD": {
+      "ok": true,
+      "min_qty": 0.000280049,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "POL/USD": {
+      "ok": true,
+      "min_qty": 17.397355601,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "SHIB/USDT": {
+      "ok": true,
+      "min_qty": 86880.973066898,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "UNI/USDT": {
+      "ok": true,
+      "min_qty": 0.145866153,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "USDC/USD": {
+      "ok": true,
+      "min_qty": 1.00020004,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "USDT/USD": {
+      "ok": true,
+      "min_qty": 1.001716942,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "XTZ/USD": {
+      "ok": true,
+      "min_qty": 5.58347292,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "SOL/USD": {
+      "ok": true,
+      "min_qty": 0.016683071,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "SUSHI/USDT": {
+      "ok": true,
+      "min_qty": 4.205886558,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "TRUMP/USD": {
+      "ok": true,
+      "min_qty": 1.318913215,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "AAVE/USD": {
+      "ok": true,
+      "min_qty": 0.010666666,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "ARB/USD": {
+      "ok": true,
+      "min_qty": 10.718113612,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "BCH/USDC": {
+      "ok": true,
+      "min_qty": 0.004109358,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "BTC/USDT": {
+      "ok": true,
+      "min_qty": 1.9757e-05,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "DOGE/USDT": {
+      "ok": true,
+      "min_qty": 11.606313834,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "DOT/USDC": {
+      "ok": true,
+      "min_qty": 1.188354129,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "HYPE/USD": {
+      "ok": true,
+      "min_qty": 0.014240145,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
     "BONK/USD": {
       "ok": true,
-      "min_qty": 515463.917525773,
+      "min_qty": 526315.789473684,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
@@ -236,6 +350,24 @@
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
+    "BTC/USD": {
+      "ok": true,
+      "min_qty": 2.0298e-05,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "AAVE/USDC": {
+      "ok": true,
+      "min_qty": 0.007944704,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "ONDO/USD": {
+      "ok": true,
+      "min_qty": 7.388798581,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
     "SUSHI/USDC": {
       "ok": true,
       "min_qty": 4.948045522,
@@ -244,43 +376,7 @@
     },
     "PEPE/USD": {
       "ok": true,
-      "min_qty": 246305.418719211,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "SHIB/USDT": {
-      "ok": true,
-      "min_qty": 86880.973066898,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "SUSHI/USDT": {
-      "ok": true,
-      "min_qty": 4.205886558,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "BCH/USD": {
-      "ok": true,
-      "min_qty": 0.005291845,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "LDO/USD": {
-      "ok": true,
-      "min_qty": 4.358407086,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "ARB/USD": {
-      "ok": true,
-      "min_qty": 9.97008973,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "TRUMP/USD": {
-      "ok": true,
-      "min_qty": 1.315611173,
+      "min_qty": 268096.514745308,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
@@ -290,57 +386,33 @@
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
-    "PAXG/USD": {
+    "BCH/USD": {
       "ok": true,
-      "min_qty": 0.000282947,
+      "min_qty": 0.005436259,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
-    "UNI/USDT": {
+    "CRV/USDC": {
       "ok": true,
-      "min_qty": 0.145866153,
+      "min_qty": 2.737363645,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
-    "USDC/USD": {
+    "LINK/USDT": {
       "ok": true,
-      "min_qty": 1.00050025,
+      "min_qty": 0.078907914,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
-    "DOT/USDC": {
+    "ETH/USDC": {
       "ok": true,
-      "min_qty": 1.188354129,
+      "min_qty": 0.000607865,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
-    "BTC/USD": {
+    "DOGE/USDC": {
       "ok": true,
-      "min_qty": 1.9608e-05,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "POL/USD": {
-      "ok": true,
-      "min_qty": 17.93754148,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "BTC/USDT": {
-      "ok": true,
-      "min_qty": 1.9757e-05,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "DOGE/USDT": {
-      "ok": true,
-      "min_qty": 11.606313834,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "XTZ/USD": {
-      "ok": true,
-      "min_qty": 5.58347292,
+      "min_qty": 12.421789309,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
@@ -356,51 +428,9 @@
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
-    "AAVE/USD": {
-      "ok": true,
-      "min_qty": 0.010217051,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "USDT/USD": {
-      "ok": true,
-      "min_qty": 1.001502253,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "BCH/USDC": {
-      "ok": true,
-      "min_qty": 0.004109358,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "HYPE/USD": {
-      "ok": true,
-      "min_qty": 0.015344954,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "AAVE/USDC": {
-      "ok": true,
-      "min_qty": 0.007944704,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "LINK/USDT": {
-      "ok": true,
-      "min_qty": 0.078907914,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
     "LTC/USDC": {
       "ok": true,
       "min_qty": 0.020605386,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "ONDO/USD": {
-      "ok": true,
-      "min_qty": 7.147887366,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
@@ -410,39 +440,9 @@
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
-    "LTC/USD": {
-      "ok": true,
-      "min_qty": 0.024238839,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "ETH/USDC": {
-      "ok": true,
-      "min_qty": 0.000713297,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "CRV/USDC": {
-      "ok": true,
-      "min_qty": 2.737363645,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "DOGE/USDC": {
-      "ok": true,
-      "min_qty": 12.421789309,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "SOL/USD": {
-      "ok": true,
-      "min_qty": 0.01625884,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
     "DOT/USD": {
       "ok": true,
-      "min_qty": 1.816939692,
+      "min_qty": 1.923446816,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
@@ -478,7 +478,7 @@
     },
     "ETH/USD": {
       "ok": true,
-      "min_qty": 0.000606153,
+      "min_qty": 0.000628377,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
@@ -496,7 +496,7 @@
     },
     "FIL/USD": {
       "ok": true,
-      "min_qty": 2.306964726,
+      "min_qty": 2.230002453,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
@@ -520,13 +520,13 @@
     },
     "RENDER/USD": {
       "ok": true,
-      "min_qty": 0.990099009,
+      "min_qty": 1.014147355,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
     "SHIB/USD": {
       "ok": true,
-      "min_qty": 331125.827814569,
+      "min_qty": 336700.336700336,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
@@ -538,7 +538,7 @@
     },
     "UNI/USD": {
       "ok": true,
-      "min_qty": 0.199123855,
+      "min_qty": 0.20905326,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
@@ -548,15 +548,9 @@
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
-    "ADA/USD": {
+    "ETH/BTC": {
       "ok": true,
-      "min_qty": 7.766025192,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "YFI/USDT": {
-      "ok": true,
-      "min_qty": 0.000377833,
+      "min_qty": 36.243702656,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
@@ -566,45 +560,21 @@
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
-    "AVAX/USD": {
+    "YFI/USDT": {
       "ok": true,
-      "min_qty": 0.17314818,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "WIF/USD": {
-      "ok": true,
-      "min_qty": 8.278145695,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "XRP/USD": {
-      "ok": true,
-      "min_qty": 1.306506401,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "ETH/USDT": {
-      "ok": true,
-      "min_qty": 0.00064,
+      "min_qty": 0.000377833,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
     "GRT/USD": {
       "ok": true,
-      "min_qty": 74.76635514,
+      "min_qty": 76.184671644,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
-    "SUSHI/USD": {
+    "ADA/USD": {
       "ok": true,
-      "min_qty": 7.501875468,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "BCH/USDT": {
-      "ok": true,
-      "min_qty": 0.003811411,
+      "min_qty": 8.097165991,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
@@ -614,39 +584,69 @@
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
-    "AAVE/USDT": {
+    "AVAX/USD": {
       "ok": true,
-      "min_qty": 0.00761035,
+      "min_qty": 0.181005303,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
-    "CRV/USD": {
+    "XRP/USD": {
       "ok": true,
-      "min_qty": 7.378984651,
+      "min_qty": 1.349764466,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
-    "DOGE/USD": {
+    "SUSHI/USD": {
       "ok": true,
-      "min_qty": 20.876826722,
+      "min_qty": 7.663892337,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
-    "LINK/USD": {
+    "BCH/USDT": {
       "ok": true,
-      "min_qty": 0.12733987,
-      "schritt": 1e-09,
-      "preis_schritt": 1e-09
-    },
-    "ETH/BTC": {
-      "ok": true,
-      "min_qty": 36.243702656,
+      "min_qty": 0.003811411,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
     "AVAX/USDT": {
       "ok": true,
       "min_qty": 0.040273862,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "CRV/USD": {
+      "ok": true,
+      "min_qty": 7.913270554,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "DOGE/USD": {
+      "ok": true,
+      "min_qty": 21.612275772,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "LINK/USD": {
+      "ok": true,
+      "min_qty": 0.135409614,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "WIF/USD": {
+      "ok": true,
+      "min_qty": 8.680555555,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "ETH/USDT": {
+      "ok": true,
+      "min_qty": 0.00064,
+      "schritt": 1e-09,
+      "preis_schritt": 1e-09
+    },
+    "AAVE/USDT": {
+      "ok": true,
+      "min_qty": 0.00761035,
       "schritt": 1e-09,
       "preis_schritt": 1e-09
     },
@@ -2700,7 +2700,7 @@
     }
   },
   "letzte_preise": {
-    "btc": 47138.42,
+    "btc": 47234.6,
     "spy": 722.28
   },
   "start_trade": "fertig",
