@@ -1,6 +1,6 @@
 # Bericht – Trading-Bot v5.1
 
-Stand: **02.01.2027 11:35** Wien · Paper-Konto · automatisch geschrieben
+Stand: **02.01.2027 12:05** Wien · Paper-Konto · automatisch geschrieben
 
 | | Wert |
 |---|---|
